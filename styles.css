@@ -1,0 +1,473 @@
+/* ==========================================================================
+   MAYANK KATRODIA — GAME DEVELOPER PORTFOLIO
+   Editorial Engine Viewport Design System (Obsidian + Surgical Signal Orange)
+   ========================================================================== */
+
+:root {
+  --bg-void: #050506;
+  --bg-surface: #0B0B0E;
+  --bg-elevated: #121217;
+  --bg-panel: rgba(11, 11, 14, 0.86);
+
+  --border-hairline: rgba(255, 255, 255, 0.10);
+  --border-medium: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.30);
+
+  --text-muted: #71717A;
+  --text-silver: #A1A1AA;
+  --text-chalk: #D4D4D8;
+  --text-pure: #FAFAFA;
+
+  /* Surgical Precision Accent — Unreal / Hardware Telemetry Orange */
+  --accent: #FF4D00;
+  --accent-soft: rgba(255, 77, 0, 0.14);
+  --accent-glow: rgba(255, 77, 0, 0.38);
+
+  /* Gizmo Axis Colors */
+  --axis-x: #FF4D00;
+  --axis-y: #22C55E;
+  --axis-z: #3B82F6;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Monochrome Mode Override (Toggleable from HUD) */
+html[data-theme="mono"] {
+  --accent: #FFFFFF;
+  --accent-soft: rgba(255, 255, 255, 0.12);
+  --accent-glow: rgba(255, 255, 255, 0.30);
+}
+
+/* Blueprint Mode Override (Toggleable from HUD) */
+html[data-theme="blueprint"] {
+  --bg-void: #040914;
+  --bg-surface: #071022;
+  --bg-elevated: #0C1A36;
+  --bg-panel: rgba(7, 16, 34, 0.88);
+  --border-hairline: rgba(96, 165, 250, 0.16);
+  --border-medium: rgba(96, 165, 250, 0.28);
+  --border-strong: rgba(147, 197, 253, 0.45);
+  --accent: #38BDF8;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --accent-glow: rgba(56, 189, 248, 0.40);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-chalk);
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Tabular Numbers for Telemetry & Stats */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accent Utility Classes */
+.text-accent {
+  color: var(--accent);
+}
+.bg-accent {
+  background-color: var(--accent);
+}
+.border-accent {
+  border-color: var(--accent);
+}
+.bg-accent-soft {
+  background-color: var(--accent-soft);
+}
+
+/* Subtle Film Grain Overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Optional Wireframe Grid Overlay (Toggleable via HUD or Cmd+K) */
+.blueprint-grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+html[data-grid="on"] .blueprint-grid-overlay {
+  opacity: 1;
+}
+
+/* Architectural Hairlines */
+.hairline {
+  border-color: var(--border-hairline);
+}
+.hairline-medium {
+  border-color: var(--border-medium);
+}
+.hairline-strong {
+  border-color: var(--border-strong);
+}
+
+/* Scroll Progress Bar */
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--accent);
+  z-index: 70;
+  box-shadow: 0 0 12px var(--accent-glow);
+  transition: width 0.08s linear;
+}
+
+/* Corner Crosshair Ticks (+) */
+.crosshair-box {
+  position: relative;
+}
+.crosshair-box::before,
+.crosshair-box::after {
+  content: '+';
+  position: absolute;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.38);
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+.crosshair-box::before {
+  top: -6px;
+  left: -4px;
+}
+.crosshair-box::after {
+  bottom: -6px;
+  right: -4px;
+}
+
+/* Spotlight Card Hover Effect */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mouse-x) var(--mouse-y),
+    rgba(255, 255, 255, 0.055),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+.spotlight-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Active Nav Link Indicator */
+.nav-link {
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.2s ease;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.25s var(--ease-out-expo);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+.nav-link.active {
+  color: var(--text-pure);
+}
+
+/* Status Pulse */
+@keyframes statusPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--accent-glow);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.88);
+    box-shadow: 0 0 0 6px rgba(255, 77, 0, 0);
+  }
+}
+.pulse-accent {
+  background-color: var(--accent);
+  animation: statusPulse 2.2s ease-in-out infinite;
+}
+
+/* Animated SVG Blueprint Paths */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+.svg-flow {
+  stroke-dasharray: 5 5;
+  animation: dashFlow 2.4s linear infinite;
+}
+@keyframes pulseNode {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+.svg-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseNode 2.6s ease-in-out infinite;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Skill Pill Interactive States */
+.skill-pill {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.skill-pill:hover {
+  border-color: var(--text-pure);
+  color: var(--text-pure);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.skill-pill.skill-active {
+  border-color: var(--accent);
+  color: var(--text-pure);
+  background-color: var(--accent-soft);
+}
+
+/* Project Card Highlight when matched by Skill Filter */
+.project-card-highlighted {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* Custom Range Sliders (for Physics Lab) */
+input[type="range"].engine-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+}
+input[type="range"].engine-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: var(--text-pure);
+  border: 1px solid var(--bg-void);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+input[type="range"].engine-slider::-webkit-slider-thumb:hover {
+  background: var(--accent);
+  transform: scale(1.15);
+}
+input[type="range"].engine-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  background: var(--text-pure);
+  border: 1px solid var(--bg-void);
+  cursor: pointer;
+}
+
+/* Modal & Command Palette Entrance */
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.modal-animate {
+  animation: modalIn 0.24s var(--ease-out-expo) forwards;
+}
+
+/* Timeline Active Rail Glow */
+.timeline-dot {
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.timeline-item:hover .timeline-dot {
+  transform: scale(1.25);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Selection */
+::selection {
+  background: var(--accent);
+  color: #050506;
+}
+
+/* ==================== 3D FLIPPABLE BUSINESS CARD ==================== */
+.bcard-scene {
+  perspective: 1200px;
+}
+
+.bcard-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.75 / 1;
+  transform-style: preserve-3d;
+  transition: transform 0.65s var(--ease-out-expo);
+  cursor: pointer;
+}
+
+.bcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.bcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: linear-gradient(135deg, #0D0D11 0%, #060608 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.bcard-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--card-mx, 50%) var(--card-my, 50%),
+    rgba(255, 255, 255, 0.08),
+    transparent 60%
+  );
+}
+
+.bcard-back {
+  transform: rotateY(180deg);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Print / Save-as-PDF Resume Styling */
+@media print {
+  header,
+  footer,
+  .film-grain,
+  .blueprint-grid-overlay,
+  #scrollProgress,
+  #sandbox,
+  #heroViewportHud,
+  #heroCanvas,
+  #projectFilters,
+  #contactForm,
+  #projectModal,
+  #businessCardModal,
+  #commandPalette,
+  #toast,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    font-size: 11pt;
+  }
+
+  section {
+    padding: 16pt 0 !important;
+    border-color: #DDDDDD !important;
+    background: #FFFFFF !important;
+    min-height: auto !important;
+  }
+
+  h1, h2, h3, h4, p, span, li, a {
+    color: #111111 !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

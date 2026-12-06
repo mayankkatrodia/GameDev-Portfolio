@@ -1,0 +1,1755 @@
+/* ==========================================================================
+   MAYANK KATRODIA — GAME DEVELOPER PORTFOLIO
+   Main Interactive Engine: 3D Viewport, Physics & Pooling Lab, Case Studies & HUD
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  // ==================== 1. UTILITIES & GLOBAL STATE ====================
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const yearSpan = document.getElementById('yearSpan');
+  if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+  // Toast Notification
+  let toastTimer = null;
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMessage');
+    if (!toast || !toastMsg) return;
+    toastMsg.textContent = msg;
+    toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+    }, 2800);
+  }
+
+  // Modern Clipboard Copy with Graceful Fallback
+  function copyText(text, msg) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast(msg),
+        () => fallbackCopy(text, msg)
+      );
+    } else {
+      fallbackCopy(text, msg);
+    }
+  }
+
+  function fallbackCopy(text, msg) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand('copy');
+      showToast(msg);
+    } catch {
+      showToast(text);
+    }
+    document.body.removeChild(textarea);
+  }
+  window.copyText = copyText;
+
+  // Theme Cycling (Studio / Mono / Blueprint)
+  const THEMES = ['studio', 'mono', 'blueprint'];
+  const THEME_LABELS = { studio: 'STUDIO', mono: 'MONO', blueprint: 'BLUEPRINT' };
+  let currentThemeIdx = 0;
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const label = document.getElementById('themeLabel');
+    if (label) label.textContent = THEME_LABELS[theme] || 'STUDIO';
+    try { localStorage.setItem('mk_portfolio_theme', theme); } catch {}
+  }
+
+  function cycleTheme() {
+    currentThemeIdx = (currentThemeIdx + 1) % THEMES.length;
+    const next = THEMES[currentThemeIdx];
+    applyTheme(next);
+    showToast(`VIEWPORT THEME // ${THEME_LABELS[next]}`);
+  }
+  window.cycleTheme = cycleTheme;
+
+  try {
+    const savedTheme = localStorage.getItem('mk_portfolio_theme');
+    if (savedTheme && THEMES.includes(savedTheme)) {
+      currentThemeIdx = THEMES.indexOf(savedTheme);
+      applyTheme(savedTheme);
+    }
+  } catch {}
+
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  if (themeToggleBtn) themeToggleBtn.addEventListener('click', cycleTheme);
+
+  // Blueprint Grid Overlay Toggle
+  function toggleBlueprintGrid() {
+    const root = document.documentElement;
+    const next = root.getAttribute('data-grid') === 'on' ? 'off' : 'on';
+    root.setAttribute('data-grid', next);
+    showToast(`GRID OVERLAY // ${next.toUpperCase()}`);
+  }
+  window.toggleBlueprintGrid = toggleBlueprintGrid;
+
+  // Live IST Clock in Contact Section
+  function updateLocalTime() {
+    const el = document.getElementById('localTimeDisplay');
+    if (!el) return;
+    try {
+      const now = new Date();
+      const ist = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(now);
+      el.textContent = `${ist} IST`;
+    } catch {
+      el.textContent = 'IST (UTC+5:30)';
+    }
+  }
+  updateLocalTime();
+  setInterval(updateLocalTime, 30000);
+
+  // ==================== 2. PROJECTS DATA & ANIMATED BLUEPRINTS ====================
+  const projects = [
+    {
+      id: 1,
+      index: '01',
+      category: 'UNREAL ENGINE 5',
+      filters: ['UNREAL ENGINE 5'],
+      title: 'Real-Time Multiplayer Chat & Voice System',
+      role: 'Senior Game Developer • JHK Infotech Pvt. Ltd.',
+      shortDesc: 'Live player messaging, emoji, voice audio, and rich text tags engineered in Unreal Engine 5 using C++ networking foundations and modular Blueprints.',
+      metrics: [
+        { label: 'Engine', value: 'UE5 C++ / BP' },
+        { label: 'Channels', value: 'Text + Voice' },
+        { label: 'Architecture', value: 'Real-Time Sync' },
+      ],
+      highlights: [
+        'Architected real-time text messaging, emoji rendering, and rich text tags between live connected players.',
+        'Integrated low-latency live voice audio streaming inside Unreal Engine 5 multiplayer sessions.',
+        'Combined C++ networking foundations with modular Blueprints for rapid UI and gameplay integration.',
+      ],
+      stack: ['Unreal Engine 5', 'C++', 'Blueprints', 'Multiplayer Networking', 'Voice & Audio'],
+      svg: `<svg viewBox="0 0 280 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="20" y1="50" x2="260" y2="50" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 3"/>
+        <circle cx="52" cy="50" r="18" stroke="rgba(255,255,255,0.38)" stroke-width="1"/>
+        <circle cx="52" cy="50" r="9" stroke="var(--accent)" stroke-opacity="0.7" stroke-width="1" class="svg-pulse"/>
+        <circle cx="52" cy="50" r="3" fill="#FAFAFA"/>
+        <circle cx="228" cy="50" r="18" stroke="rgba(255,255,255,0.38)" stroke-width="1"/>
+        <circle cx="228" cy="50" r="9" stroke="var(--accent)" stroke-opacity="0.7" stroke-width="1" class="svg-pulse"/>
+        <circle cx="228" cy="50" r="3" fill="#FAFAFA"/>
+        <path d="M78 50 L92 32 L104 66 L118 22 L134 78 L148 26 L162 64 L176 34 L190 56 L202 50" stroke="#FAFAFA" stroke-width="1.3" stroke-opacity="0.9"/>
+        <path d="M78 50 L202 50" stroke="var(--accent)" stroke-width="1" class="svg-flow"/>
+      </svg>`,
+    },
+    {
+      id: 2,
+      index: '02',
+      category: 'UNREAL ENGINE 5 // AI',
+      filters: ['UNREAL ENGINE 5', 'AI & WEB'],
+      title: 'UE5 Car Showroom & AI-NPC Mobile App',
+      role: 'Senior Game Developer • JHK Infotech Pvt. Ltd.',
+      shortDesc: 'Interactive luxury car showcase mobile app featuring real-time 3D vehicle inspection, appointment booking, live staff chat, and context-aware AI NPC conversations via Convai.',
+      metrics: [
+        { label: 'Platform', value: 'UE5 Mobile' },
+        { label: 'AI Engine', value: 'Convai NPC' },
+        { label: 'Comms', value: 'Live Staff Chat' },
+      ],
+      highlights: [
+        'Built real-time 3D luxury car showcases optimized for smooth mobile rendering in Unreal Engine 5.',
+        'Integrated the Convai AI plugin for natural, context-aware AI NPC conversations.',
+        'Engineered appointment booking workflows and live staff chat directly within the mobile application.',
+      ],
+      stack: ['Unreal Engine 5', 'Blueprints', 'C++', 'Convai AI Plugin', 'Mobile Builds'],
+      svg: `<svg viewBox="0 0 280 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="140,12 216,50 140,88 64,50" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+        <polygon points="140,24 190,50 140,76 90,50" stroke="#FAFAFA" stroke-width="1.1" stroke-opacity="0.8"/>
+        <line x1="140" y1="12" x2="140" y2="88" stroke="rgba(255,255,255,0.14)" stroke-dasharray="2 2"/>
+        <line x1="64" y1="50" x2="216" y2="50" stroke="rgba(255,255,255,0.14)" stroke-dasharray="2 2"/>
+        <circle cx="140" cy="50" r="4" fill="var(--accent)" class="svg-pulse"/>
+        <circle cx="216" cy="50" r="3" fill="#FAFAFA"/>
+        <circle cx="64" cy="50" r="3" fill="#FAFAFA"/>
+        <path d="M140 24 L216 50 L140 76" stroke="var(--accent)" stroke-width="1" stroke-opacity="0.7" class="svg-flow"/>
+      </svg>`,
+    },
+    {
+      id: 3,
+      index: '03',
+      category: 'UNITY // TOOLING',
+      filters: ['UNITY'],
+      title: 'Multi-Client Unity Build Pipeline',
+      role: 'Senior Game Developer • JHK Infotech Pvt. Ltd.',
+      shortDesc: 'Custom Unity Editor extension producing separate, fully configured builds per client from a single unified project, removing duplicate codebases and accelerating releases.',
+      metrics: [
+        { label: 'Codebase', value: 'Single Source' },
+        { label: 'Output', value: 'Multi-Client' },
+        { label: 'Tooling', value: 'C# Editor API' },
+      ],
+      highlights: [
+        'Engineered a custom Unity Editor extension producing separate, fully configured client builds from one unified project.',
+        'Eliminated duplicate codebases, reducing maintenance overhead and accelerating release cycles.',
+        'Built with clean C# Editor APIs and automated asset/configuration switching.',
+      ],
+      stack: ['Unity', 'C#', 'Custom Editor Tooling', 'Build Automation'],
+      svg: `<svg viewBox="0 0 280 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="36" width="28" height="28" stroke="#FAFAFA" stroke-width="1.3"/>
+        <rect x="38" y="44" width="12" height="12" fill="var(--accent)" class="svg-pulse"/>
+        <line x1="58" y1="50" x2="122" y2="50" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/>
+        <path d="M122 50 L166 22 H214 M122 50 H214 M122 50 L166 78 H214" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+        <path d="M122 50 L166 22 H214 M122 50 L166 78 H214" stroke="var(--accent)" stroke-width="1" class="svg-flow"/>
+        <rect x="214" y="14" width="16" height="16" stroke="#FAFAFA" stroke-width="1.1"/>
+        <rect x="214" y="42" width="16" height="16" stroke="var(--accent)" stroke-width="1.2"/>
+        <rect x="214" y="70" width="16" height="16" stroke="#FAFAFA" stroke-width="1.1"/>
+      </svg>`,
+    },
+    {
+      id: 4,
+      index: '04',
+      category: 'AI & WEB // UNITY',
+      filters: ['AI & WEB', 'UNITY'],
+      title: 'AI Chatbot & 3D Product Showcase Web Apps',
+      role: 'Senior Game Developer • JHK Infotech Pvt. Ltd.',
+      shortDesc: 'Real-time AI avatar chatbot web app integrating Heygen & D-ID APIs alongside a Unity 3D product showcase web app with optimized asset loading and full billing flow.',
+      metrics: [
+        { label: 'AI APIs', value: 'Heygen & D-ID' },
+        { label: 'Blocker SLA', value: '2–4 Hours' },
+        { label: 'Commerce', value: '3D + Billing' },
+      ],
+      highlights: [
+        'Integrated Heygen and D-ID REST APIs to deliver an interactive real-time AI avatar chatbot web app.',
+        'Developed a Unity 3D product showcase web application with optimized asset loading and complete billing flow.',
+        'Resolved third-party API and plugin integration blockers within 2–4 hours.',
+      ],
+      stack: ['Heygen API', 'D-ID API', 'REST APIs', 'Unity', 'JavaScript', 'Blender'],
+      svg: `<svg viewBox="0 0 280 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="84" cy="50" r="26" stroke="rgba(255,255,255,0.3)" stroke-dasharray="4 3"/>
+        <circle cx="196" cy="50" r="26" stroke="rgba(255,255,255,0.3)" stroke-dasharray="4 3"/>
+        <rect x="122" y="32" width="36" height="36" stroke="#FAFAFA" stroke-width="1.2"/>
+        <rect x="135" y="45" width="10" height="10" fill="var(--accent)" class="svg-pulse"/>
+        <circle cx="84" cy="50" r="3.5" fill="#FAFAFA"/>
+        <circle cx="196" cy="50" r="3.5" fill="#FAFAFA"/>
+        <line x1="88" y1="50" x2="122" y2="50" stroke="var(--accent)" stroke-width="1.1" class="svg-flow"/>
+        <line x1="158" y1="50" x2="192" y2="50" stroke="var(--accent)" stroke-width="1.1" class="svg-flow"/>
+      </svg>`,
+    },
+    {
+      id: 5,
+      index: '05',
+      category: 'UNITY // MOBILE',
+      filters: ['UNITY'],
+      title: '40+ Hyper-Casual Catalog & Shaky Ballz',
+      role: 'Senior Game Developer • BooBoo Games / ZHAKAAS GAMES LLP',
+      shortDesc: 'Shipped 40+ titles to Google Play & App Store (Pendulum Rush, Ragdoll Escape, Wood Runner, Cop Chase) across racing, puzzle, action, mesh deformation, and physics destruction; sole programmer on Shaky Ballz.',
+      metrics: [
+        { label: 'Shipped', value: '40+ Titles' },
+        { label: 'Metric Lift', value: '+30% Perf' },
+        { label: 'Stores', value: 'iOS & Android' },
+      ],
+      highlights: [
+        'Shipped 40+ hyper-casual Unity titles to Google Play and the App Store.',
+        'Programmed gameplay across racing, puzzle, action, mesh deformation, and physics destruction genres, growing title performance metrics by 30% through rapid prototyping.',
+        'Sole programmer on Shaky Ballz (Google Play) and led a team of 3D artists and animators to deliver optimized models and animation.',
+      ],
+      stack: ['Unity', 'C#', 'Physics', 'Mobile Optimization', 'Blender', 'Affinity Designer'],
+      svg: `<svg viewBox="0 0 280 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="rgba(255,255,255,0.32)" stroke-width="1">
+          <rect x="34" y="20" width="24" height="24"/><rect x="70" y="20" width="24" height="24"/><rect x="106" y="20" width="24" height="24"/>
+          <rect x="142" y="20" width="24" height="24"/><rect x="178" y="20" width="24" height="24"/><rect x="214" y="20" width="24" height="24"/>
+          <rect x="34" y="56" width="24" height="24"/><rect x="70" y="56" width="24" height="24"/><rect x="106" y="56" width="24" height="24"/>
+          <rect x="142" y="56" width="24" height="24"/><rect x="178" y="56" width="24" height="24"/>
+        </g>
+        <rect x="214" y="56" width="24" height="24" fill="var(--accent)" class="svg-pulse"/>
+      </svg>`,
+    },
+    {
+      id: 6,
+      index: '06',
+      category: 'INDIE // UE5 & UNITY',
+      filters: ['INDIE', 'UNREAL ENGINE 5', 'UNITY'],
+      title: 'Original Independent Game Projects',
+      role: 'Independent Game Developer • Jul 2026 – Present',
+      shortDesc: 'End-to-end independent game development from concept, systems architecture, and gameplay programming to release, combining clean patterns with AI-assisted workflows.',
+      metrics: [
+        { label: 'Scope', value: 'End-to-End' },
+        { label: 'Engines', value: 'UE5 & Unity' },
+        { label: 'Status', value: 'Active Dev' },
+      ],
+      highlights: [
+        'Designing and developing original game projects end to end, from concept and gameplay programming to release.',
+        'Applying scalable OOP, MVC, Observer, and Object Pooling architectures alongside performance profiling.',
+        'Leveraging AI-assisted engineering workflows to accelerate prototyping and iteration.',
+      ],
+      stack: ['Unreal Engine 5', 'Unity', 'C++', 'C#', 'Blueprints', 'AI-Assisted Workflows'],
+      svg: `<svg viewBox="0 0 280 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="140" cy="50" r="34" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        <circle cx="140" cy="50" r="20" stroke="rgba(255,255,255,0.55)" class="svg-flow"/>
+        <line x1="92" y1="50" x2="188" y2="50" stroke="rgba(255,255,255,0.28)"/>
+        <line x1="140" y1="10" x2="140" y2="90" stroke="rgba(255,255,255,0.28)"/>
+        <rect x="135" y="45" width="10" height="10" fill="var(--accent)" class="svg-pulse"/>
+      </svg>`,
+    },
+  ];
+
+  // ==================== 3. PROJECT GRID, FILTERS & SKILL HIGHLIGHTING ====================
+  const projectsGrid = document.getElementById('projectsGrid');
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  let activeCategoryFilter = 'ALL';
+  let activeSkillFilter = null;
+
+  function renderProjects(filter = 'ALL') {
+    activeCategoryFilter = filter;
+    const list = filter === 'ALL' ? projects : projects.filter((p) => p.filters.includes(filter));
+
+    projectsGrid.innerHTML = list
+      .map((p) => {
+        const isSkillMatch =
+          activeSkillFilter &&
+          p.stack.some((s) => s.toLowerCase().includes(activeSkillFilter.toLowerCase()));
+        const highlightClass = isSkillMatch ? 'project-card-highlighted' : '';
+
+        return `
+          <article
+            role="button"
+            tabindex="0"
+            data-project-id="${p.id}"
+            onclick="openProjectModal(${p.id})"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal(${p.id});}"
+            class="spotlight-card group cursor-pointer border-r border-b hairline bg-surface hover:bg-surfaceElevated transition-colors duration-200 flex flex-col justify-between p-6 sm:p-7 ${highlightClass}"
+          >
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] tracking-widest uppercase mb-4">
+                <span class="text-accent font-semibold">${p.index}</span>
+                <span class="text-muted">${p.category}</span>
+              </div>
+
+              <div class="h-28 mb-5 border hairline bg-void/90 flex items-center justify-center overflow-hidden p-2">
+                ${p.svg}
+              </div>
+
+              <h3 class="text-lg sm:text-xl font-bold text-pure leading-snug mb-2.5 group-hover:text-accent transition-colors">
+                ${p.title}
+              </h3>
+              <p class="text-sm text-silver leading-relaxed mb-5">
+                ${p.shortDesc}
+              </p>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                ${p.stack
+                  .slice(0, 3)
+                  .map(
+                    (t) =>
+                      `<span class="px-2 py-0.5 border hairline font-mono text-[10px] text-chalk uppercase">${t}</span>`
+                  )
+                  .join('')}
+                ${
+                  p.stack.length > 3
+                    ? `<span class="px-2 py-0.5 font-mono text-[10px] text-muted uppercase">+${p.stack.length - 3}</span>`
+                    : ''
+                }
+              </div>
+
+              <div class="pt-4 border-t hairline flex items-center justify-between font-mono text-[11px] tracking-widest uppercase text-pure">
+                <span>INSPECT CASE STUDY</span>
+                <span class="text-accent transform group-hover:translate-x-1.5 transition-transform">→</span>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    bindSpotlightCards();
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-filter');
+      filterButtons.forEach((b) => {
+        b.className =
+          'filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors';
+      });
+      btn.className =
+        'filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[11px] font-semibold uppercase tracking-widest transition-colors';
+      renderProjects(selected);
+    });
+  });
+
+  // Skill Pill -> Highlight Projects
+  document.querySelectorAll('.skill-pill[data-skill]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const skill = btn.getAttribute('data-skill');
+      if (activeSkillFilter === skill) {
+        clearSkillHighlight();
+        return;
+      }
+      activeSkillFilter = skill;
+      document.querySelectorAll('.skill-pill[data-skill]').forEach((p) => {
+        p.classList.toggle('skill-active', p.getAttribute('data-skill') === skill);
+      });
+
+      // Reset category filter to ALL so all matching projects are visible
+      filterButtons.forEach((b) => {
+        const isAll = b.getAttribute('data-filter') === 'ALL';
+        b.className = isAll
+          ? 'filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[11px] font-semibold uppercase tracking-widest transition-colors'
+          : 'filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors';
+      });
+
+      const banner = document.getElementById('activeSkillBanner');
+      const nameEl = document.getElementById('activeSkillName');
+      if (banner && nameEl) {
+        nameEl.textContent = skill;
+        banner.classList.remove('hidden');
+      }
+
+      renderProjects('ALL');
+      document.getElementById('work')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`FILTERED BY SKILL // ${skill.toUpperCase()}`);
+    });
+  });
+
+  function clearSkillHighlight() {
+    activeSkillFilter = null;
+    document.querySelectorAll('.skill-pill[data-skill]').forEach((p) => p.classList.remove('skill-active'));
+    document.getElementById('activeSkillBanner')?.classList.add('hidden');
+    renderProjects(activeCategoryFilter);
+  }
+  window.clearSkillHighlight = clearSkillHighlight;
+
+  renderProjects('ALL');
+
+  // ==================== 4. TECHNICAL CASE STUDY MODAL ====================
+  const modal = document.getElementById('projectModal');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  const modalPrevBtn = document.getElementById('modalPrevBtn');
+  const modalNextBtn = document.getElementById('modalNextBtn');
+  let currentModalProjectId = null;
+
+  function openProjectModal(id) {
+    const p = projects.find((item) => item.id === id);
+    if (!p || !modal) return;
+    currentModalProjectId = id;
+
+    document.getElementById('modalIndex').textContent = `ARCHIVE // ${p.index}`;
+    document.getElementById('modalCategory').textContent = p.category;
+    document.getElementById('modalSvgContainer').innerHTML = p.svg;
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalRole').textContent = p.role;
+    document.getElementById('modalSummary').textContent = p.shortDesc;
+
+    document.getElementById('modalMetrics').innerHTML = p.metrics
+      .map(
+        (m) => `
+        <div class="p-3 border hairline bg-void/70">
+          <p class="font-mono text-[10px] text-muted uppercase tracking-widest">${m.label}</p>
+          <p class="font-mono text-sm font-semibold text-pure mt-1">${m.value}</p>
+        </div>
+      `
+      )
+      .join('');
+
+    document.getElementById('modalHighlights').innerHTML = p.highlights
+      .map(
+        (h) => `
+        <li class="flex items-start gap-3">
+          <span class="font-mono text-accent mt-0.5">—</span>
+          <span>${h}</span>
+        </li>
+      `
+      )
+      .join('');
+
+    document.getElementById('modalStack').innerHTML = p.stack
+      .map((t) => `<span class="px-2.5 py-1 border hairline bg-void font-mono text-xs text-pure">${t}</span>`)
+      .join('');
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+  window.openProjectModal = openProjectModal;
+
+  function closeProjectModal() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+    currentModalProjectId = null;
+  }
+
+  function stepModalProject(delta) {
+    if (currentModalProjectId == null) return;
+    const idx = projects.findIndex((p) => p.id === currentModalProjectId);
+    const nextIdx = (idx + delta + projects.length) % projects.length;
+    openProjectModal(projects[nextIdx].id);
+  }
+
+  closeModalBtn?.addEventListener('click', closeProjectModal);
+  modalPrevBtn?.addEventListener('click', () => stepModalProject(-1));
+  modalNextBtn?.addEventListener('click', () => stepModalProject(1));
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeProjectModal();
+  });
+
+  // ==================== 5. COMMAND PALETTE (⌘K / Ctrl+K) ====================
+  const cmdPalette = document.getElementById('commandPalette');
+  const cmdInput = document.getElementById('cmdInput');
+  const cmdResults = document.getElementById('cmdResults');
+  const cmdPaletteBtn = document.getElementById('cmdPaletteBtn');
+  let cmdActiveIndex = 0;
+  let filteredCommands = [];
+
+  const commands = [
+    { group: 'NAVIGATE', label: '01. Selected Works', hint: '#work', action: () => scrollToSection('#work') },
+    { group: 'NAVIGATE', label: '02. Physics & Object Pooling Lab', hint: '#sandbox', action: () => scrollToSection('#sandbox') },
+    { group: 'NAVIGATE', label: '03. Technical Systems Matrix', hint: '#systems', action: () => scrollToSection('#systems') },
+    { group: 'NAVIGATE', label: '04. Experience Timeline', hint: '#experience', action: () => scrollToSection('#experience') },
+    { group: 'NAVIGATE', label: '05. Education & Certification', hint: '#credentials', action: () => scrollToSection('#credentials') },
+    { group: 'NAVIGATE', label: '06. Contact & Resume', hint: '#contact', action: () => scrollToSection('#contact') },
+    ...projects.map((p) => ({
+      group: 'CASE STUDY',
+      label: `${p.index}. ${p.title}`,
+      hint: p.category,
+      action: () => openProjectModal(p.id),
+    })),
+    { group: 'ACTION', label: 'Open Digital Business Card', hint: 'CARD', action: () => openBusinessCardModal() },
+    { group: 'ACTION', label: 'Share Business Card on WhatsApp', hint: 'WHATSAPP ↗', action: () => shareWhatsAppCard() },
+    { group: 'ACTION', label: 'Download Business Card PNG', hint: 'PNG ↓', action: () => downloadBusinessCardPng() },
+    { group: 'ACTION', label: 'Save Contact (.vcf vCard)', hint: 'VCF ↓', action: () => downloadVCard() },
+    { group: 'ACTION', label: 'Copy Email (mayankkatrodia@gmail.com)', hint: 'CLIPBOARD', action: () => copyText('mayankkatrodia@gmail.com', 'EMAIL COPIED // mayankkatrodia@gmail.com') },
+    { group: 'ACTION', label: 'Copy Phone (+91 99094 00874)', hint: 'CLIPBOARD', action: () => copyText('+91 99094 00874', 'PHONE COPIED // +91 99094 00874') },
+    { group: 'ACTION', label: 'Cycle Viewport Theme (Studio / Mono / Blueprint)', hint: 'THEME', action: () => cycleTheme() },
+    { group: 'ACTION', label: 'Toggle Blueprint Grid Overlay', hint: 'GRID', action: () => toggleBlueprintGrid() },
+    { group: 'ACTION', label: 'Print / Save PDF Resume', hint: 'PDF', action: () => window.print() },
+    { group: 'EXTERNAL', label: 'Open GitHub Profile', hint: 'github.com ↗', action: () => window.open('https://github.com/mayankkatrodia', '_blank', 'noopener') },
+    { group: 'EXTERNAL', label: 'Open LinkedIn Profile', hint: 'linkedin.com ↗', action: () => window.open('https://linkedin.com/in/mayank-katrodia-193161a7', '_blank', 'noopener') },
+  ];
+
+  function scrollToSection(hash) {
+    const el = document.querySelector(hash);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderCmdResults(query = '') {
+    const q = query.trim().toLowerCase();
+    filteredCommands = q
+      ? commands.filter((c) => c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q))
+      : commands;
+    cmdActiveIndex = 0;
+
+    if (!filteredCommands.length) {
+      cmdResults.innerHTML = `<div class="px-4 py-6 text-center font-mono text-xs text-muted uppercase">No matching commands</div>`;
+      return;
+    }
+
+    cmdResults.innerHTML = filteredCommands
+      .map(
+        (c, i) => `
+        <button
+          type="button"
+          data-cmd-idx="${i}"
+          class="cmd-item w-full px-4 py-3 flex items-center justify-between gap-4 text-left transition-colors ${
+            i === cmdActiveIndex ? 'bg-surfaceElevated text-pure' : 'text-chalk hover:bg-surfaceElevated/60'
+          }"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="font-mono text-[10px] px-1.5 py-0.5 border hairline text-accent shrink-0">${c.group}</span>
+            <span class="text-sm truncate">${c.label}</span>
+          </div>
+          <span class="font-mono text-[10px] text-muted uppercase shrink-0">${c.hint}</span>
+        </button>
+      `
+      )
+      .join('');
+
+    cmdResults.querySelectorAll('.cmd-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-cmd-idx'));
+        executeCmd(idx);
+      });
+    });
+  }
+
+  function updateCmdSelection() {
+    const items = cmdResults.querySelectorAll('.cmd-item');
+    items.forEach((el, i) => {
+      el.classList.toggle('bg-surfaceElevated', i === cmdActiveIndex);
+      el.classList.toggle('text-pure', i === cmdActiveIndex);
+      if (i === cmdActiveIndex) el.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function executeCmd(idx) {
+    const cmd = filteredCommands[idx];
+    if (!cmd) return;
+    closeCommandPalette();
+    cmd.action();
+  }
+
+  function openCommandPalette() {
+    if (!cmdPalette) return;
+    if (modal && !modal.classList.contains('hidden')) closeProjectModal();
+    cmdPalette.classList.remove('hidden');
+    cmdPalette.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    cmdInput.value = '';
+    renderCmdResults('');
+    setTimeout(() => cmdInput.focus(), 20);
+  }
+
+  function closeCommandPalette() {
+    if (!cmdPalette) return;
+    cmdPalette.classList.add('hidden');
+    cmdPalette.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  cmdPaletteBtn?.addEventListener('click', openCommandPalette);
+  cmdPalette?.addEventListener('click', (e) => {
+    if (e.target === cmdPalette) closeCommandPalette();
+  });
+  cmdInput?.addEventListener('input', (e) => renderCmdResults(e.target.value));
+
+  // Global Keyboard Shortcuts
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdPalette.classList.contains('hidden')) openCommandPalette();
+      else closeCommandPalette();
+      return;
+    }
+
+    if (!cmdPalette.classList.contains('hidden')) {
+      if (e.key === 'Escape') closeCommandPalette();
+      else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (filteredCommands.length) {
+          cmdActiveIndex = (cmdActiveIndex + 1) % filteredCommands.length;
+          updateCmdSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (filteredCommands.length) {
+          cmdActiveIndex = (cmdActiveIndex - 1 + filteredCommands.length) % filteredCommands.length;
+          updateCmdSelection();
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        executeCmd(cmdActiveIndex);
+      }
+      return;
+    }
+
+    if (modal && !modal.classList.contains('hidden')) {
+      if (e.key === 'Escape') closeProjectModal();
+      else if (e.key === 'ArrowRight') stepModalProject(1);
+      else if (e.key === 'ArrowLeft') stepModalProject(-1);
+    }
+
+    if (bcardModal && !bcardModal.classList.contains('hidden')) {
+      if (e.key === 'Escape') closeBusinessCardModal();
+    }
+  });
+
+  // ==================== 5B. DIGITAL BUSINESS CARD & WHATSAPP SHARE ====================
+  const bcardModal = document.getElementById('businessCardModal');
+  const closeCardModalBtn = document.getElementById('closeCardModalBtn');
+  const flipCardBtn = document.getElementById('flipCardBtn');
+  const bcardInner = document.getElementById('bcardInner');
+
+  const PORTFOLIO_URL =
+    window.location.protocol === 'http:' || window.location.protocol === 'https:'
+      ? window.location.href.split('#')[0]
+      : 'https://mayankkatrodia.github.io/GameDev-Portfolio/';
+
+  function openBusinessCardModal() {
+    if (!bcardModal) return;
+    if (modal && !modal.classList.contains('hidden')) closeProjectModal();
+    if (cmdPalette && !cmdPalette.classList.contains('hidden')) closeCommandPalette();
+    bcardModal.classList.remove('hidden');
+    bcardModal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+  window.openBusinessCardModal = openBusinessCardModal;
+
+  function closeBusinessCardModal() {
+    if (!bcardModal) return;
+    bcardModal.classList.add('hidden');
+    bcardModal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  function flipBusinessCard() {
+    if (!bcardInner) return;
+    bcardInner.classList.toggle('is-flipped');
+  }
+
+  closeCardModalBtn?.addEventListener('click', closeBusinessCardModal);
+  flipCardBtn?.addEventListener('click', flipBusinessCard);
+  bcardInner?.addEventListener('click', flipBusinessCard);
+  bcardModal?.addEventListener('click', (e) => {
+    if (e.target === bcardModal) closeBusinessCardModal();
+  });
+
+  // Subtle Spotlight Shine on Business Card Faces
+  bcardInner?.addEventListener('mousemove', (e) => {
+    const rect = bcardInner.getBoundingClientRect();
+    const x = `${e.clientX - rect.left}px`;
+    const y = `${e.clientY - rect.top}px`;
+    bcardInner.querySelectorAll('.bcard-face').forEach((face) => {
+      face.style.setProperty('--card-mx', x);
+      face.style.setProperty('--card-my', y);
+    });
+  });
+
+  // 1-Click WhatsApp Formatted Business Card Share
+  function getWhatsAppCardText() {
+    return [
+      '*MAYANK KATRODIA*',
+      '_Game Developer — Unreal Engine 5 (Blueprints & C++) • Unity (C#)_',
+      '━━━━━━━━━━━━━━━━━━━━',
+      '• 7+ Years in Games Industry | 40+ Shipped Titles',
+      '• Real-Time Multiplayer, Physics, AI-NPC & Tooling',
+      '• Location: Rajkot, Gujarat, India',
+      '',
+      '📞 Phone: +91 99094 00874',
+      '✉️ Email: mayankkatrodia@gmail.com',
+      `🌐 Portfolio: ${PORTFOLIO_URL}`,
+      '💻 GitHub: https://github.com/mayankkatrodia',
+      '🔗 LinkedIn: https://linkedin.com/in/mayank-katrodia-193161a7',
+    ].join('\n');
+  }
+
+  function shareWhatsAppCard() {
+    const text = encodeURIComponent(getWhatsAppCardText());
+    window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+    showToast('OPENING WHATSAPP SHARE...');
+  }
+  window.shareWhatsAppCard = shareWhatsAppCard;
+
+  // 1-Click Direct WhatsApp Chat with Mayank
+  function chatOnWhatsApp() {
+    const msg = encodeURIComponent('Hi Mayank, I saw your Game Developer portfolio and would love to connect!');
+    window.open(`https://wa.me/919909400874?text=${msg}`, '_blank', 'noopener,noreferrer');
+    showToast('OPENING WHATSAPP CHAT...');
+  }
+  window.chatOnWhatsApp = chatOnWhatsApp;
+
+  // Render High-Resolution 1050x600 Studio Business Card PNG on Canvas
+  function renderBusinessCardCanvas() {
+    const c = document.createElement('canvas');
+    c.width = 1050;
+    c.height = 600;
+    const ctx = c.getContext('2d');
+
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#FF4D00';
+
+    // Background Gradient
+    const bg = ctx.createLinearGradient(0, 0, 1050, 600);
+    bg.addColorStop(0, '#0D0D12');
+    bg.addColorStop(1, '#050507');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1050, 600);
+
+    // Subtle Blueprint Grid
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+    ctx.lineWidth = 1;
+    for (let x = 50; x < 1050; x += 50) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, 600);
+      ctx.stroke();
+    }
+    for (let y = 50; y < 600; y += 50) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(1050, y);
+      ctx.stroke();
+    }
+
+    // Outer Frame + Top Accent Bar
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(24, 24, 1002, 552);
+
+    ctx.fillStyle = accent;
+    ctx.fillRect(24, 24, 1002, 5);
+
+    // Wireframe MK Monogram Box (Top Left)
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(64, 68, 76, 76);
+
+    // Geometric M + K
+    ctx.strokeStyle = '#FAFAFA';
+    ctx.lineWidth = 3.6;
+    ctx.lineCap = 'square';
+    ctx.beginPath();
+    ctx.moveTo(78, 124);
+    ctx.lineTo(78, 88);
+    ctx.lineTo(91, 108);
+    ctx.lineTo(104, 88);
+    ctx.lineTo(104, 124);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(114, 88);
+    ctx.lineTo(114, 124);
+    ctx.moveTo(128, 88);
+    ctx.lineTo(114, 106);
+    ctx.lineTo(128, 124);
+    ctx.stroke();
+
+    ctx.fillStyle = accent;
+    ctx.fillRect(125, 84, 7, 7);
+
+    // Top-Left Tag Next to Monogram
+    ctx.fillStyle = '#FAFAFA';
+    ctx.font = '600 18px "JetBrains Mono", monospace';
+    ctx.fillText('UE5 & UNITY ENGINEER', 162, 100);
+    ctx.fillStyle = '#A1A1AA';
+    ctx.font = '400 15px "JetBrains Mono", monospace';
+    ctx.fillText('7+ YRS EXPERIENCE  //  40+ SHIPPED TITLES', 162, 128);
+
+    // Top-Right Location Badge
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(838, 72, 148, 36);
+    ctx.fillStyle = accent;
+    ctx.font = '600 15px "JetBrains Mono", monospace';
+    ctx.fillText('RAJKOT, IN', 864, 96);
+
+    // Subtle Wireframe Diamond Graphic (Right Background)
+    ctx.save();
+    ctx.translate(875, 315);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, -105);
+    ctx.lineTo(105, 0);
+    ctx.lineTo(0, 105);
+    ctx.lineTo(-105, 0);
+    ctx.closePath();
+    ctx.stroke();
+
+    ctx.strokeStyle = accent;
+    ctx.globalAlpha = 0.45;
+    ctx.beginPath();
+    ctx.moveTo(0, -64);
+    ctx.lineTo(64, 0);
+    ctx.lineTo(0, 64);
+    ctx.lineTo(-64, 0);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = accent;
+    ctx.fillRect(-5, -5, 10, 10);
+    ctx.restore();
+
+    // Main Name & Role
+    ctx.fillStyle = '#FAFAFA';
+    ctx.font = '700 62px "Space Grotesk", system-ui, sans-serif';
+    ctx.fillText('MAYANK KATRODIA', 64, 268);
+
+    ctx.fillStyle = '#D4D4D8';
+    ctx.font = '400 26px "Space Grotesk", system-ui, sans-serif';
+    ctx.fillText('Game Developer  —  Unreal Engine 5 (BP & C++)  •  Unity (C#)', 64, 316);
+
+    ctx.fillStyle = '#A1A1AA';
+    ctx.font = '400 17px "JetBrains Mono", monospace';
+    ctx.fillText('MULTIPLAYER SYSTEMS  •  PHYSICS  •  AI-NPC  •  EDITOR TOOLING', 64, 362);
+
+    // Divider Line
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(64, 422);
+    ctx.lineTo(986, 422);
+    ctx.stroke();
+
+    // Contact Details Grid (Bottom)
+    ctx.font = '500 18px "JetBrains Mono", monospace';
+    ctx.fillStyle = accent;
+    ctx.fillText('TEL', 64, 466);
+    ctx.fillStyle = '#FAFAFA';
+    ctx.fillText('+91 99094 00874', 124, 466);
+
+    ctx.fillStyle = accent;
+    ctx.fillText('MAIL', 64, 506);
+    ctx.fillStyle = '#FAFAFA';
+    ctx.fillText('mayankkatrodia@gmail.com', 124, 506);
+
+    ctx.fillStyle = accent;
+    ctx.fillText('WEB', 540, 466);
+    ctx.fillStyle = '#D4D4D8';
+    ctx.fillText('mayankkatrodia.github.io/GameDev-Portfolio', 600, 466);
+
+    ctx.fillStyle = accent;
+    ctx.fillText('GIT', 540, 506);
+    ctx.fillStyle = '#D4D4D8';
+    ctx.fillText('github.com/mayankkatrodia', 600, 506);
+
+    return c;
+  }
+
+  function downloadBusinessCardPng() {
+    const canvas = renderBusinessCardCanvas();
+    const link = document.createElement('a');
+    link.download = 'Mayank-Katrodia-Business-Card.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('BUSINESS CARD PNG DOWNLOADED');
+  }
+  window.downloadBusinessCardPng = downloadBusinessCardPng;
+
+  // Share PNG Business Card natively on Mobile (WhatsApp / Share Sheet) with graceful desktop fallback
+  function shareBusinessCardImage() {
+    const canvas = renderBusinessCardCanvas();
+    canvas.toBlob(async (blob) => {
+      if (!blob) {
+        shareWhatsAppCard();
+        return;
+      }
+      const file = new File([blob], 'Mayank-Katrodia-Business-Card.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            title: 'Mayank Katrodia — Game Developer',
+            text: getWhatsAppCardText(),
+            files: [file],
+          });
+          showToast('BUSINESS CARD SHARED');
+          return;
+        } catch {
+          // User cancelled or share failed; do not force fallback if cancelled
+          return;
+        }
+      }
+      // Desktop fallback: download PNG + open WhatsApp share
+      downloadBusinessCardPng();
+      showToast('PNG SAVED — ATTACH IN WHATSAPP OR USE SHARE BUTTON');
+    }, 'image/png');
+  }
+  window.shareBusinessCardImage = shareBusinessCardImage;
+
+  // 1-Click vCard (.vcf) Contact Export for iOS / Android Contacts
+  function downloadVCard() {
+    const vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Katrodia;Mayank;;;',
+      'FN:Mayank Katrodia',
+      'TITLE:Game Developer (Unreal Engine 5 & Unity)',
+      'TEL;TYPE=CELL,VOICE:+919909400874',
+      'EMAIL;TYPE=INTERNET:mayankkatrodia@gmail.com',
+      `URL:${PORTFOLIO_URL}`,
+      'ADR;TYPE=WORK:;;Rajkot;Gujarat;;India',
+      'NOTE:7+ years in Games Industry (UE5 Blueprints & C++, Unity C#). 40+ shipped titles. GitHub: https://github.com/mayankkatrodia | LinkedIn: https://linkedin.com/in/mayank-katrodia-193161a7',
+      'END:VCARD',
+    ].join('\r\n');
+
+    const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Mayank-Katrodia.vcf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    showToast('CONTACT CARD (.VCF) DOWNLOADED');
+  }
+  window.downloadVCard = downloadVCard;
+
+  // ==================== 6. MOBILE MENU, CONTACT FORM, SCROLL UX ====================
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuIconOpen = document.getElementById('menuIconOpen');
+  const menuIconClose = document.getElementById('menuIconClose');
+
+  function toggleMobileMenu() {
+    const isHidden = mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    menuIconOpen.classList.toggle('hidden', isHidden);
+    menuIconClose.classList.toggle('hidden', !isHidden);
+    mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+  }
+
+  mobileMenuBtn?.addEventListener('click', toggleMobileMenu);
+  document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+    });
+  });
+
+  // Mailto Contact Form
+  document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('senderName').value.trim();
+    const subject = document.getElementById('senderSubject').value.trim();
+    const message = document.getElementById('senderMessage').value.trim();
+    const body = `Hi Mayank,%0D%0A%0D%0A${encodeURIComponent(message)}%0D%0A%0D%0ABest regards,%0D%0A${encodeURIComponent(name)}`;
+    window.location.href = `mailto:mayankkatrodia@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    showToast('OPENING EMAIL CLIENT...');
+  });
+
+  // Spotlight Hover Binding
+  function bindSpotlightCards() {
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      if (card.dataset.spotlightBound) return;
+      card.dataset.spotlightBound = '1';
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+  bindSpotlightCards();
+
+  // Scroll Progress + Active Nav Highlight
+  const scrollProgressEl = document.getElementById('scrollProgress');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = ['work', 'sandbox', 'systems', 'experience', 'credentials', 'contact']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  function onScroll() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (scrollProgressEl && docHeight > 0) {
+      scrollProgressEl.style.width = `${Math.min((scrollTop / docHeight) * 100, 100)}%`;
+    }
+
+    let current = '';
+    const offset = scrollTop + window.innerHeight * 0.35;
+    for (const sec of sections) {
+      if (sec.offsetTop <= offset) current = sec.id;
+    }
+    navLinks.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('data-section') === current);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Scroll Reveal Observer
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+  document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+  // Animated Stat Counters
+  if (!prefersReducedMotion) {
+    document.querySelectorAll('.stat-counter').forEach((el) => {
+      const target = Number(el.getAttribute('data-target')) || 0;
+      const pad = Number(el.getAttribute('data-pad')) || 0;
+      const duration = 1100;
+      const start = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const val = Math.round(eased * target);
+        el.textContent = String(val).padStart(pad, '0');
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  // ==================== 7. REAL-TIME 3D ENGINE VIEWPORT (HERO) ====================
+  (function initHeroViewport() {
+    const canvas = document.getElementById('heroCanvas');
+    const gizmoCanvas = document.getElementById('gizmoCanvas');
+    const heroSection = document.getElementById('heroSection');
+    if (!canvas || !heroSection) return;
+
+    const ctx = canvas.getContext('2d');
+    const gCtx = gizmoCanvas ? gizmoCanvas.getContext('2d') : null;
+    const hudFps = document.getElementById('hudFps');
+    const hudMs = document.getElementById('hudMs');
+    const hudCam = document.getElementById('hudCam');
+    const modeBtn = document.getElementById('viewportModeBtn');
+
+    const MODES = ['WIREFRAME', 'HYBRID', 'POINTS'];
+    let modeIdx = 0;
+
+    modeBtn?.addEventListener('click', () => {
+      modeIdx = (modeIdx + 1) % MODES.length;
+      modeBtn.textContent = `[${MODES[modeIdx]}]`;
+      showToast(`3D VIEWPORT // ${MODES[modeIdx]} MODE`);
+    });
+
+    let width = 0;
+    let height = 0;
+    let isVisible = true;
+    let time = 0;
+    let lastFrameTime = performance.now();
+    let fpsAccum = 0;
+    let fpsFrames = 0;
+    let lastHudUpdate = performance.now();
+
+    // Camera orbital state
+    const targetCam = { yaw: 0.25, pitch: 0.34 };
+    const cam = { yaw: 0.25, pitch: 0.34 };
+
+    // Build Icosahedron Geometry (Focal 3D Engine Mesh)
+    const phi = (1 + Math.sqrt(5)) / 2;
+    const rawVerts = [
+      [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+      [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+      [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1],
+    ].map(([x, y, z]) => {
+      const len = Math.hypot(x, y, z);
+      return { x: x / len, y: y / len, z: z / len };
+    });
+
+    const icoEdges = [];
+    for (let i = 0; i < rawVerts.length; i++) {
+      for (let j = i + 1; j < rawVerts.length; j++) {
+        const d = Math.hypot(
+          rawVerts[i].x - rawVerts[j].x,
+          rawVerts[i].y - rawVerts[j].y,
+          rawVerts[i].z - rawVerts[j].z
+        );
+        if (d < 1.15) icoEdges.push([i, j]);
+      }
+    }
+
+    function resize() {
+      const rect = heroSection.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', (e) => {
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = (e.clientY / window.innerHeight) * 2 - 1;
+      targetCam.yaw = 0.25 + nx * 0.42;
+      targetCam.pitch = 0.34 + ny * 0.22;
+    });
+
+    // Pause when Hero is scrolled out of view
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0].isIntersecting;
+      },
+      { threshold: 0.01 }
+    );
+    heroObserver.observe(heroSection);
+
+    function rotate3D(x, y, z, yaw, pitch) {
+      // Rotate Y (yaw)
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+      // Rotate X (pitch)
+      const cosP = Math.cos(pitch);
+      const sinP = Math.sin(pitch);
+      const y2 = y * cosP - z1 * sinP;
+      const z2 = y * sinP + z1 * cosP;
+      return { x: x1, y: y2, z: z2 };
+    }
+
+    function drawGizmo(yaw, pitch) {
+      if (!gCtx || !gizmoCanvas) return;
+      const gw = gizmoCanvas.width;
+      const gh = gizmoCanvas.height;
+      gCtx.clearRect(0, 0, gw, gh);
+
+      const cx = gw * 0.5;
+      const cy = gh * 0.54;
+      const scale = 30;
+      const axes = [
+        { label: 'X', v: { x: 1, y: 0, z: 0 }, color: '#FF4D00' },
+        { label: 'Y', v: { x: 0, y: -1, z: 0 }, color: '#22C55E' },
+        { label: 'Z', v: { x: 0, y: 0, z: 1 }, color: '#3B82F6' },
+      ];
+
+      const projected = axes
+        .map((a) => {
+          const r = rotate3D(a.v.x, a.v.y, a.v.z, yaw, pitch);
+          return { ...a, rx: r.x, ry: r.y, rz: r.z };
+        })
+        .sort((a, b) => a.rz - b.rz);
+
+      // Subtle origin ring
+      gCtx.strokeStyle = 'rgba(255,255,255,0.14)';
+      gCtx.lineWidth = 1;
+      gCtx.beginPath();
+      gCtx.arc(cx, cy, scale, 0, Math.PI * 2);
+      gCtx.stroke();
+
+      projected.forEach((a) => {
+        const px = cx + a.rx * scale;
+        const py = cy + a.ry * scale;
+        gCtx.strokeStyle = a.color;
+        gCtx.lineWidth = 1.6;
+        gCtx.beginPath();
+        gCtx.moveTo(cx, cy);
+        gCtx.lineTo(px, py);
+        gCtx.stroke();
+
+        gCtx.fillStyle = a.color;
+        gCtx.beginPath();
+        gCtx.arc(px, py, 2.5, 0, Math.PI * 2);
+        gCtx.fill();
+
+        gCtx.font = '600 9px "JetBrains Mono", monospace';
+        gCtx.fillText(a.label, px + (a.rx >= 0 ? 5 : -11), py + 3);
+      });
+    }
+
+    function getAccentColor() {
+      return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#FF4D00';
+    }
+
+    function render(now) {
+      requestAnimationFrame(render);
+      if (!isVisible) {
+        lastFrameTime = now;
+        return;
+      }
+
+      const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+      lastFrameTime = now;
+
+      if (!prefersReducedMotion) {
+        time += dt;
+      }
+
+      // Smooth camera interpolation
+      cam.yaw += (targetCam.yaw - cam.yaw) * 0.06;
+      cam.pitch += (targetCam.pitch - cam.pitch) * 0.06;
+
+      // Update HUD telemetry every 250ms
+      fpsFrames++;
+      fpsAccum += dt;
+      if (now - lastHudUpdate > 250) {
+        const avgDt = fpsAccum / Math.max(fpsFrames, 1);
+        const fps = Math.min(Math.round(1 / Math.max(avgDt, 0.001)), 144);
+        if (hudFps) hudFps.textContent = String(fps);
+        if (hudMs) hudMs.textContent = (avgDt * 1000).toFixed(1);
+        if (hudCam) hudCam.textContent = `${cam.yaw.toFixed(2)}, ${cam.pitch.toFixed(2)}`;
+        fpsAccum = 0;
+        fpsFrames = 0;
+        lastHudUpdate = now;
+      }
+
+      ctx.clearRect(0, 0, width, height);
+      const accent = getAccentColor();
+      const mode = MODES[modeIdx];
+      const fov = Math.min(width, height) * 0.95;
+
+      // --- A. 3D Procedural Wireframe Terrain Floor ---
+      const cols = width < 768 ? 14 : 24;
+      const rows = width < 768 ? 10 : 14;
+      const spacing = 1.15;
+      const gridPoints = [];
+
+      for (let r = 0; r < rows; r++) {
+        const rowArr = [];
+        for (let c = 0; c < cols; c++) {
+          const gx = (c - (cols - 1) / 2) * spacing;
+          const gz = (r - rows * 0.35) * spacing + 4.5;
+          const wave =
+            Math.sin(gx * 0.55 + time * 0.85) * 0.42 +
+            Math.cos(gz * 0.48 - time * 0.65) * 0.35;
+          const gy = 2.6 + wave;
+
+          const rot = rotate3D(gx, gy, gz, cam.yaw * 0.35, cam.pitch * 0.45);
+          const depth = rot.z + 7.5;
+          if (depth > 0.6) {
+            const scale = fov / depth;
+            rowArr.push({
+              x: width * 0.56 + rot.x * scale,
+              y: height * 0.52 + rot.y * scale,
+              depth,
+              wave,
+            });
+          } else {
+            rowArr.push(null);
+          }
+        }
+        gridPoints.push(rowArr);
+      }
+
+      // Draw Terrain Edges or Points
+      if (mode === 'WIREFRAME' || mode === 'HYBRID') {
+        ctx.lineWidth = 0.75;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const p = gridPoints[r][c];
+            if (!p) continue;
+            const alpha = Math.max(0.03, Math.min(0.24, (1 - p.depth / 22) * 0.28));
+            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+
+            if (c + 1 < cols && gridPoints[r][c + 1]) {
+              const pRight = gridPoints[r][c + 1];
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(pRight.x, pRight.y);
+              ctx.stroke();
+            }
+            if (r + 1 < rows && gridPoints[r + 1][c]) {
+              const pDown = gridPoints[r + 1][c];
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(pDown.x, pDown.y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      if (mode === 'POINTS' || mode === 'HYBRID') {
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const p = gridPoints[r][c];
+            if (!p) continue;
+            const alpha = Math.max(0.08, Math.min(0.65, (1 - p.depth / 20) * 0.75));
+            ctx.fillStyle = p.wave > 0.45 ? accent : `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+            ctx.fillRect(p.x - 1.1, p.y - 1.1, 2.2, 2.2);
+          }
+        }
+      }
+
+      // --- B. Floating Geodesic Engine Core (Positioned Right of Headline) ---
+      const coreCenterX = width < 1024 ? width * 0.78 : width * 0.76;
+      const coreCenterY = height * 0.42;
+      const coreRadius = width < 768 ? 85 : 138;
+      const coreYaw = time * 0.32 + cam.yaw * 1.4;
+      const corePitch = time * 0.21 + cam.pitch * 1.2;
+
+      const projCore = rawVerts.map((v) => {
+        const rot = rotate3D(v.x, v.y, v.z, coreYaw, corePitch);
+        const perspective = 3.2 / (3.2 - rot.z);
+        return {
+          x: coreCenterX + rot.x * coreRadius * perspective,
+          y: coreCenterY + rot.y * coreRadius * perspective,
+          z: rot.z,
+        };
+      });
+
+      // Outer wireframe edges
+      if (mode !== 'POINTS') {
+        icoEdges.forEach(([i, j]) => {
+          const a = projCore[i];
+          const b = projCore[j];
+          const avgZ = (a.z + b.z) * 0.5;
+          const alpha = Math.max(0.08, Math.min(0.52, (avgZ + 1.3) * 0.24));
+          ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = avgZ > 0 ? 1.1 : 0.65;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        });
+      }
+
+      // Inner nested wireframe core with accent highlight
+      const innerScale = 0.52;
+      const projInner = rawVerts.map((v) => {
+        const rot = rotate3D(v.x, v.y, v.z, -coreYaw * 1.35, corePitch * 0.8);
+        const perspective = 3.2 / (3.2 - rot.z);
+        return {
+          x: coreCenterX + rot.x * coreRadius * innerScale * perspective,
+          y: coreCenterY + rot.y * coreRadius * innerScale * perspective,
+          z: rot.z,
+        };
+      });
+
+      ctx.strokeStyle = accent;
+      ctx.globalAlpha = 0.42;
+      ctx.lineWidth = 0.85;
+      icoEdges.forEach(([i, j]) => {
+        const a = projInner[i];
+        const b = projInner[j];
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+
+      // Vertices markers
+      projCore.forEach((v, idx) => {
+        const size = v.z > 0 ? 2.4 : 1.5;
+        ctx.fillStyle = idx % 4 === 0 ? accent : 'rgba(255, 255, 255, 0.85)';
+        ctx.fillRect(v.x - size * 0.5, v.y - size * 0.5, size, size);
+      });
+
+      // Draw Synchronized 3D Axis Gizmo
+      drawGizmo(coreYaw, corePitch);
+    }
+
+    resize();
+    requestAnimationFrame(render);
+  })();
+
+  // ==================== 8. INTERACTIVE PHYSICS & OBJECT POOLING LAB ====================
+  (function initPhysicsLab() {
+    const canvas = document.getElementById('physicsCanvas');
+    const section = document.getElementById('sandbox');
+    if (!canvas || !section) return;
+
+    const ctx = canvas.getContext('2d');
+    const simActiveEl = document.getElementById('simActive');
+    const simReusedEl = document.getElementById('simReused');
+    const simAllocsEl = document.getElementById('simAllocs');
+    const simCollisionsEl = document.getElementById('simCollisions');
+    const simPoolBadge = document.getElementById('simPoolBadge');
+    const poolToggleBtn = document.getElementById('simPoolToggleBtn');
+    const burstBtn = document.getElementById('simBurstBtn');
+    const clearBtn = document.getElementById('simClearBtn');
+    const gravitySlider = document.getElementById('gravitySlider');
+    const bounceSlider = document.getElementById('bounceSlider');
+    const gravityValEl = document.getElementById('gravityVal');
+    const bounceValEl = document.getElementById('bounceVal');
+
+    let width = 0;
+    let height = 0;
+    let isVisible = false;
+
+    const MAX_BODIES = 42;
+    let poolingEnabled = true;
+    let gravity = 0.45;
+    let restitution = 0.78;
+
+    let activeBodies = [];
+    const pool = [];
+    let poolReused = 0;
+    let heapAllocs = 0;
+    let collisionCount = 0;
+
+    // Slingshot Drag State
+    const drag = { active: false, startX: 0, startY: 0, currX: 0, currY: 0 };
+
+    // Pre-warm Object Pool
+    for (let i = 0; i < MAX_BODIES; i++) {
+      pool.push({
+        x: 0, y: 0, vx: 0, vy: 0, r: 12, angle: 0, vAngle: 0, accent: false,
+      });
+    }
+    heapAllocs = MAX_BODIES;
+
+    function spawnBody(x, y, vx = (Math.random() - 0.5) * 7, vy = (Math.random() - 0.5) * 4 - 2) {
+      let body = null;
+
+      if (activeBodies.length >= MAX_BODIES) {
+        const oldest = activeBodies.shift();
+        if (poolingEnabled) {
+          pool.push(oldest);
+        }
+      }
+
+      if (poolingEnabled && pool.length > 0) {
+        body = pool.pop();
+        poolReused++;
+      } else {
+        body = {};
+        heapAllocs++;
+      }
+
+      body.x = x;
+      body.y = y;
+      body.vx = vx;
+      body.vy = vy;
+      body.r = 9 + Math.random() * 11;
+      body.angle = Math.random() * Math.PI * 2;
+      body.vAngle = (Math.random() - 0.5) * 0.14;
+      body.accent = Math.random() < 0.28;
+      activeBodies.push(body);
+      updateProfilerUI();
+    }
+
+    function updateProfilerUI() {
+      if (simActiveEl) simActiveEl.textContent = String(activeBodies.length);
+      if (simReusedEl) simReusedEl.textContent = String(poolReused);
+      if (simAllocsEl) simAllocsEl.textContent = String(heapAllocs);
+      if (simCollisionsEl) simCollisionsEl.textContent = String(collisionCount);
+    }
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resize);
+
+    // Controls
+    gravitySlider?.addEventListener('input', (e) => {
+      gravity = Number(e.target.value) / 100;
+      if (gravityValEl) gravityValEl.textContent = `${gravity.toFixed(2)} G`;
+    });
+
+    bounceSlider?.addEventListener('input', (e) => {
+      restitution = Number(e.target.value) / 100;
+      if (bounceValEl) bounceValEl.textContent = restitution.toFixed(2);
+    });
+
+    poolToggleBtn?.addEventListener('click', () => {
+      poolingEnabled = !poolingEnabled;
+      poolToggleBtn.textContent = poolingEnabled ? 'POOL: ON' : 'POOL: OFF';
+      if (simPoolBadge) {
+        simPoolBadge.textContent = poolingEnabled ? 'POOLING: ENABLED' : 'POOLING: DISABLED (GC ALLOC)';
+        simPoolBadge.className = poolingEnabled
+          ? 'px-2.5 py-1 bg-accent-soft border border-accent text-pure'
+          : 'px-2.5 py-1 bg-void/85 border hairline text-silver';
+      }
+      showToast(poolingEnabled ? 'OBJECT POOLING // ENABLED (ZERO GC)' : 'OBJECT POOLING // DISABLED (HEAP ALLOC)');
+    });
+
+    burstBtn?.addEventListener('click', () => {
+      for (let i = 0; i < 12; i++) {
+        spawnBody(
+          width * (0.2 + Math.random() * 0.6),
+          height * (0.15 + Math.random() * 0.25),
+          (Math.random() - 0.5) * 10,
+          (Math.random() - 0.5) * 5
+        );
+      }
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      while (activeBodies.length) {
+        const b = activeBodies.pop();
+        if (poolingEnabled) pool.push(b);
+      }
+      collisionCount = 0;
+      updateProfilerUI();
+      showToast('SIMULATION RESET');
+    });
+
+    // Pointer Interactions (Click or Drag-to-Slingshot)
+    function getLocalCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      const pos = getLocalCoords(e);
+      drag.active = true;
+      drag.startX = pos.x;
+      drag.startY = pos.y;
+      drag.currX = pos.x;
+      drag.currY = pos.y;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!drag.active) return;
+      const pos = getLocalCoords(e);
+      drag.currX = pos.x;
+      drag.currY = pos.y;
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      if (!drag.active) return;
+      const pos = getLocalCoords(e);
+      const dx = drag.startX - pos.x;
+      const dy = drag.startY - pos.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 8) {
+        spawnBody(drag.startX, drag.startY, dx * 0.14, dy * 0.14);
+      } else {
+        spawnBody(pos.x, pos.y);
+      }
+      drag.active = false;
+    });
+
+    // Observe visibility & seed initial bodies on first view
+    let seeded = false;
+    const labObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0].isIntersecting;
+        if (isVisible && !seeded) {
+          seeded = true;
+          resize();
+          for (let i = 0; i < 10; i++) {
+            spawnBody(width * (0.2 + Math.random() * 0.6), height * (0.2 + Math.random() * 0.3));
+          }
+        }
+      },
+      { threshold: 0.05 }
+    );
+    labObserver.observe(section);
+
+    function stepPhysics() {
+      const n = activeBodies.length;
+
+      // Integrate velocity & wall collisions
+      for (let i = 0; i < n; i++) {
+        const b = activeBodies[i];
+        b.vy += gravity;
+        b.x += b.vx;
+        b.y += b.vy;
+        b.angle += b.vAngle;
+
+        // Air damping
+        b.vx *= 0.996;
+        b.vy *= 0.996;
+
+        // Floor / Ceiling
+        if (b.y + b.r > height) {
+          b.y = height - b.r;
+          b.vy = -b.vy * restitution;
+          b.vx *= 0.96;
+          if (Math.abs(b.vy) > 1.2) collisionCount++;
+        } else if (b.y - b.r < 0) {
+          b.y = b.r;
+          b.vy = -b.vy * restitution;
+        }
+
+        // Left / Right walls
+        if (b.x + b.r > width) {
+          b.x = width - b.r;
+          b.vx = -b.vx * restitution;
+          collisionCount++;
+        } else if (b.x - b.r < 0) {
+          b.x = b.r;
+          b.vx = -b.vx * restitution;
+          collisionCount++;
+        }
+      }
+
+      // Circle-Circle Elastic Collisions
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          const a = activeBodies[i];
+          const b = activeBodies[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy);
+          const minDist = a.r + b.r;
+
+          if (dist > 0 && dist < minDist) {
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const overlap = (minDist - dist) * 0.5;
+            a.x -= nx * overlap;
+            a.y -= ny * overlap;
+            b.x += nx * overlap;
+            b.y += ny * overlap;
+
+            const rvx = b.vx - a.vx;
+            const rvy = b.vy - a.vy;
+            const velAlongNormal = rvx * nx + rvy * ny;
+            if (velAlongNormal < 0) {
+              const impulse = (-(1 + restitution) * velAlongNormal) * 0.5;
+              a.vx -= impulse * nx;
+              a.vy -= impulse * ny;
+              b.vx += impulse * nx;
+              b.vy += impulse * ny;
+              collisionCount++;
+            }
+          }
+        }
+      }
+    }
+
+    let frameTick = 0;
+    function renderPhysics() {
+      requestAnimationFrame(renderPhysics);
+      if (!isVisible) return;
+
+      stepPhysics();
+      frameTick++;
+      if (frameTick % 6 === 0) updateProfilerUI();
+
+      ctx.clearRect(0, 0, width, height);
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#FF4D00';
+
+      // Subtle Engineering Grid Backdrop
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+      ctx.lineWidth = 1;
+      const step = 40;
+      for (let x = step; x < width; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = step; y < height; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      // Draw Rigid Bodies
+      for (let i = 0; i < activeBodies.length; i++) {
+        const b = activeBodies[i];
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.angle);
+
+        ctx.fillStyle = b.accent ? 'rgba(255, 77, 0, 0.14)' : 'rgba(255, 255, 255, 0.05)';
+        ctx.strokeStyle = b.accent ? accent : 'rgba(255, 255, 255, 0.72)';
+        ctx.lineWidth = 1.3;
+
+        ctx.beginPath();
+        ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Orientation Radius Tick (shows rotation clearly)
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(b.r, 0);
+        ctx.stroke();
+
+        ctx.fillStyle = b.accent ? accent : '#FAFAFA';
+        ctx.fillRect(-1.5, -1.5, 3, 3);
+        ctx.restore();
+      }
+
+      // Draw Slingshot Vector when Dragging
+      if (drag.active) {
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(drag.startX, drag.startY);
+        ctx.lineTo(drag.currX, drag.currY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.arc(drag.startX, drag.startY, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    resize();
+    requestAnimationFrame(renderPhysics);
+  })();
+})();
