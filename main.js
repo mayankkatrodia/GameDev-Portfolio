@@ -874,27 +874,34 @@
     ctx.lineTo(986, 422);
     ctx.stroke();
 
-    // Contact Details Grid (Bottom)
-    ctx.font = '500 18px "JetBrains Mono", monospace';
+    // Contact Details Grid (Bottom) — cleanly spaced inside 64..986 bounds
+    ctx.font = '600 15px "JetBrains Mono", monospace';
     ctx.fillStyle = accent;
-    ctx.fillText('TEL', 64, 466);
+    ctx.fillText('TEL', 64, 468);
     ctx.fillStyle = '#FAFAFA';
-    ctx.fillText('+91 99094 00874', 124, 466);
+    ctx.font = '500 16px "JetBrains Mono", monospace';
+    ctx.fillText('+91 99094 00874', 122, 468, 320);
 
+    ctx.font = '600 15px "JetBrains Mono", monospace';
     ctx.fillStyle = accent;
-    ctx.fillText('MAIL', 64, 506);
+    ctx.fillText('MAIL', 64, 508);
     ctx.fillStyle = '#FAFAFA';
-    ctx.fillText('mayankkatrodia@gmail.com', 124, 506);
+    ctx.font = '500 16px "JetBrains Mono", monospace';
+    ctx.fillText('mayankkatrodia@gmail.com', 122, 508, 320);
 
+    ctx.font = '600 15px "JetBrains Mono", monospace';
     ctx.fillStyle = accent;
-    ctx.fillText('WEB', 540, 466);
+    ctx.fillText('WEB', 470, 468);
     ctx.fillStyle = '#D4D4D8';
-    ctx.fillText('mayankkatrodia.github.io/GameDev-Portfolio', 600, 466);
+    ctx.font = '500 15px "JetBrains Mono", monospace';
+    ctx.fillText('mayankkatrodia.github.io/GameDev-Portfolio', 524, 468, 462);
 
+    ctx.font = '600 15px "JetBrains Mono", monospace';
     ctx.fillStyle = accent;
-    ctx.fillText('GIT', 540, 506);
+    ctx.fillText('GIT', 470, 508);
     ctx.fillStyle = '#D4D4D8';
-    ctx.fillText('github.com/mayankkatrodia', 600, 506);
+    ctx.font = '500 15px "JetBrains Mono", monospace';
+    ctx.fillText('github.com/mayankkatrodia', 524, 508, 462);
 
     return c;
   }

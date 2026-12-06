@@ -396,7 +396,30 @@ input[type="range"].engine-slider::-moz-range-thumb {
   background: linear-gradient(135deg, #0D0D11 0%, #060608 100%);
   border: 1px solid var(--border-strong);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  overflow: hidden;
+  transition: opacity 0.25s ease 0.16s;
+}
+
+.bcard-front {
+  transform: rotateY(0deg);
+  opacity: 1;
+}
+
+.bcard-back {
+  transform: rotateY(180deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bcard-inner.is-flipped .bcard-front {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease 0s;
+}
+
+.bcard-inner.is-flipped .bcard-back {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.25s ease 0.16s;
 }
 
 .bcard-face::after {
@@ -409,10 +432,6 @@ input[type="range"].engine-slider::-moz-range-thumb {
     rgba(255, 255, 255, 0.08),
     transparent 60%
   );
-}
-
-.bcard-back {
-  transform: rotateY(180deg);
 }
 
 /* Reduced Motion Respect */
