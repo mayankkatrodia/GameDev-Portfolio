@@ -83,6 +83,7 @@
         <!-- Desktop Indexed Navigation -->
         <nav aria-label="Primary" class="hidden xl:flex items-center gap-6 font-mono text-xs tracking-wider text-silver">
           <a href="#work" data-section="work" class="nav-link hover:text-pure"><span class="text-muted mr-1">01.</span>Work</a>
+          <a href="#work" onclick="openIndieTab()" class="nav-link hover:text-pure"><span class="text-accent mr-1">★</span>Indie</a>
           <a href="#sandbox" data-section="sandbox" class="nav-link hover:text-pure"><span class="text-muted mr-1">02.</span>Lab</a>
           <a href="#systems" data-section="systems" class="nav-link hover:text-pure"><span class="text-muted mr-1">03.</span>Systems</a>
           <a href="#experience" data-section="experience" class="nav-link hover:text-pure"><span class="text-muted mr-1">04.</span>Experience</a>
@@ -153,6 +154,7 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden xl:hidden bg-surface border-b hairline px-4 py-4 space-y-1 font-mono text-xs uppercase tracking-widest">
       <a href="#work" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">01. Work</a>
+      <a href="#work" onclick="openIndieTab()" class="mobile-nav-link block px-3 py-2.5 text-accent hover:bg-pure hover:text-void transition-colors">★ Indie Projects</a>
       <a href="#sandbox" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">02. Physics Lab</a>
       <a href="#systems" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">03. Systems</a>
       <a href="#experience" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">04. Experience</a>
@@ -364,7 +366,7 @@
             <button data-filter="UNREAL ENGINE 5" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">UE5 (03)</button>
             <button data-filter="UNITY" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">UNITY (04)</button>
             <button data-filter="AI & WEB" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">AI &amp; WEB (02)</button>
-            <button data-filter="INDIE" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">INDIE (01)</button>
+            <button data-filter="INDIE" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-accent hover:text-accent transition-colors">★ INDIE PROJECTS</button>
           </div>
         </div>
 
@@ -376,6 +378,9 @@
 
         <!-- Architectural Hairline Grid of Project Cards -->
         <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l hairline"></div>
+
+        <!-- Dedicated Indie Projects Visual Showcase (Rendered when INDIE tab is active) -->
+        <div id="indieShowcase" class="hidden space-y-8"></div>
       </div>
     </section>
 
@@ -1193,6 +1198,41 @@
             </button>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL-SCREEN SCREENSHOT LIGHTBOX ==================== -->
+  <div id="lightboxModal" role="dialog" aria-modal="true" aria-label="Screenshot Viewer" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-void/95 backdrop-blur-md">
+    <div class="modal-animate relative w-full max-w-5xl border hairline-strong bg-surface overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b hairline bg-void/90 font-mono text-xs uppercase tracking-widest">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="lightboxCounter" class="text-accent font-semibold shrink-0">01 / 01</span>
+          <span class="text-muted">//</span>
+          <span id="lightboxTitle" class="text-pure truncate"></span>
+        </div>
+        <button
+          id="closeLightboxBtn"
+          type="button"
+          aria-label="Close screenshot viewer"
+          class="px-2.5 py-1 border hairline text-pure hover:bg-pure hover:text-void transition-colors shrink-0"
+        >
+          ESC ✕
+        </button>
+      </div>
+
+      <div class="relative bg-void flex items-center justify-center min-h-[260px] max-h-[72vh] overflow-hidden">
+        <img id="lightboxImg" src="" alt="" class="max-h-[72vh] w-auto max-w-full object-contain select-none" />
+      </div>
+
+      <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-t hairline bg-void/90">
+        <button id="lightboxPrevBtn" type="button" class="px-3 py-1.5 border hairline font-mono text-xs uppercase tracking-widest text-silver hover:border-pure hover:text-pure transition-colors">
+          ← PREV
+        </button>
+        <p id="lightboxCaption" class="font-mono text-xs text-chalk text-center truncate"></p>
+        <button id="lightboxNextBtn" type="button" class="px-3 py-1.5 border hairline font-mono text-xs uppercase tracking-widest text-silver hover:border-pure hover:text-pure transition-colors">
+          NEXT →
+        </button>
       </div>
     </div>
   </div>

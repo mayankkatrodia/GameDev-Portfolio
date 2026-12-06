@@ -295,14 +295,231 @@
     },
   ];
 
+  // ==================== 2B. INDIE PROJECTS SHOWCASE (EASY TO EDIT) ====================
+  // HOW TO ADD YOUR SCREENSHOTS:
+  // 1. Drop your images (.webp / .jpg / .png) into: assets/indie/
+  // 2. Add or edit entries below with `screenshots: [{ src: 'assets/indie/your-shot.webp', caption: 'Gameplay' }]`
+  const indieProjects = [
+    {
+      id: 'indie-01',
+      index: 'INDIE // 01',
+      title: 'Original Independent Project — UE5',
+      engine: 'UNREAL ENGINE 5',
+      status: 'IN DEVELOPMENT',
+      year: '2026',
+      description:
+        'End-to-end original game project built solo in Unreal Engine 5 (Blueprints & C++), focusing on responsive gameplay feel, modular systems architecture, and performance profiling.',
+      highlights: [
+        'Custom gameplay systems combining C++ core architecture with modular Blueprints.',
+        'Optimized real-time rendering and object pooling for smooth frame pacing.',
+      ],
+      tags: ['Unreal Engine 5', 'C++', 'Blueprints', 'Gameplay Systems'],
+      playUrl: '',
+      videoUrl: '',
+      repoUrl: '',
+      // Replace with your real files inside assets/indie/ e.g.:
+      // screenshots: [
+      //   { src: 'assets/indie/ue5-shot-1.webp', caption: 'Core Gameplay Loop' },
+      //   { src: 'assets/indie/ue5-shot-2.webp', caption: 'Environment & Lighting Pass' },
+      // ],
+      screenshots: [],
+    },
+    {
+      id: 'indie-02',
+      index: 'INDIE // 02',
+      title: 'Original Independent Project — Unity',
+      engine: 'UNITY (C#)',
+      status: 'PROTOTYPE',
+      year: '2026',
+      description:
+        'Rapidly iterated independent Unity prototype engineered with clean MVC, Observer, and Object Pooling patterns alongside AI-assisted development workflows.',
+      highlights: [
+        'Physics-driven gameplay mechanics with deterministic feel and zero-GC pooling.',
+        'Custom Unity Editor tooling to speed up level design and iteration.',
+      ],
+      tags: ['Unity', 'C#', 'Physics', 'Object Pooling', 'AI Workflows'],
+      playUrl: '',
+      videoUrl: '',
+      repoUrl: '',
+      screenshots: [],
+    },
+  ];
+
   // ==================== 3. PROJECT GRID, FILTERS & SKILL HIGHLIGHTING ====================
   const projectsGrid = document.getElementById('projectsGrid');
+  const indieShowcase = document.getElementById('indieShowcase');
   const filterButtons = document.querySelectorAll('.filter-btn');
   let activeCategoryFilter = 'ALL';
   let activeSkillFilter = null;
 
+  function renderIndieShowcase() {
+    if (!indieShowcase) return;
+
+    indieShowcase.innerHTML = indieProjects
+      .map((item) => {
+        const hasShots = Array.isArray(item.screenshots) && item.screenshots.length > 0;
+        const primaryShot = hasShots ? item.screenshots[0] : null;
+
+        const mediaHtml = hasShots
+          ? `
+            <div class="space-y-3">
+              <button
+                type="button"
+                onclick="openLightbox('${item.id}', 0)"
+                class="group relative block w-full aspect-video border hairline bg-void overflow-hidden text-left"
+              >
+                <img
+                  src="${primaryShot.src}"
+                  alt="${item.title} — ${primaryShot.caption || 'Screenshot'}"
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+                <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-void/90 via-void/40 to-transparent flex items-center justify-between font-mono text-[10px] uppercase tracking-widest">
+                  <span class="text-pure truncate">${primaryShot.caption || 'SCREENSHOT 01'}</span>
+                  <span class="text-accent shrink-0 ml-2">EXPAND ⤢</span>
+                </div>
+              </button>
+              ${
+                item.screenshots.length > 1
+                  ? `
+                  <div class="grid grid-cols-4 gap-2">
+                    ${item.screenshots
+                      .map(
+                        (shot, idx) => `
+                        <button
+                          type="button"
+                          onclick="openLightbox('${item.id}', ${idx})"
+                          class="aspect-video border hairline hover:border-accent bg-void overflow-hidden transition-colors"
+                          title="${shot.caption || `Screenshot ${idx + 1}`}"
+                        >
+                          <img src="${shot.src}" alt="${shot.caption || ''}" loading="lazy" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity" />
+                        </button>
+                      `
+                      )
+                      .join('')}
+                  </div>
+                `
+                  : ''
+              }
+            </div>
+          `
+          : `
+            <div class="relative w-full aspect-video border hairline bg-void/90 flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+              <div class="absolute inset-0 pointer-events-none opacity-25" style="background-image: linear-gradient(to right, rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 32px 32px;"></div>
+              <div class="relative z-10 space-y-2.5 max-w-xs">
+                <span class="inline-block px-2.5 py-1 border border-accent/40 bg-accent-soft font-mono text-[10px] text-accent uppercase tracking-widest">
+                  16:9 SCREENSHOT SLOT READY
+                </span>
+                <p class="font-mono text-xs text-pure uppercase tracking-wider">DROP IMAGES IN assets/indie/</p>
+                <p class="font-mono text-[10px] text-muted leading-relaxed">
+                  Add paths to <span class="text-silver">indieProjects</span> in <span class="text-silver">main.js</span> to enable thumbnails &amp; full-screen lightbox.
+                </p>
+              </div>
+            </div>
+          `;
+
+        const linksHtml = [
+          item.playUrl
+            ? `<a href="${item.playUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-pure text-void font-mono text-[11px] font-semibold uppercase tracking-widest hover:bg-accent hover:text-pure transition-colors">PLAY BUILD ↗</a>`
+            : '',
+          item.videoUrl
+            ? `<a href="${item.videoUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border hairline-strong text-pure font-mono text-[11px] uppercase tracking-widest hover:border-accent hover:text-accent transition-colors">WATCH REEL ▶</a>`
+            : '',
+          item.repoUrl
+            ? `<a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border hairline text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">SOURCE ↗</a>`
+            : '',
+        ]
+          .filter(Boolean)
+          .join('');
+
+        return `
+          <article class="spotlight-card border hairline bg-surface p-6 sm:p-8 crosshair-box">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+              <!-- Left: 16:9 Screenshot / Gallery -->
+              <div class="lg:col-span-6">
+                ${mediaHtml}
+              </div>
+
+              <!-- Right: Details & Engineering Notes -->
+              <div class="lg:col-span-6 flex flex-col justify-between space-y-5">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-widest mb-3">
+                    <span class="text-accent font-semibold">${item.index} // ${item.engine}</span>
+                    <span class="px-2 py-0.5 border border-accent/40 bg-accent-soft text-pure text-[10px]">${item.status} &bull; ${item.year}</span>
+                  </div>
+
+                  <h3 class="text-2xl sm:text-3xl font-bold text-pure leading-tight">
+                    ${item.title}
+                  </h3>
+                  <p class="text-sm sm:text-base text-silver leading-relaxed mt-3">
+                    ${item.description}
+                  </p>
+
+                  <ul class="mt-4 space-y-2 text-sm text-chalk">
+                    ${item.highlights
+                      .map(
+                        (h) => `
+                        <li class="flex items-start gap-2.5">
+                          <span class="font-mono text-accent mt-0.5">—</span>
+                          <span>${h}</span>
+                        </li>
+                      `
+                      )
+                      .join('')}
+                  </ul>
+                </div>
+
+                <div class="pt-4 border-t hairline space-y-4">
+                  <div class="flex flex-wrap gap-1.5">
+                    ${item.tags
+                      .map(
+                        (t) =>
+                          `<span class="px-2.5 py-1 border hairline bg-void font-mono text-[10px] text-chalk uppercase">${t}</span>`
+                      )
+                      .join('')}
+                  </div>
+
+                  ${linksHtml ? `<div class="flex flex-wrap gap-2.5">${linksHtml}</div>` : ''}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    bindSpotlightCards();
+  }
+
+  function setFilterTabUI(selected) {
+    filterButtons.forEach((b) => {
+      const isSelected = b.getAttribute('data-filter') === selected;
+      b.className = isSelected
+        ? 'filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[11px] font-semibold uppercase tracking-widest transition-colors'
+        : 'filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors';
+    });
+  }
+
+  function openIndieTab() {
+    setFilterTabUI('INDIE');
+    renderProjects('INDIE');
+    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  window.openIndieTab = openIndieTab;
+
   function renderProjects(filter = 'ALL') {
     activeCategoryFilter = filter;
+
+    if (filter === 'INDIE') {
+      projectsGrid.classList.add('hidden');
+      indieShowcase?.classList.remove('hidden');
+      renderIndieShowcase();
+      return;
+    }
+
+    indieShowcase?.classList.add('hidden');
+    projectsGrid.classList.remove('hidden');
+
     const list = filter === 'ALL' ? projects : projects.filter((p) => p.filters.includes(filter));
 
     projectsGrid.innerHTML = list
@@ -371,12 +588,7 @@
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const selected = btn.getAttribute('data-filter');
-      filterButtons.forEach((b) => {
-        b.className =
-          'filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors';
-      });
-      btn.className =
-        'filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[11px] font-semibold uppercase tracking-widest transition-colors';
+      setFilterTabUI(selected);
       renderProjects(selected);
     });
   });
@@ -508,6 +720,7 @@
 
   const commands = [
     { group: 'NAVIGATE', label: '01. Selected Works', hint: '#work', action: () => scrollToSection('#work') },
+    { group: 'NAVIGATE', label: '★ Indie Projects Showcase Tab', hint: 'INDIE', action: () => openIndieTab() },
     { group: 'NAVIGATE', label: '02. Physics & Object Pooling Lab', hint: '#sandbox', action: () => scrollToSection('#sandbox') },
     { group: 'NAVIGATE', label: '03. Technical Systems Matrix', hint: '#systems', action: () => scrollToSection('#systems') },
     { group: 'NAVIGATE', label: '04. Experience Timeline', hint: '#experience', action: () => scrollToSection('#experience') },
@@ -656,6 +869,73 @@
     if (bcardModal && !bcardModal.classList.contains('hidden')) {
       if (e.key === 'Escape') closeBusinessCardModal();
     }
+
+    if (lightboxModal && !lightboxModal.classList.contains('hidden')) {
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowRight') stepLightbox(1);
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
+    }
+  });
+
+  // ==================== 5C. FULL-SCREEN SCREENSHOT LIGHTBOX ====================
+  const lightboxModal = document.getElementById('lightboxModal');
+  const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+  const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
+  const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  let activeLightboxItem = null;
+  let activeLightboxIdx = 0;
+
+  function renderLightboxSlide() {
+    if (!activeLightboxItem || !activeLightboxItem.screenshots.length) return;
+    const total = activeLightboxItem.screenshots.length;
+    const shot = activeLightboxItem.screenshots[activeLightboxIdx];
+    if (lightboxImg) {
+      lightboxImg.src = shot.src;
+      lightboxImg.alt = `${activeLightboxItem.title} — ${shot.caption || ''}`;
+    }
+    if (lightboxTitle) lightboxTitle.textContent = activeLightboxItem.title;
+    if (lightboxCaption) lightboxCaption.textContent = shot.caption || '';
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `${String(activeLightboxIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    }
+  }
+
+  function openLightbox(projectId, startIndex = 0) {
+    const item = indieProjects.find((p) => p.id === projectId);
+    if (!item || !item.screenshots || !item.screenshots.length || !lightboxModal) return;
+    activeLightboxItem = item;
+    activeLightboxIdx = startIndex;
+    renderLightboxSlide();
+    lightboxModal.classList.remove('hidden');
+    lightboxModal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+  window.openLightbox = openLightbox;
+
+  function closeLightbox() {
+    if (!lightboxModal) return;
+    lightboxModal.classList.add('hidden');
+    lightboxModal.classList.remove('flex');
+    document.body.style.overflow = '';
+    activeLightboxItem = null;
+  }
+
+  function stepLightbox(delta) {
+    if (!activeLightboxItem || !activeLightboxItem.screenshots.length) return;
+    const total = activeLightboxItem.screenshots.length;
+    activeLightboxIdx = (activeLightboxIdx + delta + total) % total;
+    renderLightboxSlide();
+  }
+
+  closeLightboxBtn?.addEventListener('click', closeLightbox);
+  lightboxPrevBtn?.addEventListener('click', () => stepLightbox(-1));
+  lightboxNextBtn?.addEventListener('click', () => stepLightbox(1));
+  lightboxModal?.addEventListener('click', (e) => {
+    if (e.target === lightboxModal) closeLightbox();
   });
 
   // ==================== 5B. DIGITAL BUSINESS CARD & WHATSAPP SHARE ====================
