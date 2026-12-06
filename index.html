@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayank Katrodia — Game Developer (UE5 &amp; Unity)</title>
+  <meta name="description" content="Strictly monochrome portfolio of Mayank Katrodia — Game Developer specializing in Unreal Engine 5 (Blueprints & C++), Unity (C#), real-time multiplayer, and AI-assisted workflows." />
+
+  <!-- Google Fonts: Instrument Serif, Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#050505',
+            surface: '#0B0B0B',
+            surfaceElevated: '#111111',
+            muted: '#737373',
+            silver: '#A3A3A3',
+            chalk: '#D4D4D4',
+            pure: '#FFFFFF',
+          },
+          fontFamily: {
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Strictly Monochrome Design System */
+    :root {
+      --bg-void: #050505;
+      --bg-surface: #0B0B0B;
+      --bg-elevated: #111111;
+      --border-hairline: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.28);
+      --text-muted: #737373;
+      --text-silver: #A3A3A3;
+      --text-chalk: #D4D4D4;
+      --text-pure: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-chalk);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Film Grain Overlay (SVG Noise) */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Architectural Hairline Utilities */
+    .hairline {
+      border-color: var(--border-hairline);
+    }
+    .hairline-strong {
+      border-color: var(--border-strong);
+    }
+
+    /* Corner Crosshair Ticks (+) */
+    .crosshair-box {
+      position: relative;
+    }
+    .crosshair-box::before,
+    .crosshair-box::after {
+      content: '+';
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.32);
+      pointer-events: none;
+      user-select: none;
+    }
+    .crosshair-box::before {
+      top: -6px;
+      left: -4px;
+    }
+    .crosshair-box::after {
+      bottom: -6px;
+      right: -4px;
+    }
+
+    /* Crisp Pulsing White Status Dot */
+    @keyframes monoPulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.3;
+        transform: scale(0.8);
+      }
+    }
+    .pulse-white {
+      animation: monoPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Monochrome Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FFFFFF;
+    }
+
+    /* Selection Polarity Inversion */
+    ::selection {
+      background: #FFFFFF;
+      color: #050505;
+    }
+  </style>
+</head>
+<body class="bg-void text-chalk antialiased">
+
+  <!-- Subtle Monochrome Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- ==================== STICKY MINIMAL NAVIGATION ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-void/85 backdrop-blur-md border-b hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Custom SVG Wireframe MK Monogram + Wordmark -->
+        <a href="#top" class="flex items-center gap-3.5 group">
+          <div class="w-9 h-9 border hairline-strong bg-surface flex items-center justify-center group-hover:bg-pure group-hover:border-pure transition-colors duration-200">
+            <svg viewBox="0 0 40 40" class="w-6 h-6 text-pure group-hover:text-void transition-colors duration-200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MK Wireframe Monogram">
+              <!-- Outer hairline frame -->
+              <rect x="2" y="2" width="36" height="36" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.35" />
+              <!-- Geometric M -->
+              <path d="M7 29V11L13.5 21L20 11V29" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" />
+              <!-- Geometric K with square-pixel edge detailing -->
+              <path d="M24 11V29M33 11L24 20L33 29" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" />
+              <rect x="31.5" y="9.5" width="3" height="3" fill="currentColor" />
+              <rect x="31.5" y="27.5" width="3" height="3" fill="currentColor" />
+              <rect x="22.5" y="18.5" width="3" height="3" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-sans font-semibold text-pure tracking-[0.14em] text-xs sm:text-sm uppercase">Mayank Katrodia</span>
+            <span class="font-mono text-[10px] text-muted tracking-widest uppercase hidden sm:block">SYS // UE5 &amp; UNITY</span>
+          </div>
+        </a>
+
+        <!-- Desktop Indexed Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 font-mono text-xs tracking-wider text-silver">
+          <a href="#work" class="hover:text-pure transition-colors"><span class="text-muted mr-1">01.</span>Work</a>
+          <a href="#systems" class="hover:text-pure transition-colors"><span class="text-muted mr-1">02.</span>Systems</a>
+          <a href="#experience" class="hover:text-pure transition-colors"><span class="text-muted mr-1">03.</span>Experience</a>
+          <a href="#credentials" class="hover:text-pure transition-colors"><span class="text-muted mr-1">04.</span>Credentials</a>
+          <a href="#contact" class="hover:text-pure transition-colors"><span class="text-muted mr-1">05.</span>Contact</a>
+        </nav>
+
+        <!-- Quick Action + Mobile Menu Button -->
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            onclick="copyText('mayankkatrodia@gmail.com', 'EMAIL COPIED // mayankkatrodia@gmail.com')"
+            class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 border hairline-strong bg-surface font-mono text-[11px] tracking-widest uppercase text-pure hover:bg-pure hover:text-void transition-colors duration-200"
+          >
+            <span>COPY EMAIL</span>
+          </button>
+
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Toggle Navigation"
+            class="lg:hidden p-2.5 border hairline bg-surface text-pure hover:bg-pure hover:text-void transition-colors"
+          >
+            <svg id="menuIconOpen" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16" /></svg>
+            <svg id="menuIconClose" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="square" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-surface border-b hairline px-4 py-4 space-y-1 font-mono text-xs uppercase tracking-widest">
+      <a href="#work" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">01. Work</a>
+      <a href="#systems" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">02. Systems</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">03. Experience</a>
+      <a href="#credentials" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">04. Credentials</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">05. Contact</a>
+      <div class="pt-3 border-t hairline">
+        <button
+          type="button"
+          onclick="copyText('mayankkatrodia@gmail.com', 'EMAIL COPIED // mayankkatrodia@gmail.com')"
+          class="w-full py-2.5 border hairline-strong bg-pure text-void font-semibold tracking-widest"
+        >
+          COPY EMAIL
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO SECTION WITH GENERATIVE NEURAL CANVAS ==================== -->
+    <section class="relative min-h-[92vh] flex flex-col justify-between pt-28 pb-12 overflow-hidden border-b hairline">
+      <!-- Interactive Monochrome Neural-Topology / Latent-Space Canvas -->
+      <canvas id="neuralCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65" aria-hidden="true"></canvas>
+
+      <!-- Subtle Vignette to guarantee effortless typography legibility -->
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 30% 40%, rgba(5,5,5,0.25) 0%, rgba(5,5,5,0.88) 80%);" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 my-auto py-8">
+        <!-- Top Telemetry Row -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 border hairline-strong bg-surface/90 font-mono text-[11px] tracking-[0.16em] uppercase text-pure">
+            <span class="w-2 h-2 rounded-full bg-pure pulse-white"></span>
+            <span>INDEPENDENT GAME DEVELOPER // RAJKOT, IN</span>
+          </div>
+          <div class="hidden md:flex items-center gap-4 font-mono text-[11px] text-muted tracking-widest uppercase">
+            <span>LAT 22.3039° N</span>
+            <span>/</span>
+            <span>LON 70.8022° E</span>
+          </div>
+        </div>
+
+        <!-- Editorial Headline -->
+        <div class="max-w-5xl space-y-5">
+          <h1 class="font-sans text-5xl sm:text-7xl lg:text-8xl font-bold tracking-[-0.04em] text-pure leading-[0.95] uppercase">
+            Mayank Katrodia
+          </h1>
+
+          <p class="text-xl sm:text-3xl lg:text-4xl text-chalk font-light leading-snug">
+            <span class="font-serif italic text-pure text-2xl sm:text-4xl lg:text-[42px] pr-1">Game Developer</span>
+            <span class="text-muted mx-1">—</span>
+            <span class="font-sans font-medium text-pure">Unreal Engine 5</span>
+            <span class="font-serif italic text-silver">(Blueprints &amp; C++)</span>
+            <span class="text-muted mx-1.5">&bull;</span>
+            <span class="font-sans font-medium text-pure">Unity</span>
+          </p>
+
+          <p class="text-sm sm:text-base lg:text-lg text-silver max-w-2xl leading-relaxed pt-2">
+            Game developer with 7+ years in the games industry: 5+ years in Unity (C#) and 2 years in Unreal Engine 5 (Blueprints &amp; C++). Built real-time multiplayer chat &amp; voice systems, AI-NPC mobile experiences, and shipped 40+ mobile titles to Google Play and the App Store. Focused on gameplay programming, physics, performance optimization, engine tooling, and AI-assisted engineering workflows.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-5">
+            <a
+              href="#work"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-pure text-void font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest hover:bg-chalk transition-colors duration-200"
+            >
+              <span>Explore Selected Works</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyText('mayankkatrodia@gmail.com', 'EMAIL COPIED // mayankkatrodia@gmail.com')"
+              class="inline-flex items-center gap-2 px-6 py-3.5 border hairline-strong bg-surface/90 text-pure font-mono text-xs sm:text-sm uppercase tracking-widest hover:bg-pure hover:text-void transition-colors duration-200"
+            >
+              <span>Copy Email</span>
+            </button>
+
+            <div class="flex items-center gap-2 ml-0 sm:ml-2">
+              <a
+                href="https://github.com/mayankkatrodia"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                class="px-4 py-3.5 border hairline bg-surface/90 font-mono text-xs uppercase tracking-widest text-silver hover:border-pure hover:text-pure transition-colors"
+              >
+                GH ↗
+              </a>
+              <a
+                href="https://linkedin.com/in/mayank-katrodia-193161a7"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                class="px-4 py-3.5 border hairline bg-surface/90 font-mono text-xs uppercase tracking-widest text-silver hover:border-pure hover:text-pure transition-colors"
+              >
+                IN ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Column Hairline Telemetry Stats Strip -->
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 border hairline bg-surface/90 crosshair-box">
+          <div class="p-5 sm:p-6 border-b lg:border-b-0 border-r hairline">
+            <p class="font-mono text-2xl sm:text-3xl font-semibold text-pure tracking-tight">07+ YRS</p>
+            <p class="font-mono text-[11px] text-muted uppercase tracking-widest mt-1.5">Games Industry</p>
+          </div>
+          <div class="p-5 sm:p-6 border-b lg:border-b-0 lg:border-r hairline">
+            <p class="font-mono text-2xl sm:text-3xl font-semibold text-pure tracking-tight">05+ YRS</p>
+            <p class="font-mono text-[11px] text-muted uppercase tracking-widest mt-1.5">Unity &amp; C#</p>
+          </div>
+          <div class="p-5 sm:p-6 border-r hairline">
+            <p class="font-mono text-2xl sm:text-3xl font-semibold text-pure tracking-tight">02 YRS</p>
+            <p class="font-mono text-[11px] text-muted uppercase tracking-widest mt-1.5">Unreal Engine 5</p>
+          </div>
+          <div class="p-5 sm:p-6">
+            <p class="font-mono text-2xl sm:text-3xl font-semibold text-pure tracking-tight">40+</p>
+            <p class="font-mono text-[11px] text-muted uppercase tracking-widest mt-1.5">Shipped Titles</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== [01] SELECTED WORKS ==================== -->
+    <section id="work" class="py-20 sm:py-28 border-b hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header + Filter Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <p class="font-mono text-xs tracking-[0.2em] text-muted uppercase mb-2">[01] // ARCHITECTURE &amp; SHIPPED SYSTEMS</p>
+            <h2 class="text-3xl sm:text-5xl font-bold text-pure tracking-tight">
+              Selected <span class="font-serif italic font-normal text-chalk">Works</span>
+            </h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div id="projectFilters" class="flex flex-wrap gap-2">
+            <button data-filter="ALL" class="filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[11px] font-semibold uppercase tracking-widest transition-colors">ALL</button>
+            <button data-filter="UNREAL ENGINE 5" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">UNREAL ENGINE 5</button>
+            <button data-filter="UNITY" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">UNITY</button>
+            <button data-filter="AI & WEB" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">AI &amp; WEB</button>
+            <button data-filter="INDIE" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">INDIE</button>
+          </div>
+        </div>
+
+        <!-- Architectural Hairline Grid of Project Cards -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l hairline"></div>
+      </div>
+    </section>
+
+    <!-- ==================== [02] TECHNICAL SYSTEMS & SKILLS MATRIX ==================== -->
+    <section id="systems" class="py-20 sm:py-28 border-b hairline bg-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 reveal">
+          <p class="font-mono text-xs tracking-[0.2em] text-muted uppercase mb-2">[02] // SPECIFICATION SHEET</p>
+          <h2 class="text-3xl sm:text-5xl font-bold text-pure tracking-tight">
+            Technical <span class="font-serif italic font-normal text-chalk">Systems</span>
+          </h2>
+        </div>
+
+        <!-- 5-Category Architectural Spec-Sheet Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 border-t border-l hairline crosshair-box reveal">
+          <!-- 01. Unreal Engine 5 -->
+          <div class="lg:col-span-2 p-6 sm:p-7 border-r border-b hairline bg-void/60">
+            <div class="flex items-center justify-between mb-5">
+              <h3 class="font-sans text-base font-semibold text-pure uppercase tracking-wider">Unreal Engine 5</h3>
+              <span class="font-mono text-[11px] text-muted">SYS.01</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 border hairline bg-surfaceElevated font-mono text-xs text-pure">Blueprints</span>
+              <span class="px-2.5 py-1 border hairline bg-surfaceElevated font-mono text-xs text-pure">C++</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Gameplay Systems</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Real-Time Chat &amp; Voice</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Convai AI Plugin</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Mobile Builds</span>
+            </div>
+          </div>
+
+          <!-- 02. Other Engines -->
+          <div class="lg:col-span-2 p-6 sm:p-7 border-r border-b hairline bg-void/60">
+            <div class="flex items-center justify-between mb-5">
+              <h3 class="font-sans text-base font-semibold text-pure uppercase tracking-wider">Other Engines</h3>
+              <span class="font-mono text-[11px] text-muted">SYS.02</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 border hairline bg-surfaceElevated font-mono text-xs text-pure">Unity (Unity 6 / 2022 LTS)</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">C#</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Custom Editor Tooling</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Godot</span>
+            </div>
+          </div>
+
+          <!-- 03. Languages -->
+          <div class="lg:col-span-2 p-6 sm:p-7 border-r border-b hairline bg-void/60">
+            <div class="flex items-center justify-between mb-5">
+              <h3 class="font-sans text-base font-semibold text-pure uppercase tracking-wider">Languages</h3>
+              <span class="font-mono text-[11px] text-muted">SYS.03</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 border hairline bg-surfaceElevated font-mono text-xs text-pure">C++</span>
+              <span class="px-2.5 py-1 border hairline bg-surfaceElevated font-mono text-xs text-pure">C#</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Blueprints</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Python</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">JavaScript</span>
+            </div>
+          </div>
+
+          <!-- 04. Core Engineering -->
+          <div class="md:col-span-2 lg:col-span-4 p-6 sm:p-7 border-r border-b hairline bg-void/60">
+            <div class="flex items-center justify-between mb-5">
+              <h3 class="font-sans text-base font-semibold text-pure uppercase tracking-wider">Core Engineering</h3>
+              <span class="font-mono text-[11px] text-muted">SYS.04</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 border hairline bg-surfaceElevated font-mono text-xs text-pure">Gameplay Programming</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Physics</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Multiplayer Networking</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Profiling &amp; Optimization</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Mobile Optimization</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">OOP</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">MVC</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Observer</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Object Pooling</span>
+            </div>
+          </div>
+
+          <!-- 05. Tools & AI Workflows -->
+          <div class="md:col-span-2 lg:col-span-2 p-6 sm:p-7 border-r border-b hairline bg-void/60">
+            <div class="flex items-center justify-between mb-5">
+              <h3 class="font-sans text-base font-semibold text-pure uppercase tracking-wider">Tools &amp; AI Workflows</h3>
+              <span class="font-mono text-[11px] text-muted">SYS.05</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Git / GitHub</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">VS Code</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Blender</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">Affinity Designer</span>
+              <span class="px-2.5 py-1 border hairline bg-surface font-mono text-xs text-chalk">REST APIs</span>
+              <span class="px-2.5 py-1 border hairline bg-surfaceElevated font-mono text-xs text-pure">AI-Assisted Workflows</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== [03] EXPERIENCE TIMELINE ==================== -->
+    <section id="experience" class="py-20 sm:py-28 border-b hairline">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-14 reveal">
+          <p class="font-mono text-xs tracking-[0.2em] text-muted uppercase mb-2">[03] // CHRONOLOGY</p>
+          <h2 class="text-3xl sm:text-5xl font-bold text-pure tracking-tight">
+            Experience <span class="font-serif italic font-normal text-chalk">Timeline</span>
+          </h2>
+        </div>
+
+        <div class="relative border-l hairline ml-2 sm:ml-3 space-y-12 pl-7 sm:pl-10">
+          <!-- Role 1 -->
+          <article class="relative reveal">
+            <span class="absolute -left-[33px] sm:-left-[45px] top-1.5 w-2.5 h-2.5 bg-pure"></span>
+            <div class="border hairline bg-surface p-6 sm:p-8">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b hairline">
+                <div>
+                  <h3 class="text-xl sm:text-2xl font-bold text-pure">Independent Game Developer</h3>
+                  <p class="font-mono text-xs text-silver uppercase tracking-wider mt-1">Self-employed &bull; Rajkot</p>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 border hairline-strong text-pure self-start">Jul 2026 – Present</span>
+              </div>
+              <ul class="mt-5 space-y-3 text-sm text-chalk leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-muted mt-0.5">—</span>
+                  <span>Designing and developing original game projects end to end, from concept and gameplay programming to release.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 2 -->
+          <article class="relative reveal">
+            <span class="absolute -left-[33px] sm:-left-[45px] top-1.5 w-2.5 h-2.5 border border-pure bg-void"></span>
+            <div class="border hairline bg-surface p-6 sm:p-8">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b hairline">
+                <div>
+                  <h3 class="text-xl sm:text-2xl font-bold text-pure">Senior Game Developer</h3>
+                  <p class="font-mono text-xs text-silver uppercase tracking-wider mt-1">JHK Infotech Pvt. Ltd. &bull; Rajkot</p>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 border hairline text-silver self-start">Jan 2023 – Jul 2026</span>
+              </div>
+              <ul class="mt-5 space-y-3 text-sm text-chalk leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-muted mt-0.5">—</span>
+                  <span>Built real-time chat and audio systems in Unreal Engine 5 (Blueprints + C++): messaging, emoji, voice and text tags between live players.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-muted mt-0.5">—</span>
+                  <span>Developed a UE5 Car Showroom mobile app with car showcases, appointment booking, live staff chat and AI NPC conversations via the Convai AI plugin.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-muted mt-0.5">—</span>
+                  <span>Engineered a Unity Editor tool that produces separate, fully configured builds per client from a single project, removing duplicate codebases.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-muted mt-0.5">—</span>
+                  <span>Built an AI chatbot web app (Heygen, D-ID APIs) and a Unity 3D product showcase web app with optimized asset loading and billing flow.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-muted mt-0.5">—</span>
+                  <span>Led a 3-person team of 3D artists and UI/UX designers; ran code reviews enforcing MVC, Observer and Object Pooling patterns.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-muted mt-0.5">—</span>
+                  <span>Worked directly with clients to turn feature requests into builds; resolved API/plugin blockers within 2–4 hours.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 3 -->
+          <article class="relative reveal">
+            <span class="absolute -left-[33px] sm:-left-[45px] top-1.5 w-2.5 h-2.5 border border-pure bg-void"></span>
+            <div class="border hairline bg-surface p-6 sm:p-8">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b hairline">
+                <div>
+                  <h3 class="text-xl sm:text-2xl font-bold text-pure">
+                    Senior Game Developer
+                    <span class="font-serif italic font-normal text-lg text-silver ml-1">(Promoted from Junior)</span>
+                  </h3>
+                  <p class="font-mono text-xs text-silver uppercase tracking-wider mt-1">BooBoo Games / ZHAKAAS GAMES LLP &bull; Ahmedabad</p>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 border hairline text-silver self-start">Jan 2020 – Dec 2022</span>
+              </div>
+              <ul class="mt-5 space-y-3 text-sm text-chalk leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-muted mt-0.5">—</span>
+                  <span>Shipped 40+ hyper-casual Unity titles to Google Play and the App Store, including Pendulum Rush, Ragdoll Escape, Wood Runner and Cop Chase.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-muted mt-0.5">—</span>
+                  <span>Programmed gameplay across racing, puzzle, action, mesh deformation and physics destruction genres; grew title performance metrics by 30% through rapid prototyping.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-muted mt-0.5">—</span>
+                  <span>Led a team of 3D artists and animators to deliver optimized models and animation; sole programmer on Shaky Ballz (Google Play).</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 4 -->
+          <article class="relative reveal">
+            <span class="absolute -left-[33px] sm:-left-[45px] top-1.5 w-2.5 h-2.5 border border-muted bg-void"></span>
+            <div class="border hairline bg-surface p-6 sm:p-8">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b hairline">
+                <div>
+                  <h3 class="text-xl sm:text-2xl font-bold text-pure">Junior Game Developer</h3>
+                  <p class="font-mono text-xs text-silver uppercase tracking-wider mt-1">QBX Solution &bull; Rajkot</p>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 border hairline text-silver self-start">Jul 2019 – Dec 2019</span>
+              </div>
+              <ul class="mt-5 space-y-3 text-sm text-chalk leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-muted mt-0.5">—</span>
+                  <span>Shipped puzzle and action hyper-casual games in Unity with custom gameplay programming.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== [04] EDUCATION & CERTIFICATION ==================== -->
+    <section id="credentials" class="py-20 sm:py-28 border-b hairline bg-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 reveal">
+          <p class="font-mono text-xs tracking-[0.2em] text-muted uppercase mb-2">[04] // ACADEMIC &amp; TRAINING</p>
+          <h2 class="text-3xl sm:text-5xl font-bold text-pure tracking-tight">
+            Education &amp; <span class="font-serif italic font-normal text-chalk">Certification</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l hairline crosshair-box reveal">
+          <!-- MCA -->
+          <div class="p-7 sm:p-8 border-r border-b hairline bg-void/70 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[11px] text-muted tracking-widest uppercase">DEGREE // 01</span>
+              <h3 class="text-2xl font-bold text-pure mt-3">MCA</h3>
+              <p class="text-sm text-chalk mt-1">Master of Computer Applications</p>
+            </div>
+            <div class="mt-8 pt-4 border-t hairline flex items-center justify-between font-mono text-xs">
+              <span class="text-silver">Marwadi University</span>
+              <span class="text-pure">2017–2019</span>
+            </div>
+          </div>
+
+          <!-- BCA -->
+          <div class="p-7 sm:p-8 border-r border-b hairline bg-void/70 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[11px] text-muted tracking-widest uppercase">DEGREE // 02</span>
+              <h3 class="text-2xl font-bold text-pure mt-3">BCA</h3>
+              <p class="text-sm text-chalk mt-1">Bachelor of Computer Applications</p>
+            </div>
+            <div class="mt-8 pt-4 border-t hairline flex items-center justify-between font-mono text-xs">
+              <span class="text-silver">Saurashtra University</span>
+              <span class="text-pure">2014–2017</span>
+            </div>
+          </div>
+
+          <!-- Certification -->
+          <div class="p-7 sm:p-8 border-r border-b hairline bg-void/70 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[11px] text-muted tracking-widest uppercase">CERTIFICATION // 03</span>
+              <h3 class="text-2xl font-bold text-pure mt-3">Unity3D Certificate Course</h3>
+              <p class="text-sm text-chalk mt-1">Game Engine &amp; C# Fundamentals</p>
+            </div>
+            <div class="mt-8 pt-4 border-t hairline flex items-center justify-between font-mono text-xs">
+              <span class="text-silver">Marwadi University</span>
+              <span class="text-pure">2019</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== [05] CONTACT ==================== -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 reveal">
+          <p class="font-mono text-xs tracking-[0.2em] text-muted uppercase mb-2">[05] // TRANSMISSION</p>
+          <h2 class="text-3xl sm:text-5xl font-bold text-pure tracking-tight">
+            Initiate <span class="font-serif italic font-normal text-chalk">Contact</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 border hairline bg-surface crosshair-box reveal">
+          <!-- Direct Contact Coordinates -->
+          <div class="lg:col-span-5 border-b lg:border-b-0 lg:border-r hairline divide-y divide-[rgba(255,255,255,0.12)]">
+            <div class="p-6 sm:p-7 flex items-center justify-between gap-4">
+              <div class="min-w-0">
+                <p class="font-mono text-[10px] text-muted uppercase tracking-widest">Direct Email</p>
+                <a href="mailto:mayankkatrodia@gmail.com" class="block text-sm sm:text-base font-medium text-pure hover:underline truncate mt-1">mayankkatrodia@gmail.com</a>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('mayankkatrodia@gmail.com', 'EMAIL COPIED // mayankkatrodia@gmail.com')"
+                class="shrink-0 px-3 py-1.5 border hairline-strong font-mono text-[11px] uppercase tracking-widest text-pure hover:bg-pure hover:text-void transition-colors"
+              >
+                COPY
+              </button>
+            </div>
+
+            <div class="p-6 sm:p-7 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-mono text-[10px] text-muted uppercase tracking-widest">Phone</p>
+                <a href="tel:+919909400874" class="block text-sm sm:text-base font-medium text-pure hover:underline mt-1">+91 99094 00874</a>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('+91 99094 00874', 'PHONE COPIED // +91 99094 00874')"
+                class="shrink-0 px-3 py-1.5 border hairline-strong font-mono text-[11px] uppercase tracking-widest text-pure hover:bg-pure hover:text-void transition-colors"
+              >
+                COPY
+              </button>
+            </div>
+
+            <div class="p-6 sm:p-7">
+              <p class="font-mono text-[10px] text-muted uppercase tracking-widest">Location</p>
+              <p class="text-sm sm:text-base font-medium text-pure mt-1">Rajkot, Gujarat, India</p>
+            </div>
+
+            <div class="p-6 sm:p-7 flex items-center gap-3">
+              <a
+                href="https://github.com/mayankkatrodia"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 text-center py-2.5 border hairline font-mono text-xs uppercase tracking-widest text-chalk hover:border-pure hover:bg-pure hover:text-void transition-colors"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href="https://linkedin.com/in/mayank-katrodia-193161a7"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 text-center py-2.5 border hairline font-mono text-xs uppercase tracking-widest text-chalk hover:border-pure hover:bg-pure hover:text-void transition-colors"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Static-Hosting-Compatible Mailto Form -->
+          <div class="lg:col-span-7 p-6 sm:p-8 bg-void/60">
+            <form id="contactForm" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="senderName" class="block font-mono text-[11px] uppercase tracking-widest text-silver mb-2">Name</label>
+                  <input
+                    id="senderName"
+                    type="text"
+                    required
+                    placeholder="Your Name"
+                    class="w-full px-4 py-3 bg-surface border hairline text-pure placeholder-muted font-sans text-sm focus:outline-none focus:border-pure transition-colors"
+                  />
+                </div>
+                <div>
+                  <label for="senderSubject" class="block font-mono text-[11px] uppercase tracking-widest text-silver mb-2">Subject</label>
+                  <input
+                    id="senderSubject"
+                    type="text"
+                    required
+                    placeholder="UE5 / Unity / Collaboration"
+                    class="w-full px-4 py-3 bg-surface border hairline text-pure placeholder-muted font-sans text-sm focus:outline-none focus:border-pure transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="senderMessage" class="block font-mono text-[11px] uppercase tracking-widest text-silver mb-2">Message</label>
+                <textarea
+                  id="senderMessage"
+                  rows="4"
+                  required
+                  placeholder="Describe your project, role, or technical requirements..."
+                  class="w-full px-4 py-3 bg-surface border hairline text-pure placeholder-muted font-sans text-sm focus:outline-none focus:border-pure transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-7 py-3.5 bg-pure text-void font-mono text-xs font-semibold uppercase tracking-widest hover:bg-chalk transition-colors"
+              >
+                Transmit via Email Client →
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MINIMAL MONOCHROME FOOTER ==================== -->
+  <footer class="border-t hairline bg-void py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <svg viewBox="0 0 40 40" class="w-6 h-6 text-pure" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MK Monogram">
+          <rect x="2" y="2" width="36" height="36" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.35" />
+          <path d="M7 29V11L13.5 21L20 11V29" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+          <path d="M24 11V29M33 11L24 20L33 29" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+          <rect x="31.5" y="9.5" width="3" height="3" fill="currentColor" />
+          <rect x="31.5" y="27.5" width="3" height="3" fill="currentColor" />
+        </svg>
+        <span class="font-mono text-xs text-muted">&copy; <span id="yearSpan"></span> MAYANK KATRODIA. ALL RIGHTS RESERVED.</span>
+      </div>
+      <span class="font-mono text-[11px] text-muted uppercase tracking-widest">MONOCHROME ARCHIVE // GITHUB PAGES READY</span>
+    </div>
+  </footer>
+
+  <!-- ==================== TECHNICAL ARCHITECTURE MODAL ==================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-void/90 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl border hairline-strong bg-surface p-6 sm:p-8 max-h-[90vh] overflow-y-auto crosshair-box">
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="Close modal"
+        class="absolute top-5 right-5 px-2.5 py-1.5 border hairline font-mono text-xs text-pure hover:bg-pure hover:text-void transition-colors"
+      >
+        ESC ✕
+      </button>
+
+      <div class="flex items-center gap-3 font-mono text-[11px] text-muted uppercase tracking-widest mb-3">
+        <span id="modalIndex"></span>
+        <span>//</span>
+        <span id="modalCategory" class="text-silver"></span>
+      </div>
+
+      <h3 id="modalTitle" class="text-2xl sm:text-3xl font-bold text-pure pr-16"></h3>
+      <p id="modalRole" class="font-mono text-xs text-silver uppercase tracking-wider mt-1.5 mb-5"></p>
+      <p id="modalSummary" class="text-sm sm:text-base text-chalk leading-relaxed pb-6 border-b hairline"></p>
+
+      <div class="py-6 border-b hairline">
+        <h4 class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-4">Engineering Highlights</h4>
+        <ul id="modalHighlights" class="space-y-3 text-sm text-chalk leading-relaxed"></ul>
+      </div>
+
+      <div class="pt-6">
+        <h4 class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-3">System Stack</h4>
+        <div id="modalStack" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MONOCHROME TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-center gap-3 px-4 py-3 border border-pure bg-pure text-void font-mono text-xs font-semibold uppercase tracking-wider shadow-2xl">
+      <span class="w-2 h-2 bg-void"></span>
+      <span id="toastMessage"></span>
+    </div>
+  </div>
+
+  <!-- ==================== VANILLA JAVASCRIPT + GENERATIVE CANVAS ==================== -->
+  <script>
+    // 1. Dynamic Year
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    // 2. Projects Data (Strictly Matching Latest CV + Monochrome Architectural SVG Diagrams)
+    const projects = [
+      {
+        id: 1,
+        index: '01',
+        category: 'UNREAL ENGINE 5',
+        filters: ['UNREAL ENGINE 5'],
+        title: 'Real-Time Multiplayer Chat & Voice System',
+        role: 'Senior Game Developer • JHK Infotech Pvt. Ltd.',
+        shortDesc: 'Live player messaging, emoji, voice audio, and text tags engineered in UE5 Blueprints + C++.',
+        highlights: [
+          'Architected real-time text messaging, emoji rendering, and rich text tags between live connected players.',
+          'Integrated low-latency live voice audio streaming inside Unreal Engine 5 multiplayer sessions.',
+          'Combined C++ networking foundations with modular Blueprints for rapid UI and gameplay integration.'
+        ],
+        stack: ['Unreal Engine 5', 'C++', 'Blueprints', 'Multiplayer Networking', 'Voice & Audio'],
+        svg: `<svg viewBox="0 0 240 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="45" x2="224" y2="45" stroke="rgba(255,255,255,0.14)" stroke-dasharray="3 3"/>
+          <circle cx="48" cy="45" r="14" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+          <circle cx="48" cy="45" r="3" fill="#FFFFFF"/>
+          <circle cx="192" cy="45" r="14" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+          <circle cx="192" cy="45" r="3" fill="#FFFFFF"/>
+          <path d="M74 45 L86 30 L96 58 L108 24 L120 66 L132 28 L144 56 L154 34 L166 45" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.85"/>
+        </svg>`
+      },
+      {
+        id: 2,
+        index: '02',
+        category: 'UNREAL ENGINE 5 // AI',
+        filters: ['UNREAL ENGINE 5', 'AI & WEB'],
+        title: 'UE5 Car Showroom & AI-NPC Mobile App',
+        role: 'Senior Game Developer • JHK Infotech Pvt. Ltd.',
+        shortDesc: 'Interactive luxury car showcase mobile app featuring appointment booking, live staff chat, and context-aware AI NPC conversations powered by the Convai AI plugin.',
+        highlights: [
+          'Built real-time 3D luxury car showcases optimized for smooth mobile rendering in Unreal Engine 5.',
+          'Integrated the Convai AI plugin for natural, context-aware AI NPC conversations.',
+          'Engineered appointment booking workflows and live staff chat directly within the mobile application.'
+        ],
+        stack: ['Unreal Engine 5', 'Blueprints', 'C++', 'Convai AI Plugin', 'Mobile Builds'],
+        svg: `<svg viewBox="0 0 240 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="120,12 184,45 120,78 56,45" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+          <polygon points="120,24 162,45 120,66 78,45" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.75"/>
+          <circle cx="120" cy="45" r="3" fill="#FFFFFF"/>
+          <line x1="120" y1="12" x2="120" y2="78" stroke="rgba(255,255,255,0.16)" stroke-dasharray="2 2"/>
+          <line x1="56" y1="45" x2="184" y2="45" stroke="rgba(255,255,255,0.16)" stroke-dasharray="2 2"/>
+        </svg>`
+      },
+      {
+        id: 3,
+        index: '03',
+        category: 'UNITY // TOOLING',
+        filters: ['UNITY'],
+        title: 'Multi-Client Unity Build Pipeline',
+        role: 'Senior Game Developer • JHK Infotech Pvt. Ltd.',
+        shortDesc: 'Custom Unity Editor tool generating separate, fully configured builds per client from a single codebase, eliminating duplicate repositories and streamlining releases.',
+        highlights: [
+          'Engineered a custom Unity Editor extension producing separate, fully configured client builds from one unified project.',
+          'Eliminated duplicate codebases, reducing maintenance overhead and accelerating release cycles.',
+          'Built with clean C# Editor APIs and automated asset/configuration switching.'
+        ],
+        stack: ['Unity (Unity 6 / 2022 LTS)', 'C#', 'Custom Editor Tooling', 'Build Automation'],
+        svg: `<svg viewBox="0 0 240 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="33" width="24" height="24" stroke="#FFFFFF" stroke-width="1.2"/>
+          <line x1="52" y1="45" x2="108" y2="45" stroke="rgba(255,255,255,0.6)"/>
+          <path d="M108 45 L146 22 H186 M108 45 H186 M108 45 L146 68 H186" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+          <rect x="186" y="16" width="12" height="12" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="186" y="39" width="12" height="12" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="186" y="62" width="12" height="12" stroke="#FFFFFF" stroke-width="1"/>
+        </svg>`
+      },
+      {
+        id: 4,
+        index: '04',
+        category: 'AI & WEB // UNITY',
+        filters: ['AI & WEB', 'UNITY'],
+        title: 'AI Chatbot & 3D Product Showcase Web Apps',
+        role: 'Senior Game Developer • JHK Infotech Pvt. Ltd.',
+        shortDesc: 'Real-time AI avatar chatbot web app integrating Heygen & D-ID APIs alongside a Unity 3D product showcase web app with optimized asset loading and full billing flow.',
+        highlights: [
+          'Integrated Heygen and D-ID REST APIs to deliver an interactive real-time AI avatar chatbot web app.',
+          'Developed a Unity 3D product showcase web application with optimized asset loading and complete billing flow.',
+          'Resolved third-party API and plugin integration blockers within 2–4 hours.'
+        ],
+        stack: ['Heygen API', 'D-ID API', 'REST APIs', 'Unity', 'JavaScript', 'Blender'],
+        svg: `<svg viewBox="0 0 240 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="80" cy="45" r="24" stroke="rgba(255,255,255,0.35)" stroke-dasharray="4 3"/>
+          <circle cx="160" cy="45" r="24" stroke="rgba(255,255,255,0.35)" stroke-dasharray="4 3"/>
+          <rect x="106" y="31" width="28" height="28" stroke="#FFFFFF" stroke-width="1.2"/>
+          <circle cx="80" cy="45" r="3" fill="#FFFFFF"/>
+          <circle cx="160" cy="45" r="3" fill="#FFFFFF"/>
+          <line x1="83" y1="45" x2="106" y2="45" stroke="rgba(255,255,255,0.6)"/>
+          <line x1="134" y1="45" x2="157" y2="45" stroke="rgba(255,255,255,0.6)"/>
+        </svg>`
+      },
+      {
+        id: 5,
+        index: '05',
+        category: 'UNITY // MOBILE',
+        filters: ['UNITY'],
+        title: '40+ Hyper-Casual Catalog & Shaky Ballz',
+        role: 'Senior Game Developer • BooBoo Games / ZHAKAAS GAMES LLP',
+        shortDesc: 'Shipped 40+ titles to Google Play & App Store (Pendulum Rush, Ragdoll Escape, Wood Runner, Cop Chase) across racing, puzzle, action, mesh deformation, and physics destruction; sole programmer on Shaky Ballz (Google Play); grew performance metrics by 30%.',
+        highlights: [
+          'Shipped 40+ hyper-casual Unity titles to Google Play and the App Store.',
+          'Programmed gameplay across racing, puzzle, action, mesh deformation, and physics destruction genres, growing title performance metrics by 30% through rapid prototyping.',
+          'Sole programmer on Shaky Ballz (Google Play) and led a team of 3D artists and animators to deliver optimized models and animation.'
+        ],
+        stack: ['Unity', 'C#', 'Physics', 'Mobile Optimization', 'Blender', 'Affinity Designer'],
+        svg: `<svg viewBox="0 0 240 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="rgba(255,255,255,0.35)" stroke-width="1">
+            <rect x="34" y="20" width="20" height="20"/><rect x="64" y="20" width="20" height="20"/><rect x="94" y="20" width="20" height="20"/>
+            <rect x="124" y="20" width="20" height="20"/><rect x="154" y="20" width="20" height="20"/><rect x="184" y="20" width="20" height="20"/>
+            <rect x="34" y="50" width="20" height="20"/><rect x="64" y="50" width="20" height="20"/><rect x="94" y="50" width="20" height="20"/>
+            <rect x="124" y="50" width="20" height="20"/><rect x="154" y="50" width="20" height="20"/>
+          </g>
+          <rect x="184" y="50" width="20" height="20" fill="#FFFFFF"/>
+        </svg>`
+      },
+      {
+        id: 6,
+        index: '06',
+        category: 'INDIE // UE5 & UNITY',
+        filters: ['INDIE', 'UNREAL ENGINE 5', 'UNITY'],
+        title: 'Original Independent Game Projects',
+        role: 'Independent Game Developer • Jul 2026 – Present',
+        shortDesc: 'End-to-end independent game development from concept, systems architecture, and gameplay programming to release (Jul 2026 – Present).',
+        highlights: [
+          'Designing and developing original game projects end to end, from concept and gameplay programming to release.',
+          'Applying scalable OOP, MVC, Observer, and Object Pooling architectures alongside performance profiling.',
+          'Leveraging AI-assisted engineering workflows to accelerate prototyping and iteration.'
+        ],
+        stack: ['Unreal Engine 5', 'Unity', 'C++', 'C#', 'Blueprints', 'AI-Assisted Workflows'],
+        svg: `<svg viewBox="0 0 240 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="120" cy="45" r="30" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+          <circle cx="120" cy="45" r="18" stroke="rgba(255,255,255,0.55)" stroke-dasharray="3 3"/>
+          <line x1="80" y1="45" x2="160" y2="45" stroke="rgba(255,255,255,0.3)"/>
+          <line x1="120" y1="10" x2="120" y2="80" stroke="rgba(255,255,255,0.3)"/>
+          <rect x="116" y="41" width="8" height="8" fill="#FFFFFF"/>
+        </svg>`
+      }
+    ];
+
+    const projectsGrid = document.getElementById('projectsGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderProjects(filter = 'ALL') {
+      const list = filter === 'ALL' ? projects : projects.filter(p => p.filters.includes(filter));
+
+      projectsGrid.innerHTML = list.map(p => `
+        <article
+          onclick="openProjectModal(${p.id})"
+          class="group cursor-pointer border-r border-b hairline bg-surface hover:bg-surfaceElevated transition-colors duration-200 flex flex-col justify-between p-6 sm:p-7"
+        >
+          <div>
+            <!-- Index & Category -->
+            <div class="flex items-center justify-between font-mono text-[11px] tracking-widest uppercase mb-4">
+              <span class="text-pure font-semibold">${p.index}</span>
+              <span class="text-muted">${p.category}</span>
+            </div>
+
+            <!-- Monochrome Blueprint Diagram -->
+            <div class="h-24 mb-5 border hairline bg-void/80 flex items-center justify-center overflow-hidden">
+              ${p.svg}
+            </div>
+
+            <!-- Title & Description -->
+            <h3 class="text-lg sm:text-xl font-bold text-pure leading-snug mb-2.5 group-hover:underline underline-offset-4">
+              ${p.title}
+            </h3>
+            <p class="text-sm text-silver leading-relaxed mb-5">
+              ${p.shortDesc}
+            </p>
+          </div>
+
+          <div>
+            <!-- Tech Tags -->
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${p.stack.slice(0, 3).map(t => `
+                <span class="px-2 py-0.5 border hairline font-mono text-[10px] text-chalk uppercase">${t}</span>
+              `).join('')}
+            </div>
+
+            <!-- Inspect Trigger -->
+            <div class="pt-4 border-t hairline flex items-center justify-between font-mono text-[11px] tracking-widest uppercase text-pure">
+              <span>INSPECT ARCHITECTURE</span>
+              <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+        filterButtons.forEach(b => {
+          b.className = 'filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors';
+        });
+        btn.className = 'filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[11px] font-semibold uppercase tracking-widest transition-colors';
+        renderProjects(selected);
+      });
+    });
+
+    renderProjects('ALL');
+
+    // 3. Technical Architecture Modal
+    const modal = document.getElementById('projectModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openProjectModal(id) {
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
+
+      document.getElementById('modalIndex').textContent = `ARCHIVE // ${p.index}`;
+      document.getElementById('modalCategory').textContent = p.category;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalRole').textContent = p.role;
+      document.getElementById('modalSummary').textContent = p.shortDesc;
+      document.getElementById('modalHighlights').innerHTML = p.highlights.map(h => `
+        <li class="flex items-start gap-3">
+          <span class="font-mono text-muted mt-0.5">—</span>
+          <span>${h}</span>
+        </li>
+      `).join('');
+      document.getElementById('modalStack').innerHTML = p.stack.map(t => `
+        <span class="px-2.5 py-1 border hairline bg-void font-mono text-xs text-pure">${t}</span>
+      `).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeProjectModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeProjectModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProjectModal();
+    });
+
+    // 4. Monochrome Toast & iFrame-Safe Clipboard Copy
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 2800);
+    }
+
+    function copyText(text, msg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (err) {
+        showToast(text);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // 5. Mailto Contact Form
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const subject = document.getElementById('senderSubject').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+      const body = `Hi Mayank,%0D%0A%0D%0A${encodeURIComponent(message)}%0D%0A%0D%0ABest regards,%0D%0A${encodeURIComponent(name)}`;
+      window.location.href = `mailto:mayankkatrodia@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+      showToast('OPENING EMAIL CLIENT...');
+    });
+
+    // 6. Mobile Navigation Drawer
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      });
+    });
+
+    // 7. Scroll-Reveal Observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // 8. Interactive Monochrome Neural-Topology / Latent-Space Canvas (60fps)
+    (function initNeuralCanvas() {
+      const canvas = document.getElementById('neuralCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      const mouse = { x: -9999, y: -9999, active: false };
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(Math.floor((width * height) / 14500), 85);
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            r: Math.random() * 1.4 + 0.7,
+            alpha: Math.random() * 0.45 + 0.25
+          });
+        }
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        mouse.active = mouse.y >= 0 && mouse.y <= height;
+      });
+      window.addEventListener('mouseleave', () => { mouse.active = false; });
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        const maxDist = 145;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          // Subtle mouse-reactive latent-space drift
+          if (mouse.active) {
+            const dx = mouse.x - p.x;
+            const dy = mouse.y - p.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 180 && dist > 1) {
+              p.x -= (dx / dist) * 0.28;
+              p.y -= (dy / dist) * 0.28;
+            }
+          }
+
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+
+          // Sparse proximity edges
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < maxDist) {
+              const lineAlpha = (1 - dist / maxDist) * 0.22;
+              ctx.strokeStyle = `rgba(255, 255, 255, ${lineAlpha.toFixed(3)})`;
+              ctx.lineWidth = 0.7;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+
+          // Node
+          ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('load', () => {
+        resize();
+        animate();
+      });
+      // Immediate fallback if load already fired
+      resize();
+      animate();
+    })();
+  </script>
+</body>
+</html>
