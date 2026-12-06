@@ -61,10 +61,10 @@
   <!-- ==================== STICKY ENGINE HUD NAVIGATION ==================== -->
   <header class="fixed top-0 inset-x-0 z-40 bg-void/85 backdrop-blur-md border-b hairline">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
+      <div class="flex items-center justify-between gap-4 h-16">
         <!-- Custom SVG Wireframe MK Monogram + Wordmark -->
-        <a href="#top" class="flex items-center gap-3.5 group">
-          <div class="w-9 h-9 border hairline-strong bg-surface flex items-center justify-center group-hover:border-accent transition-colors duration-200 relative">
+        <a href="#top" class="flex items-center gap-3 group shrink-0 whitespace-nowrap">
+          <div class="w-9 h-9 border hairline-strong bg-surface flex items-center justify-center group-hover:border-accent transition-colors duration-200 relative shrink-0">
             <svg viewBox="0 0 40 40" class="w-6 h-6 text-pure transition-colors duration-200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MK Wireframe Monogram">
               <rect x="2" y="2" width="36" height="36" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.32" />
               <path d="M7 29V11L13.5 21L20 11V29" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" />
@@ -74,25 +74,24 @@
               <rect x="22.5" y="18.5" width="3" height="3" fill="currentColor" />
             </svg>
           </div>
-          <div class="flex flex-col">
-            <span class="font-sans font-semibold text-pure tracking-[0.14em] text-xs sm:text-sm uppercase">Mayank Katrodia</span>
-            <span class="font-mono text-[10px] text-muted tracking-widest uppercase hidden sm:block">SYS // UE5 &amp; UNITY ENG</span>
+          <div class="flex flex-col leading-tight">
+            <span class="font-sans font-semibold text-pure tracking-[0.12em] text-xs sm:text-sm uppercase">Mayank Katrodia</span>
+            <span class="font-mono text-[10px] text-muted tracking-widest uppercase hidden sm:block">UE5 &amp; UNITY DEV</span>
           </div>
         </a>
 
-        <!-- Desktop Indexed Navigation -->
-        <nav aria-label="Primary" class="hidden xl:flex items-center gap-6 font-mono text-xs tracking-wider text-silver">
-          <a href="#work" data-section="work" class="nav-link hover:text-pure"><span class="text-muted mr-1">01.</span>Work</a>
+        <!-- Desktop Navigation (Clean, Single-Line, Spacious) -->
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-5 xl:gap-7 font-mono text-xs tracking-wider text-silver whitespace-nowrap">
+          <a href="#work" data-section="work" class="nav-link hover:text-pure">Work</a>
           <a href="#work" onclick="openIndieTab()" class="nav-link hover:text-pure"><span class="text-accent mr-1">★</span>Indie</a>
-          <a href="#sandbox" data-section="sandbox" class="nav-link hover:text-pure"><span class="text-muted mr-1">02.</span>Lab</a>
-          <a href="#systems" data-section="systems" class="nav-link hover:text-pure"><span class="text-muted mr-1">03.</span>Systems</a>
-          <a href="#experience" data-section="experience" class="nav-link hover:text-pure"><span class="text-muted mr-1">04.</span>Experience</a>
-          <a href="#credentials" data-section="credentials" class="nav-link hover:text-pure"><span class="text-muted mr-1">05.</span>Credentials</a>
-          <a href="#contact" data-section="contact" class="nav-link hover:text-pure"><span class="text-muted mr-1">06.</span>Contact</a>
+          <a href="#sandbox" data-section="sandbox" class="nav-link hover:text-pure">Lab</a>
+          <a href="#systems" data-section="systems" class="nav-link hover:text-pure">Systems</a>
+          <a href="#experience" data-section="experience" class="nav-link hover:text-pure">Experience</a>
+          <a href="#contact" data-section="contact" class="nav-link hover:text-pure">Contact</a>
         </nav>
 
-        <!-- HUD Controls + Command Palette + Mobile Menu -->
-        <div class="flex items-center gap-2">
+        <!-- Compact Right Controls -->
+        <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
           <!-- Viewport Theme Cycle Button -->
           <button
             id="themeToggleBtn"
@@ -109,31 +108,20 @@
             id="cmdPaletteBtn"
             type="button"
             title="Open Command Palette (Ctrl+K)"
-            class="inline-flex items-center gap-2 px-3 py-2 border hairline bg-surface font-mono text-[11px] tracking-wider text-silver hover:border-pure hover:text-pure transition-colors"
+            class="inline-flex items-center px-2.5 py-2 border hairline bg-surface font-mono text-[11px] text-pure hover:border-pure transition-colors"
           >
-            <span class="hidden sm:inline">CMD</span>
-            <kbd class="px-1.5 py-0.5 bg-surfaceElevated border hairline text-[10px] text-pure">⌘K</kbd>
+            <kbd class="font-mono text-[11px]">⌘K</kbd>
           </button>
 
-          <!-- Digital Business Card Trigger -->
+          <!-- Primary Navbar Action: Digital Business Card -->
           <button
             id="openCardNavBtn"
             type="button"
             onclick="openBusinessCardModal()"
             title="Open Digital Business Card & WhatsApp Share"
-            class="hidden sm:inline-flex items-center gap-2 px-3 py-2 border hairline bg-surface font-mono text-[11px] tracking-widest uppercase text-pure hover:border-accent hover:text-accent transition-colors duration-200"
+            class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 border hairline-strong bg-pure text-void font-mono text-[11px] font-semibold tracking-widest uppercase hover:bg-accent hover:border-accent hover:text-pure transition-colors duration-200"
           >
-            <span class="w-1.5 h-1.5 bg-accent"></span>
             <span>CARD</span>
-          </button>
-
-          <!-- Quick Copy Email -->
-          <button
-            type="button"
-            onclick="copyText('mayankkatrodia@gmail.com', 'EMAIL COPIED // mayankkatrodia@gmail.com')"
-            class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 border hairline-strong bg-surface font-mono text-[11px] tracking-widest uppercase text-pure hover:bg-pure hover:text-void transition-colors duration-200"
-          >
-            <span>COPY EMAIL</span>
           </button>
 
           <!-- Mobile Drawer Trigger -->
@@ -142,7 +130,7 @@
             type="button"
             aria-label="Toggle Navigation"
             aria-expanded="false"
-            class="xl:hidden p-2.5 border hairline bg-surface text-pure hover:bg-pure hover:text-void transition-colors"
+            class="lg:hidden p-2.5 border hairline bg-surface text-pure hover:bg-pure hover:text-void transition-colors"
           >
             <svg id="menuIconOpen" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16" /></svg>
             <svg id="menuIconClose" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="square" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -152,7 +140,7 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden xl:hidden bg-surface border-b hairline px-4 py-4 space-y-1 font-mono text-xs uppercase tracking-widest">
+    <div id="mobileMenu" class="hidden lg:hidden bg-surface border-b hairline px-4 py-4 space-y-1 font-mono text-xs uppercase tracking-widest">
       <a href="#work" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">01. Work</a>
       <a href="#work" onclick="openIndieTab()" class="mobile-nav-link block px-3 py-2.5 text-accent hover:bg-pure hover:text-void transition-colors">★ Indie Projects</a>
       <a href="#sandbox" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">02. Physics Lab</a>
