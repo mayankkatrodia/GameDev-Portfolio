@@ -526,3 +526,62 @@ input[type="range"].engine-slider::-moz-range-thumb {
     transform: none !important;
   }
 }
+
+/* ==================== PRINT-READY BUSINESS CARD ==================== */
+/* Trim 88.9 × 50.8 mm (3.5 × 2 in) + 3 mm bleed each side. Text stays 6.5 mm in from the page edge (3 mm bleed + 3.5 mm safe zone). */
+#printCard { display: none; }
+
+@page card { size: 94.9mm 56.8mm; margin: 0; }
+
+@media print {
+  body.print-card > *:not(#printCard) { display: none !important; }
+  body.print-card { background: #0B0B0E !important; margin: 0; }
+  body.print-card #printCard { display: block; }
+
+  #printCard, #printCard * {
+    color: inherit !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #printCard .pc-page {
+    page: card;
+    break-after: page;
+    position: relative;
+    width: 94.9mm;
+    height: 56.8mm;
+    overflow: hidden;
+    background: #0B0B0E !important;
+    color: #FAFAFA !important;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+  #printCard .pc-page:last-child { break-after: auto; }
+  #printCard .pc-stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 5mm; background: #FF4D00 !important; }
+  #printCard .pc-back .pc-stripe { width: 4mm; background: #FAFAFA !important; }
+  #printCard .pc-safe {
+    position: absolute;
+    inset: 6.5mm 6.5mm 6.5mm 9mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  #printCard .pc-row { display: flex; align-items: center; justify-content: space-between; }
+  #printCard .pc-logo { display: block; height: 9mm; }
+  #printCard .pc-logo svg { height: 100%; width: auto; display: block; }
+  #printCard .pc-mono { font-family: 'JetBrains Mono', monospace; font-size: 6pt; letter-spacing: 0.06em; margin: 0; }
+  #printCard .pc-accent { color: #FF4D00 !important; }
+  #printCard .pc-dim { color: #B8B8C0 !important; }
+  #printCard .pc-name { font-size: 14pt; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; margin: 0; }
+  #printCard .pc-role { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 12pt; margin: 1mm 0 1.2mm; }
+
+  #printCard .pc-back-grid { flex-direction: row; align-items: center; gap: 4mm; }
+  #printCard .pc-contacts { margin: 0; display: grid; gap: 1.3mm; flex: 1; min-width: 0; }
+  #printCard .pc-contacts dt { font-family: 'JetBrains Mono', monospace; font-size: 5pt; letter-spacing: 0.08em; text-transform: uppercase; color: #FF4D00 !important; }
+  #printCard .pc-contacts dd { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 6pt; white-space: nowrap; }
+  #printCard .pc-qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 1.5mm; }
+  /* QR prints dark-on-light with its own quiet zone so every phone camera can read it */
+  #printCard .pc-qr { width: 18mm; height: 18mm; background: #FFFFFF !important; padding: 1.5mm; box-sizing: border-box; }
+  #printCard .pc-qr svg { width: 100%; height: 100%; display: block; }
+}
+
+/* MK logo placeholders (filled by assets/brand/mk-logo.js): the wrapper sets the height, the logo keeps its proportions */
+[data-mk-logo] svg { height: 100%; width: auto; display: block; }

@@ -6,6 +6,19 @@
 (() => {
   'use strict';
 
+  // ==================== 0. MK LOGO ====================
+  // Fills every [data-mk-logo] placeholder. Default colours follow the active theme (text colour + --accent);
+  // data-fg / data-accent pin fixed brand colours (the printed card). data-mk-logo="outline" gives the outline version.
+  document.querySelectorAll('[data-mk-logo]').forEach((el, i) => {
+    if (!window.MKLogo) return;
+    el.innerHTML = window.MKLogo.buildLogo({
+      style: el.dataset.mkLogo || 'filled',
+      fg: el.dataset.fg || 'currentColor',
+      accent: el.dataset.accent || 'var(--accent)',
+      id: `mk${i}`,
+    });
+  });
+
   // ==================== 1. UTILITIES & GLOBAL STATE ====================
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const yearSpan = document.getElementById('yearSpan');
@@ -1440,41 +1453,17 @@
     ctx.fillStyle = accent;
     ctx.fillRect(24, 24, 1002, 5);
 
-    // Wireframe MK Monogram Box (Top Left)
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(64, 68, 76, 76);
+    // MK logo (top left), same geometry as everywhere else
+    const logo = window.MKLogo ? window.MKLogo.drawLogo(ctx, 64, 74, 68, { accent }) : { width: 76 };
+    const tagX = 64 + logo.width + 26;
 
-    // Geometric M + K
-    ctx.strokeStyle = '#FAFAFA';
-    ctx.lineWidth = 3.6;
-    ctx.lineCap = 'square';
-    ctx.beginPath();
-    ctx.moveTo(78, 124);
-    ctx.lineTo(78, 88);
-    ctx.lineTo(91, 108);
-    ctx.lineTo(104, 88);
-    ctx.lineTo(104, 124);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(114, 88);
-    ctx.lineTo(114, 124);
-    ctx.moveTo(128, 88);
-    ctx.lineTo(114, 106);
-    ctx.lineTo(128, 124);
-    ctx.stroke();
-
-    ctx.fillStyle = accent;
-    ctx.fillRect(125, 84, 7, 7);
-
-    // Top-Left Tag Next to Monogram
+    // Top-Left Tag Next to Logo
     ctx.fillStyle = '#FAFAFA';
     ctx.font = '600 18px "JetBrains Mono", monospace';
-    ctx.fillText('UE5 & UNITY ENGINEER', 162, 100);
+    ctx.fillText('UE5 & UNITY ENGINEER', tagX, 100);
     ctx.fillStyle = '#A1A1AA';
     ctx.font = '400 15px "JetBrains Mono", monospace';
-    ctx.fillText('7+ YRS EXPERIENCE  //  40+ SHIPPED TITLES', 162, 128);
+    ctx.fillText('7+ YRS EXPERIENCE  //  40+ SHIPPED TITLES', tagX, 128);
 
     // Top-Right Location Badge
     ctx.strokeStyle = accent;
@@ -1632,6 +1621,23 @@
     showToast('CONTACT CARD (.VCF) DOWNLOADED');
   }
   window.downloadVCard = downloadVCard;
+
+  // Print-ready card: 2 pages (front, back) at 3.5 × 2 in + 3 mm bleed; layout lives in #printCard + styles.css
+  const PRINT_CARD_URL = 'https://mayankkatrodia.github.io/GameDev-Portfolio/'; // fixed: printing from localhost must not encode localhost
+  async function printBusinessCard() {
+    const qrBox = document.getElementById('printCardQr');
+    if (qrBox && !qrBox.firstChild && window.qrcode) {
+      const qr = window.qrcode(0, 'M');
+      qr.addData(PRINT_CARD_URL);
+      qr.make();
+      qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    }
+    if (document.fonts?.ready) await document.fonts.ready; // printed text must use the site fonts, not fallbacks
+    document.body.classList.add('print-card');
+    window.addEventListener('afterprint', () => document.body.classList.remove('print-card'), { once: true });
+    window.print();
+  }
+  window.printBusinessCard = printBusinessCard;
 
   // ==================== 6. MOBILE MENU, CONTACT FORM, SCROLL UX ====================
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
