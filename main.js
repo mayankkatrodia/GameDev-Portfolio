@@ -1639,6 +1639,75 @@
   }
   window.printBusinessCard = printBusinessCard;
 
+  // Same design as #printCard, as standalone SVGs in mm: 94.9 × 56.8 = 3.5 × 2 in trim + 3 mm bleed.
+  // Text stays live (fonts load from Google Fonts in browsers); outline it before sending to a print shop.
+  function businessCardSvg(side) {
+    const W = 94.9, H = 56.8, L = 9, R = W - 6.5, T = 6.5, B = H - 6.5;
+    const ORANGE = '#FF4D00', WHITE = '#FAFAFA', DIM = '#B8B8C0';
+    const mono = (x, y, size, fill, text, extra = '') =>
+      `<text x="${x}" y="${y}" font-family="'JetBrains Mono', monospace" font-size="${size}" letter-spacing="${(size * 0.06).toFixed(3)}" fill="${fill}"${extra}>${text}</text>`;
+    let body = '';
+    if (side === 'front') {
+      const logoH = 9, logoW = logoH * window.MKLogo.ASPECT;
+      body +=
+        window.MKLogo.buildLogo({ fg: WHITE, accent: ORANGE, id: 'cardlogo', title: false })
+          .replace('<svg ', `<svg x="${L}" y="${T}" width="${logoW.toFixed(2)}" height="${logoH}" `) +
+        mono(R, T + 5.2, 2.117, ORANGE, 'RAJKOT, INDIA', ' text-anchor="end"') +
+        `<text x="${L}" y="30" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="4.94" fill="${WHITE}">MAYANK KATRODIA</text>` +
+        `<text x="${L}" y="35.6" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="4.23" fill="${WHITE}">Game Developer</text>` +
+        mono(L, 39.8, 2.117, DIM, 'Unreal Engine 5 · Unity · 7+ yrs · 40+ shipped titles') +
+        mono(L, B - 0.4, 2.117, DIM, 'Building original games: The Seed · Tidy Up');
+    } else {
+      const contacts = [
+        ['PHONE / WHATSAPP', '+91 99094 00874'],
+        ['EMAIL', 'mayankkatrodia@gmail.com'],
+        ['PORTFOLIO', 'mayankkatrodia.github.io/GameDev-Portfolio'],
+        ['GITHUB', 'github.com/mayankkatrodia'],
+        ['LINKEDIN', 'in/mayank-katrodia-193161a7'],
+      ];
+      contacts.forEach(([label, value], i) => {
+        const y = 10.5 + i * 7.4;
+        body += mono(L, y + 1.6, 1.764, ORANGE, label) + mono(L, y + 4.3, 2.117, WHITE, value);
+      });
+      const qrSize = 16, pad = 1.3, qx = R - qrSize, qy = 17;
+      body += `<rect x="${qx}" y="${qy}" width="${qrSize}" height="${qrSize}" fill="#FFFFFF"/>`;
+      if (window.qrcode) {
+        const qr = window.qrcode(0, 'M');
+        qr.addData(PRINT_CARD_URL);
+        qr.make();
+        const n = qr.getModuleCount(), cell = (qrSize - 2 * pad) / n;
+        let d = '';
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+        body += `<path transform="translate(${qx + pad} ${qy + pad}) scale(${cell.toFixed(5)})" d="${d}" fill="#000000"/>`;
+      }
+      body += mono(R, qy + qrSize + 3.2, 2.117, ORANGE, 'SCAN · PORTFOLIO', ' text-anchor="end"');
+    }
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">
+<title>Mayank Katrodia business card (${side}) - 3.5 x 2 in trim + 3 mm bleed</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=JetBrains+Mono&amp;family=Space+Grotesk:wght@700&amp;display=swap');</style>
+<rect width="${W}" height="${H}" fill="#0B0B0E"/><rect width="5" height="${H}" fill="${ORANGE}"/>
+${body}
+</svg>
+`;
+  }
+  window.businessCardSvg = businessCardSvg;
+
+  function downloadBusinessCardSvg() {
+    ['front', 'back'].forEach((side, i) => {
+      setTimeout(() => {
+        const url = URL.createObjectURL(new Blob([businessCardSvg(side)], { type: 'image/svg+xml' }));
+        const link = document.createElement('a');
+        link.download = `Mayank-Katrodia-Business-Card-${side}.svg`;
+        link.href = url;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }, i * 400); // some browsers drop a second download fired in the same tick
+    });
+    showToast('BUSINESS CARD SVG DOWNLOADED');
+  }
+  window.downloadBusinessCardSvg = downloadBusinessCardSvg;
+
   // ==================== 6. MOBILE MENU, CONTACT FORM, SCROLL UX ====================
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
