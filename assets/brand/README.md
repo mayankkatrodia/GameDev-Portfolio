@@ -6,14 +6,14 @@ A wireframe **M** (3D mesh) beside a pixel-art **K** (22 pixel rows, the exact h
 
 | File | Use it for |
 |---|---|
-| `mk-logo-filled-dark.svg` / `.png` | Main logo on dark backgrounds |
-| `mk-logo-filled-light.svg` / `.png` | Main logo on white or light backgrounds |
-| `mk-logo-outline-dark.svg` / `.png` | Large or decorative use on dark: posters, splash screens, merch |
-| `mk-logo-outline-light.svg` / `.png` | Same, on light backgrounds |
+| `mk-logo-filled-dark.svg` / `.eps` / `.png` | Main logo on dark backgrounds |
+| `mk-logo-filled-light.svg` / `.eps` / `.png` | Main logo on white or light backgrounds |
+| `mk-logo-outline-dark.svg` / `.eps` / `.png` | Large or decorative use on dark: posters, splash screens, merch |
+| `mk-logo-outline-light.svg` / `.eps` / `.png` | Same, on light backgrounds |
 | `mk-avatar.png` | Profile pictures (LinkedIn, GitHub, Steam); sites crop it to a circle |
 | `mk-favicon.svg`, `apple-touch-icon.png`, `mk-icon-512.png` | Browser tab, phone home-screen and app icons (no mesh lines, which vanish when small) |
 
-PNGs are 2048 px wide with transparent backgrounds. Prefer the SVGs wherever they are accepted.
+PNGs are 2048 px wide with transparent backgrounds. Prefer the SVGs wherever they are accepted; give printers and Illustrator the EPS files (RGB colour, transparent background, mesh lines are real cut-outs).
 
 ## Colour rules
 
@@ -30,4 +30,4 @@ All versions come from one file, `mk-logo.js`. Edit it, then regenerate:
 node tools/export-logo.js
 ```
 
-That rewrites the SVGs. To redo the PNGs, render each SVG at the size in the table above (any browser or vector tool works).
+That rewrites the SVGs and EPS files. To redo the PNGs, render each SVG at the size in the table above (any browser or vector tool works).
