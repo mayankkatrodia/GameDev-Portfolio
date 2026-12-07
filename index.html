@@ -48,7 +48,7 @@
   </script>
 
   <!-- Custom Engine Viewport Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=2026-12-07c" />
+  <link rel="stylesheet" href="styles.css?v=2026-12-07f" />
 </head>
 <body class="bg-void text-chalk antialiased">
 
@@ -1149,78 +1149,9 @@
       <div class="p-6 sm:p-8 space-y-6">
         <div class="bcard-scene max-w-xl mx-auto">
           <div id="bcardInner" class="bcard-inner" title="Click card to flip">
-            <!-- FRONT FACE -->
-            <div class="bcard-face bcard-front p-6 sm:p-8 flex flex-col justify-between">
-              <!-- Subtle Architectural Grid Lines Inside Card -->
-              <div class="absolute inset-0 pointer-events-none opacity-25" style="background-image: linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 36px 36px;"></div>
-              <div class="absolute top-0 left-0 right-0 h-[2px] bg-accent"></div>
-
-              <!-- Card Header -->
-              <div class="relative z-10 flex items-start justify-between">
-                <div class="flex items-center gap-3">
-                  <span data-mk-logo class="block h-10 text-pure shrink-0" aria-hidden="true"></span>
-                  <div class="font-mono text-[10px] uppercase tracking-widest text-silver leading-tight">
-                    <p class="text-pure">UE5 &amp; UNITY</p>
-                    <p class="text-muted">7+ YRS // 40+ TITLES</p>
-                  </div>
-                </div>
-                <span class="font-mono text-[10px] uppercase tracking-widest text-accent border border-accent/40 bg-accent-soft px-2 py-0.5">
-                  RAJKOT, IN
-                </span>
-              </div>
-
-              <!-- Card Identity -->
-              <div class="relative z-10 my-auto py-3">
-                <h3 class="font-sans text-2xl sm:text-3xl font-bold text-pure tracking-tight uppercase leading-none">
-                  Mayank Katrodia
-                </h3>
-                <p class="text-sm sm:text-base text-chalk mt-1.5">
-                  <span class="font-serif italic text-pure text-base sm:text-lg">Game Developer</span>
-                  <span class="text-muted mx-1.5">—</span>
-                  <span class="font-mono text-xs text-silver">Unreal Engine 5 (BP &amp; C++) &bull; Unity (C#)</span>
-                </p>
-              </div>
-
-              <!-- Card Footer Coordinates -->
-              <div class="relative z-10 pt-3 border-t hairline flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] text-silver">
-                <span>+91 99094 00874</span>
-                <span class="text-pure">mayankkatrodia@gmail.com</span>
-              </div>
-            </div>
-
-            <!-- BACK FACE -->
-            <div class="bcard-face bcard-back p-6 sm:p-8 flex flex-col justify-between">
-              <div class="absolute top-0 left-0 right-0 h-[2px] bg-pure"></div>
-
-              <div class="flex items-center justify-between border-b hairline pb-3">
-                <span class="font-mono text-[10px] uppercase tracking-widest text-accent">DIRECT CHANNELS // BACK</span>
-                <span class="font-mono text-[10px] uppercase tracking-widest text-muted">CLICK TO FLIP</span>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-auto py-3 font-mono text-xs">
-                <div class="p-2.5 border hairline bg-void/70">
-                  <p class="text-[9px] text-muted uppercase tracking-widest">Phone / WhatsApp</p>
-                  <p class="text-pure mt-0.5">+91 99094 00874</p>
-                </div>
-                <div class="p-2.5 border hairline bg-void/70">
-                  <p class="text-[9px] text-muted uppercase tracking-widest">Email</p>
-                  <p class="text-pure mt-0.5 truncate">mayankkatrodia@gmail.com</p>
-                </div>
-                <div class="p-2.5 border hairline bg-void/70">
-                  <p class="text-[9px] text-muted uppercase tracking-widest">GitHub</p>
-                  <p class="text-chalk mt-0.5 truncate">github.com/mayankkatrodia</p>
-                </div>
-                <div class="p-2.5 border hairline bg-void/70">
-                  <p class="text-[9px] text-muted uppercase tracking-widest">LinkedIn</p>
-                  <p class="text-chalk mt-0.5 truncate">in/mayank-katrodia-193161a7</p>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t hairline flex items-center justify-between font-mono text-[10px] text-silver">
-                <span>GAMEPLAY &bull; MULTIPLAYER &bull; PHYSICS &bull; AI</span>
-                <span class="text-accent">MK // PORTFOLIO</span>
-              </div>
-            </div>
+            <!-- Both faces are filled by main.js with the same SVG as the printed card -->
+            <div class="bcard-face bcard-front"></div>
+            <div class="bcard-face bcard-back"></div>
           </div>
           <p class="text-center font-mono text-[10px] text-muted uppercase tracking-widest mt-3">
             CLICK CARD TO FLIP FRONT / BACK
@@ -1257,6 +1188,13 @@
             class="w-full py-3 px-4 bg-pure text-void font-mono text-xs font-bold uppercase tracking-widest hover:bg-accent hover:text-pure transition-colors"
           >
             PRINT CARD (FRONT + BACK) ⎙
+          </button>
+          <button
+            type="button"
+            onclick="downloadBusinessCardSvg()"
+            class="w-full py-2.5 px-4 border hairline-strong bg-void text-pure font-mono text-[11px] uppercase tracking-widest hover:bg-pure hover:text-void transition-colors"
+          >
+            DOWNLOAD SVG (FRONT + BACK) ↓
           </button>
           <p class="font-mono text-[10px] text-muted leading-relaxed">
             Opens a 2-page print: page 1 front, page 2 back, at standard 3.5 × 2 in with 3 mm bleed.
@@ -1459,7 +1397,7 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
-  <script src="assets/brand/mk-logo.js?v=2026-12-07c" defer></script>
-  <script src="main.js?v=2026-12-07c" defer></script>
+  <script src="assets/brand/mk-logo.js?v=2026-12-07f" defer></script>
+  <script src="main.js?v=2026-12-07f" defer></script>
 </body>
 </html>

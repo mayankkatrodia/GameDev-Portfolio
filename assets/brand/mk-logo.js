@@ -111,7 +111,7 @@
     return { width: W * scale, height: h };
   }
 
-  const api = { buildLogo, drawLogo, ASPECT: W / H, VIEWBOX };
+  const api = { buildLogo, drawLogo, ASPECT: W / H, VIEWBOX, GEOM: { W, H, PAD, CUT, M_POINTS, M_LINES, K_CELLS, cellRect, isAccent } };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MKLogo = api;
 })(typeof window !== 'undefined' ? window : globalThis);
