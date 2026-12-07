@@ -63,7 +63,7 @@
     document.documentElement.setAttribute('data-theme', theme);
     const label = document.getElementById('themeLabel');
     if (label) label.textContent = THEME_LABELS[theme] || 'STUDIO';
-    try { localStorage.setItem('mk_portfolio_theme', theme); } catch {}
+    try { localStorage.setItem('mk_portfolio_theme', theme); } catch { }
   }
 
   function cycleTheme() {
@@ -80,7 +80,7 @@
       currentThemeIdx = THEMES.indexOf(savedTheme);
       applyTheme(savedTheme);
     }
-  } catch {}
+  } catch { }
 
   const themeToggleBtn = document.getElementById('themeToggleBtn');
   if (themeToggleBtn) themeToggleBtn.addEventListener('click', cycleTheme);
@@ -266,33 +266,6 @@
         <rect x="214" y="56" width="24" height="24" fill="var(--accent)" class="svg-pulse"/>
       </svg>`,
     },
-    {
-      id: 6,
-      index: '06',
-      category: 'INDIE // UE5 & UNITY',
-      filters: ['INDIE', 'UNREAL ENGINE 5', 'UNITY'],
-      title: 'Original Independent Game Projects',
-      role: 'Independent Game Developer • Jul 2026 – Present',
-      shortDesc: 'End-to-end independent game development from concept, systems architecture, and gameplay programming to release, combining clean patterns with AI-assisted workflows.',
-      metrics: [
-        { label: 'Scope', value: 'End-to-End' },
-        { label: 'Engines', value: 'UE5 & Unity' },
-        { label: 'Status', value: 'Active Dev' },
-      ],
-      highlights: [
-        'Designing and developing original game projects end to end, from concept and gameplay programming to release.',
-        'Applying scalable OOP, MVC, Observer, and Object Pooling architectures alongside performance profiling.',
-        'Leveraging AI-assisted engineering workflows to accelerate prototyping and iteration.',
-      ],
-      stack: ['Unreal Engine 5', 'Unity', 'C++', 'C#', 'Blueprints', 'AI-Assisted Workflows'],
-      svg: `<svg viewBox="0 0 280 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="140" cy="50" r="34" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
-        <circle cx="140" cy="50" r="20" stroke="rgba(255,255,255,0.55)" class="svg-flow"/>
-        <line x1="92" y1="50" x2="188" y2="50" stroke="rgba(255,255,255,0.28)"/>
-        <line x1="140" y1="10" x2="140" y2="90" stroke="rgba(255,255,255,0.28)"/>
-        <rect x="135" y="45" width="10" height="10" fill="var(--accent)" class="svg-pulse"/>
-      </svg>`,
-    },
   ];
 
   // ==================== 2B. INDIE PROJECTS SHOWCASE (EASY TO EDIT) ====================
@@ -302,48 +275,87 @@
   const indieProjects = [
     {
       id: 'indie-01',
-      index: 'INDIE // 01',
-      title: 'Original Independent Project — UE5',
-      engine: 'UNREAL ENGINE 5',
-      status: 'IN DEVELOPMENT',
+      workingTitle: true,
+      index: 'GAME // 01',
+      title: 'The Seed: Planet Destroyer',
+      engine: 'CUSTOM ENGINE — ODIN + SDL3 + WGPU',
+      status: 'ALPHA — PLANETS 1–100 BUILT',
       year: '2026',
-      description:
-        'End-to-end original game project built solo in Unreal Engine 5 (Blueprints & C++), focusing on responsive gameplay feel, modular systems architecture, and performance profiling.',
-      highlights: [
-        'Custom gameplay systems combining C++ core architecture with modular Blueprints.',
-        'Optimized real-time rendering and object pooling for smooth frame pacing.',
+      pitch:
+        'Plant living seeds on a planet, press Play, and watch them breed, evolve and eat it layer by layer — triangles, squares, pentagons, hexagons — down to the core. Every planet you finish keeps paying while you play the next.',
+      facts: [
+        { label: 'Genre', value: 'Incremental + living simulation' },
+        { label: 'Platform', value: 'Steam — Windows & Steam Deck' },
+        { label: 'Tech', value: 'Own engine: Odin, SDL3, wgpu' },
+        { label: 'Stage', value: 'Alpha — planets 1–100 built' },
+        { label: 'Length', value: '4–6 h main game + post-game 101–1000' },
+        { label: 'Price', value: '$2.99–4.99 (planned)' },
       ],
-      tags: ['Unreal Engine 5', 'C++', 'Blueprints', 'Gameplay Systems'],
+      loop: ['Build a seed loadout', 'Plant & press Play', 'Seeds breed and break layers', 'Crack the core & earn', 'Evolve seeds, next planet'],
+      description:
+        'Built without a commercial engine: a deterministic, multithreaded simulation in Odin (30 Hz, up to a million seeds), SDL3 for windowing and input, and wgpu compute and render shaders for the planets. Developed solo with a fully AI-assisted workflow, backed by written design docs, automated tests and performance budgets.',
+      highlights: [
+        'Seeds age, spend life on powers, breed (male / female), mutate and evolve; mixing elements sets off reactions such as Steam Burst.',
+        'Meta-progression in place: galaxy map with 100 frontiers, Seed Lab crafting, Factory, Skill Tree, Generators with offline income, and a species Codex.',
+        'Performance measured, not guessed: Steam Deck frames of 7–11 ms against a 22 ms budget, hot-reloadable game code, and saves of a million-seed run in about 83 KB.',
+      ],
+      tags: ['Odin', 'SDL3', 'wgpu / WGSL', 'Incremental', 'Simulation', 'Steamworks', 'AI-Assisted Workflow'],
       playUrl: '',
       videoUrl: '',
       repoUrl: '',
-      // Replace with your real files inside assets/indie/ e.g.:
-      // screenshots: [
-      //   { src: 'assets/indie/ue5-shot-1.webp', caption: 'Core Gameplay Loop' },
-      //   { src: 'assets/indie/ue5-shot-2.webp', caption: 'Environment & Lighting Pass' },
-      // ],
-      screenshots: [],
+      screenshots: [
+        { src: 'assets/indie/project-1-planetlevel.webp', caption: 'Seeds breaking through planet layers toward the core' },
+        { src: 'assets/indie/project-1-galaxymap.webp', caption: 'Galaxy map — 100 frontiers, Seed Lab, Factory, Skill Tree' },
+      ],
     },
     {
       id: 'indie-02',
-      index: 'INDIE // 02',
-      title: 'Original Independent Project — Unity',
-      engine: 'UNITY (C#)',
-      status: 'PROTOTYPE',
+      workingTitle: true,
+      index: 'GAME // 02',
+      title: 'Tidy Up: Knight Story',
+      engine: 'UNITY 6 (C# / URP)',
+      status: 'VERTICAL SLICE — HUT LEVEL',
       year: '2026',
-      description:
-        'Rapidly iterated independent Unity prototype engineered with clean MVC, Observer, and Object Pooling patterns alongside AI-assisted development workflows.',
-      highlights: [
-        'Physics-driven gameplay mechanics with deterministic feel and zero-GC pooling.',
-        'Custom Unity Editor tooling to speed up level design and iteration.',
+      pitch:
+        'A goddess brings her beloved knight back from another timeline, but he has lost his memories. Tidy a forgotten hut, town and castle back to how he remembers them — every restored set returns a little of her power and unlocks a memory of their story.',
+      facts: [
+        { label: 'Genre', value: 'First-person medieval tidying adventure' },
+        { label: 'Platform', value: 'Steam — Windows PC' },
+        { label: 'Tech', value: 'Unity 6, URP, C#' },
+        { label: 'Stage', value: 'Vertical slice — Hut playable' },
+        { label: 'Levels', value: 'Hut → Town → Castle' },
+        { label: 'Fail state', value: 'None — cozy, no pressure' },
       ],
-      tags: ['Unity', 'C#', 'Physics', 'Object Pooling', 'AI Workflows'],
+      loop: ['Enter a messy area', 'Read the clues', 'Pick up objects', 'Place them in their container', 'Complete a set → Goddess Power'],
+      description:
+        'Designed for a crowded genre by answering the common complaints about other tidy games: clear clues on every object, ghost previews when placing, a finder for lost items, and no fail state. The tidy rules and authoring tools are built as reusable Unity packages for future tidy-up games. Art: licensed Asset Store packs (Hivemind, Leartes Studios), restyled for the game.',
+      highlights: [
+        'Placement system: every object has a kind and a home spot in a container (shelf, table, chest); placing stardust previews the spot, and wrong placements are allowed and handled.',
+        'Mess is scattered automatically from seeds by a settings-driven tool, so levels can be re-authored quickly.',
+        'Goddess Power points from completed sets feed a skill tree (e.g. carry more objects, Goddess\'s Eye container hints) and unlock story cinematics.',
+      ],
+      tags: ['Unity 6', 'C#', 'URP', 'Cinemachine', 'Input System', 'Editor Tools', 'Reusable Packages'],
       playUrl: '',
       videoUrl: '',
       repoUrl: '',
-      screenshots: [],
+      screenshots: [
+        { src: 'assets/indie/project-2-gameplay1.webp', caption: 'Clearing a ruined loft — pick up and carry objects' },
+        { src: 'assets/indie/project-2-gameplay2.webp', caption: 'Placing a candle stub — each set restores the Goddess' },
+      ],
     },
   ];
+
+  // Helper: normalize string or object screenshot entries safely
+  function normalizeShots(list = []) {
+    return list.map((entry, i) => {
+      if (typeof entry === 'string') {
+        const src = entry.includes('/') ? entry : `assets/indie/${entry}`;
+        return { src, caption: `Screenshot ${String(i + 1).padStart(2, '0')}` };
+      }
+      const src = entry.src.includes('/') ? entry.src : `assets/indie/${entry.src}`;
+      return { src, caption: entry.caption || `Screenshot ${String(i + 1).padStart(2, '0')}` };
+    });
+  }
 
   // ==================== 3. PROJECT GRID, FILTERS & SKILL HIGHLIGHTING ====================
   const projectsGrid = document.getElementById('projectsGrid');
@@ -352,47 +364,213 @@
   let activeCategoryFilter = 'ALL';
   let activeSkillFilter = null;
 
+  // Track active slide state & timers for each Indie project slideshow
+  const indieSlideState = {};
+  let indieSlideTimers = [];
+
+  function stopAllIndieSlideshows() {
+    indieSlideTimers.forEach((t) => clearInterval(t));
+    indieSlideTimers = [];
+  }
+
+  function updateIndieSlideUI(projectId, nextIdx) {
+    const item = indieProjects.find((p) => p.id === projectId);
+    if (!item) return;
+    const shots = normalizeShots(item.screenshots);
+    if (!shots.length) return;
+
+    const idx = ((nextIdx % shots.length) + shots.length) % shots.length;
+    if (!indieSlideState[projectId]) {
+      indieSlideState[projectId] = { index: 0, paused: false, hovered: false };
+    }
+    indieSlideState[projectId].index = idx;
+
+    const card = indieShowcase?.querySelector(`[data-indie-id="${projectId}"]`);
+    if (!card) return;
+
+    const imgEl = card.querySelector('.indie-main-img');
+    const captionEl = card.querySelector('.indie-caption-text');
+    const counterEl = card.querySelector('.indie-slide-counter');
+    const thumbs = card.querySelectorAll('.indie-thumb-btn');
+    const dots = card.querySelectorAll('.indie-dot-btn');
+    const shot = shots[idx];
+
+    if (imgEl) {
+      imgEl.classList.add('is-fading');
+      setTimeout(() => {
+        imgEl.src = shot.src;
+        imgEl.alt = `${item.title} — ${shot.caption}`;
+        imgEl.classList.remove('is-fading');
+      }, 150);
+    }
+    if (captionEl) captionEl.textContent = shot.caption;
+    if (counterEl) {
+      counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}`;
+    }
+
+    thumbs.forEach((btn, i) => {
+      btn.classList.toggle('indie-thumb-active', i === idx);
+      const thumbImg = btn.querySelector('img');
+      if (thumbImg) {
+        thumbImg.classList.toggle('opacity-100', i === idx);
+        thumbImg.classList.toggle('opacity-60', i !== idx);
+      }
+    });
+
+    dots.forEach((dot, i) => {
+      dot.className =
+        i === idx
+          ? 'indie-dot-btn w-5 h-1.5 bg-accent transition-all'
+          : 'indie-dot-btn w-2 h-1.5 bg-pure/35 hover:bg-pure/70 transition-all';
+    });
+  }
+
+  function stepIndieSlide(projectId, delta) {
+    const curr = indieSlideState[projectId]?.index || 0;
+    updateIndieSlideUI(projectId, curr + delta);
+  }
+  window.stepIndieSlide = stepIndieSlide;
+
+  function goToIndieSlide(projectId, idx) {
+    updateIndieSlideUI(projectId, idx);
+  }
+  window.goToIndieSlide = goToIndieSlide;
+
+  function toggleIndieAutoplay(projectId) {
+    if (!indieSlideState[projectId]) {
+      indieSlideState[projectId] = { index: 0, paused: false, hovered: false };
+    }
+    indieSlideState[projectId].paused = !indieSlideState[projectId].paused;
+    const card = indieShowcase?.querySelector(`[data-indie-id="${projectId}"]`);
+    const btn = card?.querySelector('.indie-play-btn');
+    if (btn) {
+      btn.textContent = indieSlideState[projectId].paused ? '▶ PLAY' : '❚❚ AUTO';
+    }
+  }
+  window.toggleIndieAutoplay = toggleIndieAutoplay;
+
+  function openCurrentIndieFullscreen(projectId) {
+    const idx = indieSlideState[projectId]?.index || 0;
+    openLightbox(projectId, idx);
+  }
+  window.openCurrentIndieFullscreen = openCurrentIndieFullscreen;
+
   function renderIndieShowcase() {
     if (!indieShowcase) return;
+    stopAllIndieSlideshows();
 
     indieShowcase.innerHTML = indieProjects
       .map((item) => {
-        const hasShots = Array.isArray(item.screenshots) && item.screenshots.length > 0;
-        const primaryShot = hasShots ? item.screenshots[0] : null;
+        const shots = normalizeShots(item.screenshots);
+        const hasShots = shots.length > 0;
+        const primaryShot = hasShots ? shots[0] : null;
+        indieSlideState[item.id] = { index: 0, paused: false, hovered: false };
 
         const mediaHtml = hasShots
           ? `
-            <div class="space-y-3">
-              <button
-                type="button"
-                onclick="openLightbox('${item.id}', 0)"
-                class="group relative block w-full aspect-video border hairline bg-void overflow-hidden text-left"
-              >
+            <div class="space-y-3 indie-carousel" data-carousel-id="${item.id}">
+              <!-- 16:9 Interactive Slideshow Frame -->
+              <div class="group relative w-full aspect-video border hairline bg-void overflow-hidden">
+                <!-- Clickable Main Slide Image -->
                 <img
                   src="${primaryShot.src}"
-                  alt="${item.title} — ${primaryShot.caption || 'Screenshot'}"
+                  alt="${item.title} — ${primaryShot.caption}"
                   loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  onclick="openCurrentIndieFullscreen('${item.id}')"
+                  class="indie-main-img indie-slide-img w-full h-full object-cover cursor-zoom-in group-hover:scale-[1.02]"
                 />
-                <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-void/90 via-void/40 to-transparent flex items-center justify-between font-mono text-[10px] uppercase tracking-widest">
-                  <span class="text-pure truncate">${primaryShot.caption || 'SCREENSHOT 01'}</span>
-                  <span class="text-accent shrink-0 ml-2">EXPAND ⤢</span>
+
+                <!-- Top HUD Controls: Slide Counter + Auto-Play + Explicit FULLSCREEN Button -->
+                <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest">
+                  <div class="flex items-center gap-1.5">
+                    <span class="indie-slide-counter px-2 py-1 bg-void/85 backdrop-blur-sm border hairline text-pure tabular-nums">
+                      01 / ${String(shots.length).padStart(2, '0')}
+                    </span>
+                    ${
+                      shots.length > 1
+                        ? `<button
+                            type="button"
+                            onclick="event.stopPropagation(); toggleIndieAutoplay('${item.id}')"
+                            title="Pause or resume slideshow"
+                            class="indie-play-btn px-2 py-1 bg-void/85 backdrop-blur-sm border hairline text-silver hover:border-accent hover:text-accent transition-colors"
+                          >❚❚ AUTO</button>`
+                        : ''
+                    }
+                  </div>
+
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); openCurrentIndieFullscreen('${item.id}')"
+                    title="Open Fullscreen Lightbox"
+                    class="px-2.5 py-1 bg-void/90 backdrop-blur-sm border border-accent/70 text-pure hover:bg-accent hover:text-void transition-colors font-semibold flex items-center gap-1.5"
+                  >
+                    <span>⛶</span>
+                    <span>FULLSCREEN</span>
+                  </button>
                 </div>
-              </button>
+
+                <!-- Left / Right Slideshow Arrows -->
+                ${
+                  shots.length > 1
+                    ? `
+                    <button
+                      type="button"
+                      onclick="event.stopPropagation(); stepIndieSlide('${item.id}', -1)"
+                      aria-label="Previous slide"
+                      class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 bg-void/80 backdrop-blur-sm border hairline-strong text-pure hover:bg-accent hover:border-accent transition-colors font-mono text-sm flex items-center justify-center"
+                    >←</button>
+                    <button
+                      type="button"
+                      onclick="event.stopPropagation(); stepIndieSlide('${item.id}', 1)"
+                      aria-label="Next slide"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 bg-void/80 backdrop-blur-sm border hairline-strong text-pure hover:bg-accent hover:border-accent transition-colors font-mono text-sm flex items-center justify-center"
+                    >→</button>
+                  `
+                    : ''
+                }
+
+                <!-- Bottom Caption + Slide Dots -->
+                <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-void/95 via-void/60 to-transparent flex items-center justify-between gap-3">
+                  <span class="indie-caption-text font-mono text-[11px] text-pure truncate">${primaryShot.caption}</span>
+                  ${
+                    shots.length > 1
+                      ? `
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        ${shots
+                          .map(
+                            (_, idx) => `
+                            <button
+                              type="button"
+                              onclick="event.stopPropagation(); goToIndieSlide('${item.id}', ${idx})"
+                              aria-label="Go to slide ${idx + 1}"
+                              class="indie-dot-btn ${idx === 0 ? 'w-5 h-1.5 bg-accent' : 'w-2 h-1.5 bg-pure/35 hover:bg-pure/70'} transition-all"
+                            ></button>
+                          `
+                          )
+                          .join('')}
+                      </div>
+                    `
+                      : ''
+                  }
+                </div>
+              </div>
+
+              <!-- Interactive Thumbnail Strip (Switches Slide In-Place) -->
               ${
-                item.screenshots.length > 1
+                shots.length > 1
                   ? `
                   <div class="grid grid-cols-4 gap-2">
-                    ${item.screenshots
+                    ${shots
                       .map(
                         (shot, idx) => `
                         <button
                           type="button"
-                          onclick="openLightbox('${item.id}', ${idx})"
-                          class="aspect-video border hairline hover:border-accent bg-void overflow-hidden transition-colors"
-                          title="${shot.caption || `Screenshot ${idx + 1}`}"
+                          onclick="goToIndieSlide('${item.id}', ${idx})"
+                          ondblclick="openLightbox('${item.id}', ${idx})"
+                          class="indie-thumb-btn aspect-video border hairline hover:border-accent bg-void overflow-hidden transition-all ${idx === 0 ? 'indie-thumb-active' : ''}"
+                          title="${shot.caption} (Click to switch, double-click for fullscreen)"
                         >
-                          <img src="${shot.src}" alt="${shot.caption || ''}" loading="lazy" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity" />
+                          <img src="${shot.src}" alt="${shot.caption}" loading="lazy" class="w-full h-full object-cover ${idx === 0 ? 'opacity-100' : 'opacity-60'} hover:opacity-100 transition-opacity" />
                         </button>
                       `
                       )
@@ -412,7 +590,7 @@
                 </span>
                 <p class="font-mono text-xs text-pure uppercase tracking-wider">DROP IMAGES IN assets/indie/</p>
                 <p class="font-mono text-[10px] text-muted leading-relaxed">
-                  Add paths to <span class="text-silver">indieProjects</span> in <span class="text-silver">main.js</span> to enable thumbnails &amp; full-screen lightbox.
+                  Add paths to <span class="text-silver">indieProjects</span> in <span class="text-silver">main.js</span> to enable slideshows &amp; fullscreen viewer.
                 </p>
               </div>
             </div>
@@ -433,9 +611,9 @@
           .join('');
 
         return `
-          <article class="spotlight-card border hairline bg-surface p-6 sm:p-8 crosshair-box">
+          <article data-indie-id="${item.id}" class="spotlight-card border hairline bg-surface p-6 sm:p-8 crosshair-box">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-              <!-- Left: 16:9 Screenshot / Gallery -->
+              <!-- Left: 16:9 Interactive Slideshow Gallery -->
               <div class="lg:col-span-6">
                 ${mediaHtml}
               </div>
@@ -450,8 +628,39 @@
 
                   <h3 class="text-2xl sm:text-3xl font-bold text-pure leading-tight">
                     ${item.title}
+                    ${item.workingTitle ? '<span class="align-middle ml-2 px-1.5 py-0.5 border hairline font-mono text-[10px] font-normal text-muted uppercase tracking-widest">Working title</span>' : ''}
                   </h3>
-                  <p class="text-sm sm:text-base text-silver leading-relaxed mt-3">
+                  ${item.pitch ? `<p class="text-base sm:text-lg text-pure font-serif italic leading-relaxed mt-3">${item.pitch}</p>` : ''}
+
+                  ${
+                    item.facts
+                      ? `<dl class="mt-5 grid grid-cols-2 sm:grid-cols-3 border-t border-l hairline">
+                          ${item.facts
+                            .map(
+                              (f) => `<div class="p-3 border-r border-b hairline">
+                                <dt class="font-mono text-[10px] text-muted uppercase tracking-widest">${f.label}</dt>
+                                <dd class="text-sm text-pure mt-1">${f.value}</dd>
+                              </div>`
+                            )
+                            .join('')}
+                        </dl>`
+                      : ''
+                  }
+
+                  ${
+                    item.loop
+                      ? `<div class="mt-5">
+                          <p class="font-mono text-[10px] text-muted uppercase tracking-widest mb-2">Core loop</p>
+                          <ol class="flex flex-wrap items-center gap-1.5 text-xs text-chalk">
+                            ${item.loop
+                              .map((step, i) => `<li class="flex items-center gap-1.5">${i ? '<span class="text-accent" aria-hidden="true">→</span>' : ''}<span class="px-2 py-1 border hairline bg-void">${step}</span></li>`)
+                              .join('')}
+                          </ol>
+                        </div>`
+                      : ''
+                  }
+
+                  <p class="text-sm sm:text-base text-silver leading-relaxed mt-5">
                     ${item.description}
                   </p>
 
@@ -488,6 +697,28 @@
       })
       .join('');
 
+    // Start auto-play slideshows & bind hover-pause for each multi-image indie project
+    indieProjects.forEach((item) => {
+      const shots = normalizeShots(item.screenshots);
+      if (shots.length <= 1 || prefersReducedMotion) return;
+
+      const carousel = indieShowcase.querySelector(`[data-carousel-id="${item.id}"]`);
+      carousel?.addEventListener('mouseenter', () => {
+        if (indieSlideState[item.id]) indieSlideState[item.id].hovered = true;
+      });
+      carousel?.addEventListener('mouseleave', () => {
+        if (indieSlideState[item.id]) indieSlideState[item.id].hovered = false;
+      });
+
+      const timer = setInterval(() => {
+        const st = indieSlideState[item.id];
+        if (!st || st.paused || st.hovered) return;
+        if (lightboxModal && !lightboxModal.classList.contains('hidden')) return;
+        updateIndieSlideUI(item.id, st.index + 1);
+      }, 4500);
+      indieSlideTimers.push(timer);
+    });
+
     bindSpotlightCards();
   }
 
@@ -501,24 +732,12 @@
   }
 
   function openIndieTab() {
-    setFilterTabUI('INDIE');
-    renderProjects('INDIE');
-    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('games')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   window.openIndieTab = openIndieTab;
 
   function renderProjects(filter = 'ALL') {
     activeCategoryFilter = filter;
-
-    if (filter === 'INDIE') {
-      projectsGrid.classList.add('hidden');
-      indieShowcase?.classList.remove('hidden');
-      renderIndieShowcase();
-      return;
-    }
-
-    indieShowcase?.classList.add('hidden');
-    projectsGrid.classList.remove('hidden');
 
     const list = filter === 'ALL' ? projects : projects.filter((p) => p.filters.includes(filter));
 
@@ -559,17 +778,16 @@
             <div>
               <div class="flex flex-wrap gap-1.5 mb-5">
                 ${p.stack
-                  .slice(0, 3)
-                  .map(
-                    (t) =>
-                      `<span class="px-2 py-0.5 border hairline font-mono text-[10px] text-chalk uppercase">${t}</span>`
-                  )
-                  .join('')}
-                ${
-                  p.stack.length > 3
-                    ? `<span class="px-2 py-0.5 font-mono text-[10px] text-muted uppercase">+${p.stack.length - 3}</span>`
-                    : ''
-                }
+            .slice(0, 3)
+            .map(
+              (t) =>
+                `<span class="px-2 py-0.5 border hairline font-mono text-[10px] text-chalk uppercase">${t}</span>`
+            )
+            .join('')}
+                ${p.stack.length > 3
+            ? `<span class="px-2 py-0.5 font-mono text-[10px] text-muted uppercase">+${p.stack.length - 3}</span>`
+            : ''
+          }
               </div>
 
               <div class="pt-4 border-t hairline flex items-center justify-between font-mono text-[11px] tracking-widest uppercase text-pure">
@@ -636,6 +854,7 @@
   window.clearSkillHighlight = clearSkillHighlight;
 
   renderProjects('ALL');
+  renderIndieShowcase();
 
   // ==================== 4. TECHNICAL CASE STUDY MODAL ====================
   const modal = document.getElementById('projectModal');
@@ -720,8 +939,8 @@
 
   const commands = [
     { group: 'NAVIGATE', label: '01. Selected Works', hint: '#work', action: () => scrollToSection('#work') },
-    { group: 'NAVIGATE', label: '★ Indie Projects Showcase Tab', hint: 'INDIE', action: () => openIndieTab() },
-    { group: 'NAVIGATE', label: '02. Physics & Object Pooling Lab', hint: '#sandbox', action: () => scrollToSection('#sandbox') },
+    { group: 'NAVIGATE', label: '★ My Games (Original IP)', hint: 'GAMES', action: () => openIndieTab() },
+    { group: 'NAVIGATE', label: '02. Engine Lab (Physics, Seed Swarm, Tidy Placement)', hint: '#sandbox', action: () => scrollToSection('#sandbox') },
     { group: 'NAVIGATE', label: '03. Technical Systems Matrix', hint: '#systems', action: () => scrollToSection('#systems') },
     { group: 'NAVIGATE', label: '04. Experience Timeline', hint: '#experience', action: () => scrollToSection('#experience') },
     { group: 'NAVIGATE', label: '05. Education & Certification', hint: '#credentials', action: () => scrollToSection('#credentials') },
@@ -768,8 +987,7 @@
         <button
           type="button"
           data-cmd-idx="${i}"
-          class="cmd-item w-full px-4 py-3 flex items-center justify-between gap-4 text-left transition-colors ${
-            i === cmdActiveIndex ? 'bg-surfaceElevated text-pure' : 'text-chalk hover:bg-surfaceElevated/60'
+          class="cmd-item w-full px-4 py-3 flex items-center justify-between gap-4 text-left transition-colors ${i === cmdActiveIndex ? 'bg-surfaceElevated text-pure' : 'text-chalk hover:bg-surfaceElevated/60'
           }"
         >
           <div class="flex items-center gap-3 min-w-0">
@@ -874,31 +1092,125 @@
       if (e.key === 'Escape') closeLightbox();
       else if (e.key === 'ArrowRight') stepLightbox(1);
       else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key.toLowerCase() === 'f') toggleLightboxFullscreen();
+      else if (e.key === '+' || e.key === '=') adjustLightboxZoom(0.35);
+      else if (e.key === '-' || e.key === '_') adjustLightboxZoom(-0.35);
+      else if (e.key === '0') resetLightboxZoom();
     }
   });
 
-  // ==================== 5C. FULL-SCREEN SCREENSHOT LIGHTBOX ====================
+  // ==================== 5C. FULL-SCREEN SCREENSHOT LIGHTBOX + ZOOM/PAN ====================
   const lightboxModal = document.getElementById('lightboxModal');
+  const lightboxStage = document.getElementById('lightboxStage');
   const closeLightboxBtn = document.getElementById('closeLightboxBtn');
   const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
   const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+  const lightboxStagePrev = document.getElementById('lightboxStagePrev');
+  const lightboxStageNext = document.getElementById('lightboxStageNext');
+  const lightboxAutoBtn = document.getElementById('lightboxAutoBtn');
+  const lightboxFullscreenBtn = document.getElementById('lightboxFullscreenBtn');
+  const lightboxZoomInBtn = document.getElementById('lightboxZoomInBtn');
+  const lightboxZoomOutBtn = document.getElementById('lightboxZoomOutBtn');
+  const lightboxZoomResetBtn = document.getElementById('lightboxZoomResetBtn');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxTitle = document.getElementById('lightboxTitle');
   const lightboxCaption = document.getElementById('lightboxCaption');
   const lightboxCounter = document.getElementById('lightboxCounter');
   let activeLightboxItem = null;
+  let activeLightboxShots = [];
   let activeLightboxIdx = 0;
+  let lightboxAutoTimer = null;
+
+  // Zoom & Pan State
+  let lbZoom = 1;
+  let lbPanX = 0;
+  let lbPanY = 0;
+  const lbDrag = { active: false, startX: 0, startY: 0, origX: 0, origY: 0 };
+
+  function applyLightboxTransform() {
+    if (!lightboxImg) return;
+    if (lbZoom <= 1) {
+      lbZoom = 1;
+      lbPanX = 0;
+      lbPanY = 0;
+    } else if (lightboxStage) {
+      const maxX = (lightboxStage.clientWidth * (lbZoom - 1)) * 0.55;
+      const maxY = (lightboxStage.clientHeight * (lbZoom - 1)) * 0.55;
+      lbPanX = Math.max(-maxX, Math.min(maxX, lbPanX));
+      lbPanY = Math.max(-maxY, Math.min(maxY, lbPanY));
+    }
+    lightboxImg.style.transform = `translate3d(${lbPanX}px, ${lbPanY}px, 0) scale(${lbZoom})`;
+    lightboxImg.style.cursor = lbZoom > 1 ? 'grab' : 'zoom-in';
+    if (lightboxZoomResetBtn) {
+      lightboxZoomResetBtn.textContent = `${Math.round(lbZoom * 100)}%`;
+    }
+  }
+
+  function adjustLightboxZoom(delta) {
+    lbZoom = Math.max(1, Math.min(4, Number((lbZoom + delta).toFixed(2))));
+    applyLightboxTransform();
+  }
+
+  function resetLightboxZoom() {
+    lbZoom = 1;
+    lbPanX = 0;
+    lbPanY = 0;
+    applyLightboxTransform();
+  }
+
+  function stopLightboxAuto() {
+    if (lightboxAutoTimer) {
+      clearInterval(lightboxAutoTimer);
+      lightboxAutoTimer = null;
+    }
+    if (lightboxAutoBtn) {
+      lightboxAutoBtn.textContent = '▶ SLIDESHOW';
+      lightboxAutoBtn.classList.remove('border-accent', 'text-accent');
+    }
+  }
+
+  function toggleLightboxAuto() {
+    if (lightboxAutoTimer) {
+      stopLightboxAuto();
+      return;
+    }
+    if (activeLightboxShots.length <= 1) return;
+    lightboxAutoTimer = setInterval(() => stepLightbox(1), 3500);
+    if (lightboxAutoBtn) {
+      lightboxAutoBtn.textContent = '❚❚ PAUSE';
+      lightboxAutoBtn.classList.add('border-accent', 'text-accent');
+    }
+  }
+
+  function toggleLightboxFullscreen() {
+    if (!lightboxModal) return;
+    if (!document.fullscreenElement) {
+      lightboxModal.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    if (!lightboxFullscreenBtn) return;
+    lightboxFullscreenBtn.textContent = document.fullscreenElement ? '⛶ EXIT' : '⛶ FULL';
+  });
 
   function renderLightboxSlide() {
-    if (!activeLightboxItem || !activeLightboxItem.screenshots.length) return;
-    const total = activeLightboxItem.screenshots.length;
-    const shot = activeLightboxItem.screenshots[activeLightboxIdx];
+    if (!activeLightboxItem || !activeLightboxShots.length) return;
+    resetLightboxZoom();
+    const total = activeLightboxShots.length;
+    const shot = activeLightboxShots[activeLightboxIdx];
     if (lightboxImg) {
-      lightboxImg.src = shot.src;
-      lightboxImg.alt = `${activeLightboxItem.title} — ${shot.caption || ''}`;
+      lightboxImg.classList.add('is-fading');
+      setTimeout(() => {
+        lightboxImg.src = shot.src;
+        lightboxImg.alt = `${activeLightboxItem.title} — ${shot.caption}`;
+        lightboxImg.classList.remove('is-fading');
+      }, 110);
     }
     if (lightboxTitle) lightboxTitle.textContent = activeLightboxItem.title;
-    if (lightboxCaption) lightboxCaption.textContent = shot.caption || '';
+    if (lightboxCaption) lightboxCaption.textContent = shot.caption;
     if (lightboxCounter) {
       lightboxCounter.textContent = `${String(activeLightboxIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
     }
@@ -906,9 +1218,13 @@
 
   function openLightbox(projectId, startIndex = 0) {
     const item = indieProjects.find((p) => p.id === projectId);
-    if (!item || !item.screenshots || !item.screenshots.length || !lightboxModal) return;
+    if (!item || !lightboxModal) return;
+    const shots = normalizeShots(item.screenshots);
+    if (!shots.length) return;
     activeLightboxItem = item;
+    activeLightboxShots = shots;
     activeLightboxIdx = startIndex;
+    stopLightboxAuto();
     renderLightboxSlide();
     lightboxModal.classList.remove('hidden');
     lightboxModal.classList.add('flex');
@@ -918,15 +1234,21 @@
 
   function closeLightbox() {
     if (!lightboxModal) return;
+    stopLightboxAuto();
+    resetLightboxZoom();
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => {});
+    }
     lightboxModal.classList.add('hidden');
     lightboxModal.classList.remove('flex');
     document.body.style.overflow = '';
     activeLightboxItem = null;
+    activeLightboxShots = [];
   }
 
   function stepLightbox(delta) {
-    if (!activeLightboxItem || !activeLightboxItem.screenshots.length) return;
-    const total = activeLightboxItem.screenshots.length;
+    if (!activeLightboxItem || !activeLightboxShots.length) return;
+    const total = activeLightboxShots.length;
     activeLightboxIdx = (activeLightboxIdx + delta + total) % total;
     renderLightboxSlide();
   }
@@ -934,6 +1256,62 @@
   closeLightboxBtn?.addEventListener('click', closeLightbox);
   lightboxPrevBtn?.addEventListener('click', () => stepLightbox(-1));
   lightboxNextBtn?.addEventListener('click', () => stepLightbox(1));
+  lightboxStagePrev?.addEventListener('click', () => stepLightbox(-1));
+  lightboxStageNext?.addEventListener('click', () => stepLightbox(1));
+  lightboxAutoBtn?.addEventListener('click', toggleLightboxAuto);
+  lightboxFullscreenBtn?.addEventListener('click', toggleLightboxFullscreen);
+  lightboxZoomInBtn?.addEventListener('click', () => adjustLightboxZoom(0.35));
+  lightboxZoomOutBtn?.addEventListener('click', () => adjustLightboxZoom(-0.35));
+  lightboxZoomResetBtn?.addEventListener('click', resetLightboxZoom);
+
+  // Mouse Wheel Zoom inside Lightbox Stage
+  lightboxStage?.addEventListener(
+    'wheel',
+    (e) => {
+      if (!lightboxModal || lightboxModal.classList.contains('hidden')) return;
+      e.preventDefault();
+      adjustLightboxZoom(e.deltaY < 0 ? 0.25 : -0.25);
+    },
+    { passive: false }
+  );
+
+  // Double-Click Image to Toggle 100% <-> 225% Zoom
+  lightboxImg?.addEventListener('dblclick', () => {
+    if (lbZoom > 1) resetLightboxZoom();
+    else {
+      lbZoom = 2.25;
+      applyLightboxTransform();
+    }
+  });
+
+  // Click-and-Drag Panning when Zoomed In
+  lightboxImg?.addEventListener('pointerdown', (e) => {
+    if (lbZoom <= 1) return;
+    e.preventDefault();
+    lbDrag.active = true;
+    lbDrag.startX = e.clientX;
+    lbDrag.startY = e.clientY;
+    lbDrag.origX = lbPanX;
+    lbDrag.origY = lbPanY;
+    lightboxImg.classList.add('is-panning');
+    lightboxImg.setPointerCapture(e.pointerId);
+  });
+
+  lightboxImg?.addEventListener('pointermove', (e) => {
+    if (!lbDrag.active) return;
+    lbPanX = lbDrag.origX + (e.clientX - lbDrag.startX);
+    lbPanY = lbDrag.origY + (e.clientY - lbDrag.startY);
+    applyLightboxTransform();
+  });
+
+  function endLightboxPan() {
+    if (!lbDrag.active) return;
+    lbDrag.active = false;
+    lightboxImg?.classList.remove('is-panning');
+  }
+  lightboxImg?.addEventListener('pointerup', endLightboxPan);
+  lightboxImg?.addEventListener('pointercancel', endLightboxPan);
+
   lightboxModal?.addEventListener('click', (e) => {
     if (e.target === lightboxModal) closeLightbox();
   });
@@ -1304,7 +1682,7 @@
   // Scroll Progress + Active Nav Highlight
   const scrollProgressEl = document.getElementById('scrollProgress');
   const navLinks = document.querySelectorAll('.nav-link');
-  const sections = ['work', 'sandbox', 'systems', 'experience', 'credentials', 'contact']
+  const sections = ['games', 'work', 'sandbox', 'systems', 'experience', 'credentials', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -1965,7 +2343,7 @@
     let frameTick = 0;
     function renderPhysics() {
       requestAnimationFrame(renderPhysics);
-      if (!isVisible) return;
+      if (!isVisible || !canvas.offsetWidth) return; // paused while its lab tab is hidden
 
       stepPhysics();
       frameTick++;
@@ -2038,5 +2416,342 @@
 
     resize();
     requestAnimationFrame(renderPhysics);
+  })();
+  // ==================== 9. ENGINE LAB: TABS + SEED SWARM + TIDY PLACEMENT ====================
+  (function initLabDemos() {
+    const section = document.getElementById('sandbox');
+    if (!section) return;
+
+    // --- Tabs ---
+    const tabs = section.querySelectorAll('.lab-tab');
+    const ON = ['border-pure', 'bg-pure', 'text-void', 'font-semibold'];
+    const OFF = ['hairline', 'bg-surface', 'text-silver'];
+    function selectLabTab(id) {
+      tabs.forEach((t) => {
+        const on = t.dataset.labTab === id;
+        t.setAttribute('aria-selected', String(on));
+        t.classList.remove(...(on ? OFF : ON));
+        t.classList.add(...(on ? ON : OFF));
+      });
+      section.querySelectorAll('.lab-panel').forEach((p) => {
+        const on = p.id === id;
+        p.classList.toggle('hidden', !on);
+        p.classList.toggle('grid', on);
+      });
+      window.dispatchEvent(new Event('resize')); // canvases measure themselves once shown
+    }
+    tabs.forEach((t) => t.addEventListener('click', () => selectLabTab(t.dataset.labTab)));
+    selectLabTab('labPhysics');
+
+    let sectionVisible = false;
+    new IntersectionObserver((e) => { sectionVisible = e[0].isIntersecting; }, { threshold: 0.05 }).observe(section);
+
+    function fitCanvas(canvas, ctx) {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = r.width * dpr;
+      canvas.height = r.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { w: r.width, h: r.height };
+    }
+    const accentColor = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#FF4D00';
+    const localPos = (canvas, e) => {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+
+    // --- Demo 02: Seed Swarm ---
+    (function seedSwarm() {
+      const canvas = document.getElementById('seedCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const els = ['seedAlive', 'seedBroken', 'seedDepth', 'seedCore'].map((id) => document.getElementById(id));
+      const SEGS = [36, 30, 24, 18, 12, 8]; // tiles per layer, outer to inner
+      const RINGS = SEGS.length;
+      const MAX_SEEDS = 260;
+      let size = { w: 0, h: 0 };
+      let tiles, seeds, broken, deepest, coreHp;
+
+      function newPlanet() {
+        tiles = SEGS.map((n, k) => Array.from({ length: n }, () => 2 + k));
+        seeds = [];
+        broken = 0;
+        deepest = 0;
+        coreHp = 30;
+      }
+      const tileIndex = (k, a) => Math.floor((((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI) * SEGS[k]);
+      function plant(a) {
+        if (seeds.length < MAX_SEEDS) seeds.push({ k: 0, a, life: 12, cd: Math.random() * 6 });
+      }
+
+      function step() {
+        const born = [];
+        for (const s of seeds) {
+          if (--s.cd > 0) continue;
+          s.cd = 6;
+          if (s.k >= RINGS) {
+            if (coreHp > 0) coreHp--;
+            s.life -= 2;
+            continue;
+          }
+          const row = tiles[s.k];
+          const i = tileIndex(s.k, s.a);
+          if (row[i] > 0) {
+            row[i]--;
+            s.life--;
+            if (row[i] === 0) {
+              broken++;
+              if (Math.random() < 0.5) born.push({ k: s.k, a: s.a + (Math.random() - 0.5) * 0.5, life: 10, cd: 6 });
+            }
+          } else {
+            s.k++;
+            s.a += (Math.random() - 0.5) * 0.12;
+            deepest = Math.max(deepest, Math.min(s.k, RINGS));
+          }
+        }
+        seeds = seeds.filter((s) => s.life > 0);
+        for (const b of born) if (seeds.length < MAX_SEEDS) seeds.push(b);
+      }
+
+      function draw() {
+        const { w, h } = size;
+        const cx = w / 2, cy = h / 2;
+        const R = Math.min(w, h) * 0.42;
+        const t = (R * 0.78) / RINGS;
+        const acc = accentColor();
+        ctx.clearRect(0, 0, w, h);
+        for (let k = 0; k < RINGS; k++) {
+          const outer = R - k * t, inner = outer - t + 1.5;
+          const n = SEGS[k], maxHp = 2 + k;
+          for (let i = 0; i < n; i++) {
+            const a0 = (i / n) * Math.PI * 2 + 0.01, a1 = ((i + 1) / n) * Math.PI * 2 - 0.01;
+            ctx.beginPath();
+            ctx.arc(cx, cy, outer, a0, a1);
+            ctx.arc(cx, cy, inner, a1, a0, true);
+            ctx.closePath();
+            const hp = tiles[k][i];
+            if (hp > 0) {
+              ctx.fillStyle = `rgba(255,255,255,${0.05 + 0.13 * (hp / maxHp)})`;
+              ctx.fill();
+              ctx.strokeStyle = hp < maxHp ? acc : 'rgba(255,255,255,0.22)';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            } else {
+              ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+              ctx.stroke();
+            }
+          }
+        }
+        const coreR = R - RINGS * t;
+        ctx.beginPath();
+        ctx.arc(cx, cy, coreR - 2, 0, Math.PI * 2);
+        ctx.fillStyle = coreHp > 0 ? 'rgba(255,255,255,0.10)' : acc;
+        ctx.fill();
+        ctx.strokeStyle = acc;
+        ctx.stroke();
+        ctx.fillStyle = acc;
+        for (const s of seeds) {
+          const r = s.k >= RINGS ? coreR + 2 : R - s.k * t - t / 2;
+          ctx.fillRect(cx + Math.cos(s.a) * r - 2, cy + Math.sin(s.a) * r - 2, 4, 4);
+        }
+        els[0].textContent = String(seeds.length);
+        els[1].textContent = String(broken);
+        els[2].textContent = `${deepest} / ${RINGS}`;
+        els[3].textContent = coreHp > 0 ? `${coreHp} HP` : 'CRACKED';
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        const p = localPos(canvas, e);
+        const R = Math.min(size.w, size.h) * 0.42;
+        const dx = p.x - size.w / 2, dy = p.y - size.h / 2;
+        if (Math.hypot(dx, dy) <= R + 24) plant(Math.atan2(dy, dx));
+      });
+      document.getElementById('seedPlantBtn')?.addEventListener('click', () => {
+        for (let i = 0; i < 5; i++) plant(Math.random() * Math.PI * 2);
+      });
+      document.getElementById('seedResetBtn')?.addEventListener('click', newPlanet);
+      window.addEventListener('resize', () => { if (canvas.offsetWidth) size = fitCanvas(canvas, ctx); });
+
+      newPlanet();
+      (function loop() {
+        requestAnimationFrame(loop);
+        if (!sectionVisible || !canvas.offsetWidth) return;
+        step();
+        draw();
+      })();
+    })();
+
+    // --- Demo 03: Tidy Placement ---
+    (function tidyPlacement() {
+      const canvas = document.getElementById('tidyCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const setEl = document.getElementById('tidySet');
+      const wrongEl = document.getElementById('tidyWrong');
+      const powerVal = document.getElementById('tidyPowerVal');
+      const powerBar = document.getElementById('tidyPowerBar');
+      const KINDS = [
+        { kind: 'Mug', w: 26, h: 26 },
+        { kind: 'Candle', w: 12, h: 42 },
+        { kind: 'Book', w: 20, h: 48 },
+        { kind: 'Bottle', w: 16, h: 50 },
+        { kind: 'Bowl', w: 42, h: 18 },
+      ];
+      let size = { w: 0, h: 0 };
+      let items = [], spots = [], held = null, wrong = 0, sets = 0, flash = 0;
+
+      const shelfY = () => size.h * 0.36;
+      const floorY = () => size.h * (0.66 + Math.random() * 0.24);
+      function layoutSpots() {
+        const left = size.w * 0.15, span = size.w * 0.7;
+        // Spots get a shuffled kind order so the shelf isn't the same each time
+        const order = KINDS.map((k) => k.kind).sort(() => Math.random() - 0.5);
+        spots = order.map((kind, i) => {
+          const k = KINDS.find((d) => d.kind === kind);
+          return { kind, w: k.w, h: k.h, x: left + span * ((i + 0.5) / order.length), filled: false };
+        });
+      }
+      function scatter() {
+        layoutSpots();
+        items = KINDS.map((k) => {
+          const x = size.w * (0.1 + Math.random() * 0.8), y = floorY();
+          return { ...k, x, y, tx: x, ty: y, rot: (Math.random() - 0.5) * 1.4, locked: false };
+        });
+        held = null;
+        updateUI();
+      }
+      function updateUI() {
+        const done = items.filter((i) => i.locked).length;
+        setEl.textContent = `${done} / ${items.length}`;
+        wrongEl.textContent = String(wrong);
+        const p = Math.min(100, sets * 20);
+        powerVal.textContent = `${p}%`;
+        powerBar.style.width = `${p}%`;
+      }
+      const spotNear = (x, y) => {
+        let best = null, bestD = 46;
+        for (const s of spots) {
+          const d = Math.hypot(s.x - x, shelfY() - s.h / 2 - y);
+          if (d < bestD) { best = s; bestD = d; }
+        }
+        return best;
+      };
+
+      canvas.addEventListener('pointerdown', (e) => {
+        const p = localPos(canvas, e);
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i];
+          if (it.locked) continue;
+          if (Math.abs(p.x - it.x) < it.w / 2 + 8 && Math.abs(p.y - it.y) < it.h / 2 + 8) {
+            held = it;
+            items.push(items.splice(i, 1)[0]); // draw on top
+            canvas.setPointerCapture(e.pointerId);
+            canvas.style.cursor = 'grabbing';
+            break;
+          }
+        }
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!held) return;
+        const p = localPos(canvas, e);
+        held.x = held.tx = p.x;
+        held.y = held.ty = p.y;
+      });
+      canvas.addEventListener('pointerup', () => {
+        if (!held) return;
+        const it = held;
+        held = null;
+        canvas.style.cursor = '';
+        const s = spotNear(it.x, it.y);
+        if (s && !s.filled && s.kind === it.kind) {
+          s.filled = true;
+          it.locked = true;
+          it.tx = s.x;
+          it.ty = shelfY() - s.h / 2;
+          if (items.every((i) => i.locked)) {
+            sets++;
+            flash = 60;
+            showToast('SET COMPLETE // GODDESS POWER +1');
+          }
+        } else {
+          if (s) {
+            wrong++;
+            showToast(`REFUSED // THAT SPOT TAKES A ${s.kind.toUpperCase()}`);
+          }
+          it.ty = floorY();
+          it.tx = Math.max(30, Math.min(size.w - 30, it.x));
+        }
+        updateUI();
+      });
+      document.getElementById('tidyResetBtn')?.addEventListener('click', scatter);
+      window.addEventListener('resize', () => {
+        if (!canvas.offsetWidth) return;
+        const prevW = size.w;
+        size = fitCanvas(canvas, ctx);
+        if (size.w !== prevW) scatter(); // layout depends on width; tab switches keep progress
+      });
+
+      function drawItem(it, ghost) {
+        const { w, h } = it;
+        ctx.beginPath();
+        if (it.kind === 'Mug') { ctx.rect(-w / 2, -h / 2, w - 6, h); ctx.moveTo(w / 2 - 6, -h / 4); ctx.arc(w / 2 - 6, 0, h / 4, -Math.PI / 2, Math.PI / 2); }
+        else if (it.kind === 'Bowl') { ctx.ellipse(0, -h / 2, w / 2, h, 0, 0, Math.PI); ctx.closePath(); }
+        else if (it.kind === 'Bottle') { ctx.rect(-w / 2, -h / 2 + 16, w, h - 16); ctx.rect(-w / 5, -h / 2, (w * 2) / 5, 16); }
+        else ctx.rect(-w / 2, -h / 2, w, h);
+        if (ghost) {
+          ctx.setLineDash([3, 3]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else {
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
+      (function loop() {
+        requestAnimationFrame(loop);
+        if (!sectionVisible || !canvas.offsetWidth || !size.w) return;
+        const { w, h } = size;
+        const acc = accentColor();
+        ctx.clearRect(0, 0, w, h);
+        // floor + shelf
+        ctx.fillStyle = 'rgba(255,255,255,0.03)';
+        ctx.fillRect(0, h * 0.6, w, h * 0.4);
+        ctx.fillStyle = flash > 0 ? acc : 'rgba(255,255,255,0.35)';
+        ctx.fillRect(w * 0.1, shelfY(), w * 0.8, 6);
+        if (flash > 0) flash--;
+        // spots: ghost outlines; highlight the one the held object would take
+        const target = held && spotNear(held.x, held.y);
+        for (const s of spots) {
+          if (s.filled) continue;
+          ctx.save();
+          ctx.translate(s.x, shelfY() - s.h / 2);
+          ctx.strokeStyle = s === target ? acc : 'rgba(255,255,255,0.25)';
+          ctx.lineWidth = s === target ? 1.6 : 1;
+          drawItem(s, true);
+          ctx.restore();
+          ctx.fillStyle = 'rgba(255,255,255,0.35)';
+          ctx.font = '9px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(s.kind.toUpperCase(), s.x, shelfY() + 20);
+        }
+        // items glide toward their target; rotation settles while carried or placed
+        for (const it of items) {
+          if (it !== held) {
+            it.x += (it.tx - it.x) * 0.18;
+            it.y += (it.ty - it.y) * 0.18;
+          }
+          if (it === held || it.locked) it.rot *= 0.8;
+          ctx.save();
+          ctx.translate(it.x, it.y);
+          ctx.rotate(it.rot);
+          ctx.fillStyle = it.locked ? 'rgba(255,77,0,0.18)' : 'rgba(255,255,255,0.08)';
+          ctx.strokeStyle = it.locked ? acc : 'rgba(255,255,255,0.8)';
+          ctx.lineWidth = 1.3;
+          drawItem(it, false);
+          ctx.restore();
+        }
+      })();
+    })();
   })();
 })();

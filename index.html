@@ -82,8 +82,8 @@
 
         <!-- Desktop Navigation (Clean, Single-Line, Spacious) -->
         <nav aria-label="Primary" class="hidden lg:flex items-center gap-5 xl:gap-7 font-mono text-xs tracking-wider text-silver whitespace-nowrap">
+          <a href="#games" data-section="games" class="nav-link hover:text-pure"><span class="text-accent mr-1">★</span>Games</a>
           <a href="#work" data-section="work" class="nav-link hover:text-pure">Work</a>
-          <a href="#work" onclick="openIndieTab()" class="nav-link hover:text-pure"><span class="text-accent mr-1">★</span>Indie</a>
           <a href="#sandbox" data-section="sandbox" class="nav-link hover:text-pure">Lab</a>
           <a href="#systems" data-section="systems" class="nav-link hover:text-pure">Systems</a>
           <a href="#experience" data-section="experience" class="nav-link hover:text-pure">Experience</a>
@@ -141,9 +141,9 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden lg:hidden bg-surface border-b hairline px-4 py-4 space-y-1 font-mono text-xs uppercase tracking-widest">
+      <a href="#games" class="mobile-nav-link block px-3 py-2.5 text-accent hover:bg-pure hover:text-void transition-colors">★ My Games</a>
       <a href="#work" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">01. Work</a>
-      <a href="#work" onclick="openIndieTab()" class="mobile-nav-link block px-3 py-2.5 text-accent hover:bg-pure hover:text-void transition-colors">★ Indie Projects</a>
-      <a href="#sandbox" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">02. Physics Lab</a>
+      <a href="#sandbox" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">02. Engine Lab</a>
       <a href="#systems" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">03. Systems</a>
       <a href="#experience" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">04. Experience</a>
       <a href="#credentials" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">05. Credentials</a>
@@ -238,23 +238,27 @@
             <p class="text-sm sm:text-base lg:text-lg text-silver max-w-2xl leading-relaxed pt-1">
               7+ years in the games industry — 5+ years in Unity (C#) and 2 years in Unreal Engine 5 (Blueprints &amp; C++). Architected real-time multiplayer chat &amp; voice systems, AI-NPC mobile experiences, custom editor pipelines, and shipped 40+ mobile titles to Google Play and the App Store.
             </p>
+            <p class="text-sm sm:text-base text-pure max-w-2xl leading-relaxed">
+              Now building two original games — <strong>The Seed: Planet Destroyer</strong> and <strong>Tidy Up: Knight Story</strong>.
+              <span class="text-accent">Open to publishing &amp; investment partners and studio roles.</span>
+            </p>
 
             <!-- Primary & Secondary CTAs -->
             <div class="flex flex-wrap items-center gap-3 pt-4">
               <a
-                href="#work"
+                href="#games"
                 class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-pure text-void font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest hover:bg-accent hover:text-pure transition-colors duration-200"
               >
-                <span>Explore Selected Works</span>
+                <span>See My Games</span>
                 <span aria-hidden="true">↓</span>
               </a>
 
               <a
-                href="#sandbox"
+                href="#work"
                 class="inline-flex items-center gap-2 px-5 py-3.5 border hairline-strong bg-surface/90 text-pure font-mono text-xs sm:text-sm uppercase tracking-widest hover:border-accent hover:text-accent transition-colors duration-200"
               >
                 <span class="w-1.5 h-1.5 bg-accent"></span>
-                <span>Launch Physics Lab</span>
+                <span>Studio Work</span>
               </a>
 
               <button
@@ -336,6 +340,37 @@
       </div>
     </section>
 
+    <!-- ==================== [00] ORIGINAL GAMES ==================== -->
+    <section id="games" class="py-20 sm:py-28 border-b hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-2">[00] // ORIGINAL IP</p>
+            <h2 class="text-3xl sm:text-5xl font-bold text-pure tracking-tight">
+              My <span class="font-serif italic font-normal text-chalk">Games</span>
+            </h2>
+            <p class="text-sm sm:text-base text-silver max-w-2xl leading-relaxed mt-3">
+              Two original games I design and build myself — one on a custom engine, one in Unity.
+              Each card shows the pitch, the core loop, the tech and where it stands today.
+            </p>
+            <p class="font-mono text-[11px] text-muted leading-relaxed mt-2 max-w-2xl">
+              Both games are unreleased and in private development. Names are working titles and may change; prices and platforms are current plans.
+            </p>
+          </div>
+          <div class="border border-accent bg-accent-soft p-4 max-w-sm">
+            <p class="font-mono text-[10px] text-accent uppercase tracking-widest">Looking for</p>
+            <ul class="mt-2 space-y-1 text-sm text-pure">
+              <li>— Publishing &amp; investment partners</li>
+              <li>— Full-time or contract studio roles</li>
+            </ul>
+            <a href="#contact" class="inline-block mt-3 font-mono text-[11px] uppercase tracking-widest text-pure underline hover:text-accent">Get in touch →</a>
+          </div>
+        </div>
+
+        <div id="indieShowcase" class="space-y-8"></div>
+      </div>
+    </section>
+
     <!-- ==================== [01] SELECTED WORKS ==================== -->
     <section id="work" class="py-20 sm:py-28 border-b hairline">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -350,11 +385,10 @@
 
           <!-- Filter Tabs with Live Counts -->
           <div id="projectFilters" class="flex flex-wrap gap-2">
-            <button data-filter="ALL" class="filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[11px] font-semibold uppercase tracking-widest transition-colors">ALL (06)</button>
-            <button data-filter="UNREAL ENGINE 5" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">UE5 (03)</button>
-            <button data-filter="UNITY" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">UNITY (04)</button>
+            <button data-filter="ALL" class="filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[11px] font-semibold uppercase tracking-widest transition-colors">ALL (05)</button>
+            <button data-filter="UNREAL ENGINE 5" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">UE5 (02)</button>
+            <button data-filter="UNITY" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">UNITY (03)</button>
             <button data-filter="AI & WEB" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">AI &amp; WEB (02)</button>
-            <button data-filter="INDIE" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-accent hover:text-accent transition-colors">★ INDIE PROJECTS</button>
           </div>
         </div>
 
@@ -366,9 +400,6 @@
 
         <!-- Architectural Hairline Grid of Project Cards -->
         <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l hairline"></div>
-
-        <!-- Dedicated Indie Projects Visual Showcase (Rendered when INDIE tab is active) -->
-        <div id="indieShowcase" class="hidden space-y-8"></div>
       </div>
     </section>
 
@@ -377,17 +408,88 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
           <div>
-            <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-2">[02] // INTERACTIVE ENGINE DEMO</p>
+            <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-2">[02] // INTERACTIVE LAB</p>
             <h2 class="text-3xl sm:text-5xl font-bold text-pure tracking-tight">
-              Physics &amp; <span class="font-serif italic font-normal text-chalk">Object Pooling</span> Lab
+              Engine <span class="font-serif italic font-normal text-chalk">Lab</span>
             </h2>
           </div>
           <p class="text-sm text-silver max-w-md leading-relaxed">
-            Click or drag inside the viewport to launch rigid bodies. Toggle <span class="text-pure font-medium">Object Pooling</span> to inspect real-time memory reuse vs. garbage collection allocations — built in zero-dependency vanilla JS.
+            Small playable demos of systems I build in real projects — recreated in zero-dependency vanilla JS so you can try them right here in the browser.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 border hairline bg-void crosshair-box reveal">
+        <!-- Lab demo tabs -->
+        <div role="tablist" aria-label="Lab demos" class="flex flex-wrap gap-2 mb-4 reveal">
+          <button role="tab" aria-selected="true" data-lab-tab="labPhysics" class="lab-tab px-3.5 py-2 border font-mono text-[11px] uppercase tracking-widest transition-colors">01 · Physics &amp; Pooling</button>
+          <button role="tab" aria-selected="false" data-lab-tab="labSeed" class="lab-tab px-3.5 py-2 border font-mono text-[11px] uppercase tracking-widest transition-colors">02 · Seed Swarm</button>
+          <button role="tab" aria-selected="false" data-lab-tab="labTidy" class="lab-tab px-3.5 py-2 border font-mono text-[11px] uppercase tracking-widest transition-colors">03 · Tidy Placement</button>
+        </div>
+
+        <!-- Demo 02: Seed swarm (from The Seed: Planet Destroyer) -->
+        <div id="labSeed" role="tabpanel" class="lab-panel hidden grid-cols-1 lg:grid-cols-12 border hairline bg-void crosshair-box">
+          <div class="lg:col-span-8 relative border-b lg:border-b-0 lg:border-r hairline">
+            <div class="absolute top-3 left-3 z-10 pointer-events-none font-mono text-[10px] uppercase tracking-widest">
+              <span class="px-2.5 py-1 bg-void/85 border hairline text-silver">CLICK THE PLANET TO PLANT A SEED</span>
+            </div>
+            <canvas id="seedCanvas" class="w-full h-[360px] sm:h-[420px] block cursor-crosshair"></canvas>
+          </div>
+          <div class="lg:col-span-4 p-6 flex flex-col justify-between bg-surface/60 space-y-6">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b hairline mb-5">
+                <span class="font-mono text-xs uppercase tracking-widest text-pure font-semibold">SEED SWARM</span>
+                <span class="font-mono text-[10px] text-accent uppercase tracking-widest">FROM: THE SEED</span>
+              </div>
+              <p class="text-sm text-silver leading-relaxed mb-5">
+                Seeds dig through layered tiles toward the core. Each hit costs life; breaking a tile can breed a new seed, so the swarm grows as it digs. A simplified version of the simulation in <span class="text-pure">The Seed: Planet Destroyer</span>.
+              </p>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 border hairline bg-void/70"><p class="font-mono text-[10px] text-muted uppercase">Seeds Alive</p><p id="seedAlive" class="font-mono text-xl font-semibold text-accent tabular-nums mt-0.5">0</p></div>
+                <div class="p-3 border hairline bg-void/70"><p class="font-mono text-[10px] text-muted uppercase">Tiles Broken</p><p id="seedBroken" class="font-mono text-xl font-semibold text-pure tabular-nums mt-0.5">0</p></div>
+                <div class="p-3 border hairline bg-void/70"><p class="font-mono text-[10px] text-muted uppercase">Deepest Layer</p><p id="seedDepth" class="font-mono text-xl font-semibold text-pure tabular-nums mt-0.5">0</p></div>
+                <div class="p-3 border hairline bg-void/70"><p class="font-mono text-[10px] text-muted uppercase">Core</p><p id="seedCore" class="font-mono text-xl font-semibold text-pure mt-0.5">SEALED</p></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-4 border-t hairline">
+              <button id="seedPlantBtn" type="button" class="py-2.5 px-3 bg-pure text-void font-mono text-[11px] font-semibold uppercase tracking-widest hover:bg-accent hover:text-pure transition-colors">+ PLANT 5</button>
+              <button id="seedResetBtn" type="button" class="py-2.5 px-3 border hairline bg-void text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">NEW PLANET</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo 03: Tidy placement (from Tidy Up: Knight Story) -->
+        <div id="labTidy" role="tabpanel" class="lab-panel hidden grid-cols-1 lg:grid-cols-12 border hairline bg-void crosshair-box">
+          <div class="lg:col-span-8 relative border-b lg:border-b-0 lg:border-r hairline">
+            <div class="absolute top-3 left-3 z-10 pointer-events-none font-mono text-[10px] uppercase tracking-widest">
+              <span class="px-2.5 py-1 bg-void/85 border hairline text-silver">DRAG EACH OBJECT TO ITS SPOT ON THE SHELF</span>
+            </div>
+            <canvas id="tidyCanvas" class="w-full h-[360px] sm:h-[420px] block cursor-grab touch-none"></canvas>
+          </div>
+          <div class="lg:col-span-4 p-6 flex flex-col justify-between bg-surface/60 space-y-6">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b hairline mb-5">
+                <span class="font-mono text-xs uppercase tracking-widest text-pure font-semibold">TIDY PLACEMENT</span>
+                <span class="font-mono text-[10px] text-accent uppercase tracking-widest">FROM: TIDY UP</span>
+              </div>
+              <p class="text-sm text-silver leading-relaxed mb-5">
+                Every object has a kind and a home spot. Carry it near the shelf and a ghost shows where it goes; drop it on the right spot and it glides in and locks. The wrong spot refuses it. Finishing the set restores the goddess's power — the core loop of <span class="text-pure">Tidy Up: Knight Story</span>.
+              </p>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 border hairline bg-void/70"><p class="font-mono text-[10px] text-muted uppercase">Set Progress</p><p id="tidySet" class="font-mono text-xl font-semibold text-pure tabular-nums mt-0.5">0 / 5</p></div>
+                <div class="p-3 border hairline bg-void/70"><p class="font-mono text-[10px] text-muted uppercase">Wrong Drops</p><p id="tidyWrong" class="font-mono text-xl font-semibold text-pure tabular-nums mt-0.5">0</p></div>
+              </div>
+              <div class="mt-3">
+                <div class="flex justify-between font-mono text-[10px] text-muted uppercase tracking-widest mb-1.5"><span>Goddess Power</span><span id="tidyPowerVal" class="text-pure">0%</span></div>
+                <div class="h-2 border hairline bg-void"><div id="tidyPowerBar" class="h-full bg-accent transition-all duration-500" style="width:0%"></div></div>
+              </div>
+            </div>
+            <div class="pt-4 border-t hairline">
+              <button id="tidyResetBtn" type="button" class="w-full py-2.5 px-3 bg-pure text-void font-mono text-[11px] font-semibold uppercase tracking-widest hover:bg-accent hover:text-pure transition-colors">SCATTER AGAIN</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo 01: Physics & object pooling -->
+        <div id="labPhysics" role="tabpanel" class="lab-panel grid grid-cols-1 lg:grid-cols-12 border hairline bg-void crosshair-box">
           <!-- Interactive Canvas Viewport -->
           <div class="lg:col-span-8 relative border-b lg:border-b-0 lg:border-r hairline">
             <!-- Viewport Top Overlay -->
@@ -613,6 +715,14 @@
                 <li class="flex items-start gap-3">
                   <span class="font-mono text-accent mt-0.5">—</span>
                   <span>Designing and developing original game projects end to end, from concept and gameplay programming to release.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-accent mt-0.5">—</span>
+                  <span><a href="#games" class="text-pure underline hover:text-accent">The Seed: Planet Destroyer</a> — incremental living-simulation game on my own Odin / SDL3 / wgpu engine, planets 1–100 built, targeting Steam.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-accent mt-0.5">—</span>
+                  <span><a href="#games" class="text-pure underline hover:text-accent">Tidy Up: Knight Story</a> — first-person medieval tidying adventure in Unity 6 (C#, URP), at vertical-slice stage.</span>
                 </li>
               </ul>
               <div class="mt-5 pt-4 border-t hairline flex flex-wrap gap-1.5">
@@ -1192,28 +1302,91 @@
 
   <!-- ==================== FULL-SCREEN SCREENSHOT LIGHTBOX ==================== -->
   <div id="lightboxModal" role="dialog" aria-modal="true" aria-label="Screenshot Viewer" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-void/95 backdrop-blur-md">
-    <div class="modal-animate relative w-full max-w-5xl border hairline-strong bg-surface overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b hairline bg-void/90 font-mono text-xs uppercase tracking-widest">
+    <div class="lightbox-shell modal-animate relative w-full max-w-6xl border hairline-strong bg-surface overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b hairline bg-void/95 font-mono text-xs uppercase tracking-widest">
         <div class="flex items-center gap-3 min-w-0">
           <span id="lightboxCounter" class="text-accent font-semibold shrink-0">01 / 01</span>
-          <span class="text-muted">//</span>
+          <span class="text-muted hidden sm:inline">//</span>
           <span id="lightboxTitle" class="text-pure truncate"></span>
         </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Zoom Controls -->
+          <div class="inline-flex items-center border hairline bg-surface">
+            <button
+              id="lightboxZoomOutBtn"
+              type="button"
+              title="Zoom Out (-)"
+              aria-label="Zoom out"
+              class="px-2 py-1 text-silver hover:text-pure hover:bg-void transition-colors text-xs"
+            >
+              −
+            </button>
+            <button
+              id="lightboxZoomResetBtn"
+              type="button"
+              title="Reset Zoom (0)"
+              class="px-2 py-1 border-x hairline text-pure hover:text-accent transition-colors text-[10px] tabular-nums min-w-[46px]"
+            >
+              100%
+            </button>
+            <button
+              id="lightboxZoomInBtn"
+              type="button"
+              title="Zoom In (+)"
+              aria-label="Zoom in"
+              class="px-2 py-1 text-silver hover:text-pure hover:bg-void transition-colors text-xs"
+            >
+              +
+            </button>
+          </div>
+          <button
+            id="lightboxAutoBtn"
+            type="button"
+            title="Toggle Slideshow Auto-Play"
+            class="hidden sm:inline-block px-2.5 py-1 border hairline text-silver hover:border-accent hover:text-accent transition-colors text-[11px]"
+          >
+            ▶ SLIDESHOW
+          </button>
+          <button
+            id="lightboxFullscreenBtn"
+            type="button"
+            title="Toggle True Browser Fullscreen (F)"
+            class="px-2.5 py-1 border hairline text-pure hover:border-accent hover:text-accent transition-colors text-[11px]"
+          >
+            ⛶ FULL
+          </button>
+          <button
+            id="closeLightboxBtn"
+            type="button"
+            aria-label="Close screenshot viewer"
+            class="px-2.5 py-1 border hairline text-pure hover:bg-pure hover:text-void transition-colors"
+          >
+            ESC ✕
+          </button>
+        </div>
+      </div>
+
+      <div id="lightboxStage" class="lightbox-stage relative bg-void flex items-center justify-center min-h-[300px] max-h-[76vh] overflow-hidden select-none">
         <button
-          id="closeLightboxBtn"
+          id="lightboxStagePrev"
           type="button"
-          aria-label="Close screenshot viewer"
-          class="px-2.5 py-1 border hairline text-pure hover:bg-pure hover:text-void transition-colors shrink-0"
+          aria-label="Previous screenshot"
+          class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 border hairline-strong bg-void/80 text-pure hover:bg-accent hover:border-accent transition-colors font-mono text-base flex items-center justify-center"
         >
-          ESC ✕
+          ←
+        </button>
+        <img id="lightboxImg" src="" alt="" class="indie-slide-img max-h-[76vh] w-auto max-w-full object-contain" />
+        <button
+          id="lightboxStageNext"
+          type="button"
+          aria-label="Next screenshot"
+          class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 border hairline-strong bg-void/80 text-pure hover:bg-accent hover:border-accent transition-colors font-mono text-base flex items-center justify-center"
+        >
+          →
         </button>
       </div>
 
-      <div class="relative bg-void flex items-center justify-center min-h-[260px] max-h-[72vh] overflow-hidden">
-        <img id="lightboxImg" src="" alt="" class="max-h-[72vh] w-auto max-w-full object-contain select-none" />
-      </div>
-
-      <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-t hairline bg-void/90">
+      <div class="flex items-center justify-between gap-4 px-4 sm:px-5 py-3.5 border-t hairline bg-void/95">
         <button id="lightboxPrevBtn" type="button" class="px-3 py-1.5 border hairline font-mono text-xs uppercase tracking-widest text-silver hover:border-pure hover:text-pure transition-colors">
           ← PREV
         </button>
