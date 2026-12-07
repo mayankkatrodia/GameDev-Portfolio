@@ -1347,6 +1347,7 @@
     bcardModal.classList.remove('hidden');
     bcardModal.classList.add('flex');
     document.body.style.overflow = 'hidden';
+    renderBusinessCardPng(); // warm up so Share can call navigator.share right after the tap
   }
   window.openBusinessCardModal = openBusinessCardModal;
 
@@ -1413,183 +1414,46 @@
   }
   window.chatOnWhatsApp = chatOnWhatsApp;
 
-  // Render High-Resolution 1050x600 Studio Business Card PNG on Canvas
-  function renderBusinessCardCanvas() {
-    const c = document.createElement('canvas');
-    c.width = 1050;
-    c.height = 600;
-    const ctx = c.getContext('2d');
-
-    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#FF4D00';
-
-    // Background Gradient
-    const bg = ctx.createLinearGradient(0, 0, 1050, 600);
-    bg.addColorStop(0, '#0D0D12');
-    bg.addColorStop(1, '#050507');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 1050, 600);
-
-    // Subtle Blueprint Grid
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
-    ctx.lineWidth = 1;
-    for (let x = 50; x < 1050; x += 50) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, 600);
-      ctx.stroke();
-    }
-    for (let y = 50; y < 600; y += 50) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(1050, y);
-      ctx.stroke();
-    }
-
-    // Outer Frame + Top Accent Bar
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(24, 24, 1002, 552);
-
-    ctx.fillStyle = accent;
-    ctx.fillRect(24, 24, 1002, 5);
-
-    // MK logo (top left), same geometry as everywhere else
-    const logo = window.MKLogo ? window.MKLogo.drawLogo(ctx, 64, 74, 68, { accent }) : { width: 76 };
-    const tagX = 64 + logo.width + 26;
-
-    // Top-Left Tag Next to Logo
-    ctx.fillStyle = '#FAFAFA';
-    ctx.font = '600 18px "JetBrains Mono", monospace';
-    ctx.fillText('UE5 & UNITY ENGINEER', tagX, 100);
-    ctx.fillStyle = '#A1A1AA';
-    ctx.font = '400 15px "JetBrains Mono", monospace';
-    ctx.fillText('7+ YRS EXPERIENCE  //  40+ SHIPPED TITLES', tagX, 128);
-
-    // Top-Right Location Badge
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(838, 72, 148, 36);
-    ctx.fillStyle = accent;
-    ctx.font = '600 15px "JetBrains Mono", monospace';
-    ctx.fillText('RAJKOT, IN', 864, 96);
-
-    // Subtle Wireframe Diamond Graphic (Right Background)
-    ctx.save();
-    ctx.translate(875, 315);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(0, -105);
-    ctx.lineTo(105, 0);
-    ctx.lineTo(0, 105);
-    ctx.lineTo(-105, 0);
-    ctx.closePath();
-    ctx.stroke();
-
-    ctx.strokeStyle = accent;
-    ctx.globalAlpha = 0.45;
-    ctx.beginPath();
-    ctx.moveTo(0, -64);
-    ctx.lineTo(64, 0);
-    ctx.lineTo(0, 64);
-    ctx.lineTo(-64, 0);
-    ctx.closePath();
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = accent;
-    ctx.fillRect(-5, -5, 10, 10);
-    ctx.restore();
-
-    // Main Name & Role
-    ctx.fillStyle = '#FAFAFA';
-    ctx.font = '700 62px "Space Grotesk", system-ui, sans-serif';
-    ctx.fillText('MAYANK KATRODIA', 64, 268);
-
-    ctx.fillStyle = '#D4D4D8';
-    ctx.font = '400 26px "Space Grotesk", system-ui, sans-serif';
-    ctx.fillText('Game Developer  —  Unreal Engine 5 (BP & C++)  •  Unity (C#)', 64, 316);
-
-    ctx.fillStyle = '#A1A1AA';
-    ctx.font = '400 17px "JetBrains Mono", monospace';
-    ctx.fillText('MULTIPLAYER SYSTEMS  •  PHYSICS  •  AI-NPC  •  EDITOR TOOLING', 64, 362);
-
-    // Divider Line
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(64, 422);
-    ctx.lineTo(986, 422);
-    ctx.stroke();
-
-    // Contact Details Grid (Bottom) — cleanly spaced inside 64..986 bounds
-    ctx.font = '600 15px "JetBrains Mono", monospace';
-    ctx.fillStyle = accent;
-    ctx.fillText('TEL', 64, 468);
-    ctx.fillStyle = '#FAFAFA';
-    ctx.font = '500 16px "JetBrains Mono", monospace';
-    ctx.fillText('+91 99094 00874', 122, 468, 320);
-
-    ctx.font = '600 15px "JetBrains Mono", monospace';
-    ctx.fillStyle = accent;
-    ctx.fillText('MAIL', 64, 508);
-    ctx.fillStyle = '#FAFAFA';
-    ctx.font = '500 16px "JetBrains Mono", monospace';
-    ctx.fillText('mayankkatrodia@gmail.com', 122, 508, 320);
-
-    ctx.font = '600 15px "JetBrains Mono", monospace';
-    ctx.fillStyle = accent;
-    ctx.fillText('WEB', 470, 468);
-    ctx.fillStyle = '#D4D4D8';
-    ctx.font = '500 15px "JetBrains Mono", monospace';
-    ctx.fillText('mayankkatrodia.github.io/GameDev-Portfolio', 524, 468, 462);
-
-    ctx.font = '600 15px "JetBrains Mono", monospace';
-    ctx.fillStyle = accent;
-    ctx.fillText('GIT', 470, 508);
-    ctx.fillStyle = '#D4D4D8';
-    ctx.font = '500 15px "JetBrains Mono", monospace';
-    ctx.fillText('github.com/mayankkatrodia', 524, 508, 462);
-
-    return c;
+  function saveBlob(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.download = name;
+    link.href = url;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  function downloadBusinessCardPng() {
-    const canvas = renderBusinessCardCanvas();
-    const link = document.createElement('a');
-    link.download = 'Mayank-Katrodia-Business-Card.png';
-    link.href = canvas.toDataURL('image/png');
-    link.click();
+  async function downloadBusinessCardPng() {
+    const blob = await renderBusinessCardPng();
+    saveBlob(blob, 'Mayank-Katrodia-Business-Card.png');
     showToast('BUSINESS CARD PNG DOWNLOADED');
   }
   window.downloadBusinessCardPng = downloadBusinessCardPng;
 
   // Share PNG Business Card natively on Mobile (WhatsApp / Share Sheet) with graceful desktop fallback
-  function shareBusinessCardImage() {
-    const canvas = renderBusinessCardCanvas();
-    canvas.toBlob(async (blob) => {
-      if (!blob) {
-        shareWhatsAppCard();
-        return;
+  async function shareBusinessCardImage() {
+    const blob = await renderBusinessCardPng(); // pre-rendered when the modal opens, so the share keeps the tap's user activation
+    if (!blob) {
+      shareWhatsAppCard();
+      return;
+    }
+    const file = new File([blob], 'Mayank-Katrodia-Business-Card.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          title: 'Mayank Katrodia — Game Developer',
+          text: getWhatsAppCardText(),
+          files: [file],
+        });
+        showToast('BUSINESS CARD SHARED');
+      } catch {
+        // User cancelled or share failed; do not force fallback if cancelled
       }
-      const file = new File([blob], 'Mayank-Katrodia-Business-Card.png', { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({
-            title: 'Mayank Katrodia — Game Developer',
-            text: getWhatsAppCardText(),
-            files: [file],
-          });
-          showToast('BUSINESS CARD SHARED');
-          return;
-        } catch {
-          // User cancelled or share failed; do not force fallback if cancelled
-          return;
-        }
-      }
-      // Desktop fallback: download PNG + open WhatsApp share
-      downloadBusinessCardPng();
-      showToast('PNG SAVED — ATTACH IN WHATSAPP OR USE SHARE BUTTON');
-    }, 'image/png');
+      return;
+    }
+    // Desktop fallback: download PNG + open WhatsApp share
+    saveBlob(blob, 'Mayank-Katrodia-Business-Card.png');
+    showToast('PNG SAVED — ATTACH IN WHATSAPP OR USE SHARE BUTTON');
   }
   window.shareBusinessCardImage = shareBusinessCardImage;
 
@@ -1641,7 +1505,8 @@
 
   // Same design as #printCard, as standalone SVGs in mm: 94.9 × 56.8 = 3.5 × 2 in trim + 3 mm bleed.
   // Text stays live (fonts load from Google Fonts in browsers); outline it before sending to a print shop.
-  function businessCardSvg(side) {
+  // opts.trim: crop the bleed and fill the container (on-screen card and PNG). opts.fontCss: embedded @font-face rules.
+  function businessCardSvg(side, opts = {}) {
     const W = 94.9, H = 56.8, L = 9, R = W - 6.5, T = 6.5, B = H - 6.5;
     const ORANGE = '#FF4D00', WHITE = '#FAFAFA', DIM = '#B8B8C0';
     const mono = (x, y, size, fill, text, extra = '') =>
@@ -1682,16 +1547,70 @@
       }
       body += mono(R, qy + qrSize + 3.2, 2.117, ORANGE, 'SCAN · PORTFOLIO', ' text-anchor="end"');
     }
+    const bg = `<rect width="${W}" height="${H}" fill="#0B0B0E"/><rect width="5" height="${H}" fill="${ORANGE}"/>`;
+    if (opts.trim) {
+      const size = opts.px ? `width="${opts.px[0]}" height="${opts.px[1]}"` : 'width="100%" height="100%"';
+      return `<svg xmlns="http://www.w3.org/2000/svg" ${size} viewBox="3 3 ${W - 6} ${H - 6}" role="img" aria-label="Business card ${side}">` +
+        (opts.fontCss ? `<style>${opts.fontCss}</style>` : '') + bg + body + '</svg>';
+    }
     return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">
 <title>Mayank Katrodia business card (${side}) - 3.5 x 2 in trim + 3 mm bleed</title>
-<style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=JetBrains+Mono&amp;family=Space+Grotesk:wght@700&amp;display=swap');</style>
-<rect width="${W}" height="${H}" fill="#0B0B0E"/><rect width="5" height="${H}" fill="${ORANGE}"/>
+<style>@import url('${CARD_FONT_CSS.replace(/&/g, '&amp;')}');</style>
+${bg}
 ${body}
 </svg>
 `;
   }
   window.businessCardSvg = businessCardSvg;
+  const CARD_FONT_CSS = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono&family=Space+Grotesk:wght@700&display=swap';
+
+  // The on-screen flip card shows exactly the printed design.
+  document.querySelectorAll('#bcardInner .bcard-face').forEach((face) => {
+    face.innerHTML = businessCardSvg(face.classList.contains('bcard-back') ? 'back' : 'front', { trim: true });
+  });
+
+  // An SVG drawn into a canvas can't load web fonts, so the PNG embeds them (latin subset) as data URLs.
+  async function cardFontCss() {
+    try {
+      const css = await (await fetch(CARD_FONT_CSS)).text();
+      const latin = css.split('/*').filter((b) => b.startsWith(' latin */')).map((b) => b.slice(' latin */'.length)).join('');
+      const urls = [...new Set(latin.match(/https:[^)'"]+/g) || [])];
+      const data = await Promise.all(urls.map(async (u) => {
+        const blob = await (await fetch(u)).blob();
+        return new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(blob); });
+      }));
+      return urls.reduce((s, u, i) => s.split(u).join(data[i]), latin);
+    } catch {
+      return ''; // offline: PNG falls back to system fonts
+    }
+  }
+
+  // PNG: front above back, 1050 px wide each (300 dpi at 3.5 in).
+  let cardPngPromise = null;
+  function renderBusinessCardPng() {
+    cardPngPromise ||= (async () => {
+      const fontCss = await cardFontCss();
+      const w = 1050, h = 600, gap = 24;
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h * 2 + gap;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#050506';
+      ctx.fillRect(0, 0, c.width, c.height);
+      for (const [i, side] of ['front', 'back'].entries()) {
+        const url = URL.createObjectURL(new Blob([businessCardSvg(side, { trim: true, px: [w, h], fontCss })], { type: 'image/svg+xml' }));
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        ctx.drawImage(img, 0, i * (h + gap), w, h);
+        URL.revokeObjectURL(url);
+      }
+      return new Promise((res) => c.toBlob(res, 'image/png'));
+    })();
+    cardPngPromise.catch(() => { cardPngPromise = null; });
+    return cardPngPromise;
+  }
 
   function downloadBusinessCardSvg() {
     ['front', 'back'].forEach((side, i) => {
