@@ -2249,6 +2249,7 @@
       }
       drag.active = false;
     });
+    canvas.addEventListener('pointercancel', () => { drag.active = false; });
 
     // Observe visibility & seed initial bodies on first view
     let seeded = false;
@@ -2657,7 +2658,7 @@
         held.x = held.tx = p.x;
         held.y = held.ty = p.y;
       });
-      canvas.addEventListener('pointerup', () => {
+      function dropHeld() {
         if (!held) return;
         const it = held;
         held = null;
@@ -2682,6 +2683,11 @@
           it.tx = Math.max(30, Math.min(size.w - 30, it.x));
         }
         updateUI();
+      }
+      canvas.addEventListener('pointerup', dropHeld);
+      canvas.addEventListener('pointercancel', () => {
+        if (held) held.y = size.h; // a cancelled touch just drops the object, it never counts as a wrong placement
+        dropHeld();
       });
       document.getElementById('tidyResetBtn')?.addEventListener('click', scatter);
       window.addEventListener('resize', () => {

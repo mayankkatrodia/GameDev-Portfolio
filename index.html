@@ -47,7 +47,7 @@
   </script>
 
   <!-- Custom Engine Viewport Stylesheet -->
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2026-12-07" />
 </head>
 <body class="bg-void text-chalk antialiased">
 
@@ -420,9 +420,9 @@
 
         <!-- Lab demo tabs -->
         <div role="tablist" aria-label="Lab demos" class="flex flex-wrap gap-2 mb-4 reveal">
-          <button role="tab" aria-selected="true" data-lab-tab="labPhysics" class="lab-tab px-3.5 py-2 border font-mono text-[11px] uppercase tracking-widest transition-colors">01 · Physics &amp; Pooling</button>
-          <button role="tab" aria-selected="false" data-lab-tab="labSeed" class="lab-tab px-3.5 py-2 border font-mono text-[11px] uppercase tracking-widest transition-colors">02 · Seed Swarm</button>
-          <button role="tab" aria-selected="false" data-lab-tab="labTidy" class="lab-tab px-3.5 py-2 border font-mono text-[11px] uppercase tracking-widest transition-colors">03 · Tidy Placement</button>
+          <button role="tab" aria-selected="true" data-lab-tab="labPhysics" class="lab-tab px-3.5 py-3 sm:py-2 border touch-manipulation font-mono text-[11px] uppercase tracking-widest transition-colors">01 · Physics &amp; Pooling</button>
+          <button role="tab" aria-selected="false" data-lab-tab="labSeed" class="lab-tab px-3.5 py-3 sm:py-2 border touch-manipulation font-mono text-[11px] uppercase tracking-widest transition-colors">02 · Seed Swarm</button>
+          <button role="tab" aria-selected="false" data-lab-tab="labTidy" class="lab-tab px-3.5 py-3 sm:py-2 border touch-manipulation font-mono text-[11px] uppercase tracking-widest transition-colors">03 · Tidy Placement</button>
         </div>
 
         <!-- Demo 02: Seed swarm (from The Seed: Planet Destroyer) -->
@@ -431,7 +431,7 @@
             <div class="absolute top-3 left-3 z-10 pointer-events-none font-mono text-[10px] uppercase tracking-widest">
               <span class="px-2.5 py-1 bg-void/85 border hairline text-silver">CLICK THE PLANET TO PLANT A SEED</span>
             </div>
-            <canvas id="seedCanvas" class="w-full h-[360px] sm:h-[420px] block cursor-crosshair"></canvas>
+            <canvas id="seedCanvas" class="w-full h-[300px] sm:h-[420px] block cursor-crosshair"></canvas>
           </div>
           <div class="lg:col-span-4 p-6 flex flex-col justify-between bg-surface/60 space-y-6">
             <div>
@@ -462,7 +462,7 @@
             <div class="absolute top-3 left-3 z-10 pointer-events-none font-mono text-[10px] uppercase tracking-widest">
               <span class="px-2.5 py-1 bg-void/85 border hairline text-silver">DRAG EACH OBJECT TO ITS SPOT ON THE SHELF</span>
             </div>
-            <canvas id="tidyCanvas" class="w-full h-[360px] sm:h-[420px] block cursor-grab touch-none"></canvas>
+            <canvas id="tidyCanvas" class="w-full h-[300px] sm:h-[420px] block cursor-grab touch-none"></canvas>
           </div>
           <div class="lg:col-span-4 p-6 flex flex-col justify-between bg-surface/60 space-y-6">
             <div>
@@ -502,7 +502,7 @@
               </span>
             </div>
 
-            <canvas id="physicsCanvas" class="w-full h-[360px] sm:h-[420px] block cursor-crosshair"></canvas>
+            <canvas id="physicsCanvas" class="w-full h-[280px] sm:h-[420px] block cursor-crosshair touch-none"></canvas>
           </div>
 
           <!-- Live Profiler & Controls Panel -->
@@ -1429,6 +1429,6 @@
   </div>
 
   <!-- Main Application Script -->
-  <script src="main.js" defer></script>
+  <script src="main.js?v=2026-12-07" defer></script>
 </body>
 </html>
