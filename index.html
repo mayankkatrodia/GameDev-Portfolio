@@ -68,7 +68,7 @@
   </script>
 
   <!-- Custom Engine Viewport Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=2026-12-08a" />
+  <link rel="stylesheet" href="styles.css?v=2026-12-08b" />
 </head>
 <body class="bg-void text-chalk antialiased">
 
@@ -825,7 +825,7 @@
                 </li>
                 <li class="flex items-start gap-3">
                   <span class="font-mono text-muted mt-0.5">—</span>
-                  <span>Led a team of 3D artists and animators to deliver optimized models and animation; sole programmer on Shaky Ballz (Google Play).</span>
+                  <span>Led a team of 3D artists and animators to deliver optimized models and animation. <button type="button" onclick="openProjectModal(5)" class="text-accent hover:underline">Watch gameplay footage →</button></span>
                 </li>
               </ul>
               <div class="mt-5 pt-4 border-t hairline flex flex-wrap gap-1.5">
@@ -1120,6 +1120,12 @@
 
         <!-- Summary -->
         <p id="modalSummary" class="text-sm sm:text-base text-chalk leading-relaxed pb-5 border-b hairline"></p>
+
+        <!-- Gameplay Footage (projects with a media list) -->
+        <div id="modalMediaWrap" class="hidden pb-5 border-b hairline">
+          <h4 class="font-mono text-[12.5px] uppercase tracking-[0.2em] text-accent mb-4">Gameplay Footage</h4>
+          <div id="modalMedia" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
 
         <!-- Engineering Highlights -->
         <div class="pb-5 border-b hairline">
@@ -1428,7 +1434,7 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
-  <script src="assets/brand/mk-logo.js?v=2026-12-08a" defer></script>
-  <script src="main.js?v=2026-12-08a" defer></script>
+  <script src="assets/brand/mk-logo.js?v=2026-12-08b" defer></script>
+  <script src="main.js?v=2026-12-08b" defer></script>
 </body>
 </html>

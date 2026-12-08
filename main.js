@@ -255,9 +255,9 @@
       index: '05',
       category: 'UNITY // MOBILE',
       filters: ['UNITY'],
-      title: '40+ Hyper-Casual Catalog & Shaky Ballz',
+      title: '40+ Hyper-Casual Titles at ZHAKAAS GAMES',
       role: 'Senior Game Developer • BooBoo Games / ZHAKAAS GAMES LLP',
-      shortDesc: 'Shipped 40+ titles to Google Play & App Store (Pendulum Rush, Ragdoll Escape, Wood Runner, Cop Chase) across racing, puzzle, action, mesh deformation, and physics destruction; sole programmer on Shaky Ballz.',
+      shortDesc: 'Shipped 40+ titles to Google Play & App Store across racing, puzzle, slicing, mesh deformation and physics genres, including Pendulum Rush, Ragdoll Escape, Wood Runner and Cop Chase. Footage below: Fix My Tattoo 3D, What The Slice, Wake Me Up, Super Jump.',
       metrics: [
         { label: 'Shipped', value: '40+ Titles' },
         { label: 'Metric Lift', value: '+30% Perf' },
@@ -266,9 +266,20 @@
       highlights: [
         'Shipped 40+ hyper-casual Unity titles to Google Play and the App Store.',
         'Programmed gameplay across racing, puzzle, action, mesh deformation, and physics destruction genres, growing title performance metrics by 30% through rapid prototyping.',
-        'Sole programmer on Shaky Ballz (Google Play) and led a team of 3D artists and animators to deliver optimized models and animation.',
+        'Built mechanics shown in the footage: tattoo removal with laser, ointment and spray tools; knife slicing with per-piece percentage scoring; draw-a-shape physics puzzles.',
+        'Led a team of 3D artists and animators to deliver optimized models and animation.',
       ],
       stack: ['Unity', 'C#', 'Physics', 'Mobile Optimization', 'Blender', 'Affinity Designer'],
+      media: [
+        { video: 'assets/work/fix-my-tattoo.mp4', src: 'assets/work/fix-my-tattoo.webp', caption: 'Fix My Tattoo 3D — laser removal tool' },
+        { video: 'assets/work/what-the-slice-fruits.mp4', src: 'assets/work/what-the-slice-fruits.webp', caption: 'What The Slice — slice, blend, serve' },
+        { video: 'assets/work/what-the-slice-soup.mp4', src: 'assets/work/what-the-slice-soup.webp', caption: 'What The Slice — soup mode' },
+        { video: 'assets/work/wake-me-up.mp4', src: 'assets/work/wake-me-up.webp', caption: 'Wake Me Up — draw a shape to solve the level' },
+        { video: 'assets/work/salad-slice.mp4', src: 'assets/work/salad-slice.webp', caption: 'Salad Slice — prototype' },
+        { src: 'assets/work/super-jump-1.webp', caption: 'Super Jump — race against named rivals' },
+        { src: 'assets/work/super-jump-2.webp', caption: 'Super Jump — wind and jump speed' },
+        { src: 'assets/work/super-jump-3.webp', caption: 'Super Jump — island hopping' },
+      ],
       svg: `<svg viewBox="0 0 280 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g stroke="rgba(255,255,255,0.32)" stroke-width="1">
           <rect x="34" y="20" width="24" height="24"/><rect x="70" y="20" width="24" height="24"/><rect x="106" y="20" width="24" height="24"/>
@@ -277,6 +288,37 @@
           <rect x="142" y="56" width="24" height="24"/><rect x="178" y="56" width="24" height="24"/>
         </g>
         <rect x="214" y="56" width="24" height="24" fill="var(--accent)" class="svg-pulse"/>
+      </svg>`,
+    },
+    {
+      id: 6,
+      index: '06',
+      category: 'UNITY // PERSONAL',
+      filters: ['UNITY'],
+      title: 'Shaky Ballz — Solo Mobile Release',
+      role: 'Solo Developer • Personal project, published as 9Dreamz Games (2019)',
+      shortDesc: 'A Unity mobile game I designed, programmed and published on my own: keep a row of balls rolling down lanes that break apart beneath them, level after level.',
+      metrics: [
+        { label: 'Team', value: 'Solo' },
+        { label: 'Store', value: 'Google Play' },
+        { label: 'Year', value: '2019' },
+      ],
+      highlights: [
+        'Built the whole game alone: gameplay, level progression, and the full UI flow (menu, fail, revive, level complete).',
+        'Added rewarded-video revive and a "No Ads" option, plus rate, share and leaderboard buttons.',
+        'Took it from first prototype to a public Google Play release under my own label, 9Dreamz Games.',
+      ],
+      stack: ['Unity', 'C#', 'Mobile Ads', 'Google Play'],
+      media: [
+        { src: 'assets/work/shaky-ballz-1.webp', caption: 'Four balls, four lanes' },
+        { src: 'assets/work/shaky-ballz-2.webp', caption: 'Lanes breaking apart' },
+        { src: 'assets/work/shaky-ballz-3.webp', caption: 'Level complete' },
+        { src: 'assets/work/shaky-ballz-4.webp', caption: 'Splash — 9Dreamz Games' },
+      ],
+      svg: `<svg viewBox="0 0 280 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M118 8 L70 92 M134 8 L118 92 M146 8 L162 92 M162 8 L210 92" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+        <circle cx="96" cy="68" r="6" fill="#FAFAFA"/><circle cx="126" cy="68" r="6" fill="#FAFAFA"/>
+        <circle cx="154" cy="68" r="6" fill="#FAFAFA"/><circle cx="184" cy="68" r="6" fill="var(--accent)" class="svg-pulse"/>
       </svg>`,
     },
   ];
@@ -776,9 +818,13 @@
                 <span class="text-muted">${p.category}</span>
               </div>
 
-              <div class="h-28 mb-5 border hairline bg-void/90 flex items-center justify-center overflow-hidden p-2">
+              ${p.media
+            ? `<div class="h-28 mb-5 border hairline bg-void/90 grid grid-cols-4 gap-1 overflow-hidden p-1">
+                ${p.media.slice(0, 4).map((m) => `<img src="${m.src}" alt="${m.caption}" loading="lazy" class="w-full h-full object-cover" />`).join('')}
+              </div>`
+            : `<div class="h-28 mb-5 border hairline bg-void/90 flex items-center justify-center overflow-hidden p-2">
                 ${p.svg}
-              </div>
+              </div>`}
 
               <h3 class="text-lg sm:text-xl font-bold text-pure leading-snug mb-2.5 group-hover:text-accent transition-colors">
                 ${p.title}
@@ -910,6 +956,20 @@
       )
       .join('');
 
+    const mediaWrap = document.getElementById('modalMediaWrap');
+    mediaWrap.classList.toggle('hidden', !p.media);
+    document.getElementById('modalMedia').innerHTML = (p.media || [])
+      .map(
+        (m) => `
+        <figure class="border hairline bg-void">
+          ${m.video
+            ? `<video src="${m.video}" poster="${m.src}" autoplay muted loop playsinline preload="metadata" aria-label="${m.caption}" class="w-full aspect-[3/4] object-cover"></video>`
+            : `<img src="${m.src}" alt="${m.caption}" loading="lazy" class="w-full aspect-[3/4] object-cover" />`}
+          <figcaption class="px-2 py-1.5 font-mono text-[11.5px] text-silver leading-snug">${m.caption}</figcaption>
+        </figure>`
+      )
+      .join('');
+
     document.getElementById('modalStack').innerHTML = p.stack
       .map((t) => `<span class="px-2.5 py-1 border hairline bg-void font-mono text-xs text-pure">${t}</span>`)
       .join('');
@@ -926,6 +986,7 @@
     modal.classList.remove('flex');
     document.body.style.overflow = '';
     currentModalProjectId = null;
+    document.getElementById('modalMedia').innerHTML = ''; // stop the looping clips
   }
 
   function stepModalProject(delta) {
