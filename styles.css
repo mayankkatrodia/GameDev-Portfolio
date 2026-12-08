@@ -13,7 +13,7 @@
   --border-medium: rgba(255, 255, 255, 0.18);
   --border-strong: rgba(255, 255, 255, 0.30);
 
-  --text-muted: #71717A;
+  --text-muted: #8B8B94; /* ~6:1 on the page background (was ~4.3:1, below the 4.5:1 minimum) */
   --text-silver: #A1A1AA;
   --text-chalk: #D4D4D8;
   --text-pure: #FAFAFA;

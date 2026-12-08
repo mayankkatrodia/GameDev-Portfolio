@@ -135,7 +135,7 @@
       category: 'UNREAL ENGINE 5',
       filters: ['UNREAL ENGINE 5'],
       title: 'Real-Time Multiplayer Chat & Voice System',
-      role: 'Senior Game Developer • JHK Infotech Pvt. Ltd.',
+      role: 'Senior Game Developer • JHK Infotech & Metaverse Development',
       shortDesc: 'Live player messaging, emoji, voice audio, and rich text tags engineered in Unreal Engine 5 using C++ networking foundations and modular Blueprints.',
       metrics: [
         { label: 'Engine', value: 'UE5 C++ / BP' },
@@ -166,7 +166,7 @@
       category: 'UNREAL ENGINE 5 // AI',
       filters: ['UNREAL ENGINE 5', 'AI & WEB'],
       title: 'UE5 Car Showroom & AI-NPC Mobile App',
-      role: 'Senior Game Developer • JHK Infotech Pvt. Ltd.',
+      role: 'Senior Game Developer • JHK Infotech & Metaverse Development',
       shortDesc: 'Interactive luxury car showcase mobile app featuring real-time 3D vehicle inspection, appointment booking, live staff chat, and context-aware AI NPC conversations via Convai.',
       metrics: [
         { label: 'Platform', value: 'UE5 Mobile' },
@@ -196,7 +196,7 @@
       category: 'UNITY // TOOLING',
       filters: ['UNITY'],
       title: 'Multi-Client Unity Build Pipeline',
-      role: 'Senior Game Developer • JHK Infotech Pvt. Ltd.',
+      role: 'Senior Game Developer • JHK Infotech & Metaverse Development',
       shortDesc: 'Custom Unity Editor extension producing separate, fully configured builds per client from a single unified project, removing duplicate codebases and accelerating releases.',
       metrics: [
         { label: 'Codebase', value: 'Single Source' },
@@ -226,7 +226,7 @@
       category: 'AI & WEB // UNITY',
       filters: ['AI & WEB', 'UNITY'],
       title: 'AI Chatbot & 3D Product Showcase Web Apps',
-      role: 'Senior Game Developer • JHK Infotech Pvt. Ltd.',
+      role: 'Senior Game Developer • JHK Infotech & Metaverse Development',
       shortDesc: 'Real-time AI avatar chatbot web app integrating Heygen & D-ID APIs alongside a Unity 3D product showcase web app with optimized asset loading and full billing flow.',
       metrics: [
         { label: 'AI APIs', value: 'Heygen & D-ID' },
@@ -494,7 +494,7 @@
                 />
 
                 <!-- Top HUD Controls: Slide Counter + Auto-Play + Explicit FULLSCREEN Button -->
-                <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest">
+                <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2 font-mono text-[11.5px] uppercase tracking-widest">
                   <div class="flex items-center gap-1.5">
                     <span class="indie-slide-counter px-2 py-1 bg-void/85 backdrop-blur-sm border hairline text-pure tabular-nums">
                       01 / ${String(shots.length).padStart(2, '0')}
@@ -544,7 +544,7 @@
 
                 <!-- Bottom Caption + Slide Dots -->
                 <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-void/95 via-void/60 to-transparent flex items-center justify-between gap-3">
-                  <span class="indie-caption-text font-mono text-[11px] text-pure truncate">${primaryShot.caption}</span>
+                  <span class="indie-caption-text font-mono text-[12.5px] text-pure truncate">${primaryShot.caption}</span>
                   ${
                     shots.length > 1
                       ? `
@@ -598,11 +598,11 @@
             <div class="relative w-full aspect-video border hairline bg-void/90 flex flex-col items-center justify-center p-6 text-center overflow-hidden">
               <div class="absolute inset-0 pointer-events-none opacity-25" style="background-image: linear-gradient(to right, rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 32px 32px;"></div>
               <div class="relative z-10 space-y-2.5 max-w-xs">
-                <span class="inline-block px-2.5 py-1 border border-accent/40 bg-accent-soft font-mono text-[10px] text-accent uppercase tracking-widest">
+                <span class="inline-block px-2.5 py-1 border border-accent/40 bg-accent-soft font-mono text-[11.5px] text-accent uppercase tracking-widest">
                   16:9 SCREENSHOT SLOT READY
                 </span>
                 <p class="font-mono text-xs text-pure uppercase tracking-wider">DROP IMAGES IN assets/indie/</p>
-                <p class="font-mono text-[10px] text-muted leading-relaxed">
+                <p class="font-mono text-[11.5px] text-muted leading-relaxed">
                   Add paths to <span class="text-silver">indieProjects</span> in <span class="text-silver">main.js</span> to enable slideshows &amp; fullscreen viewer.
                 </p>
               </div>
@@ -611,13 +611,13 @@
 
         const linksHtml = [
           item.playUrl
-            ? `<a href="${item.playUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-pure text-void font-mono text-[11px] font-semibold uppercase tracking-widest hover:bg-accent hover:text-pure transition-colors">PLAY BUILD ↗</a>`
+            ? `<a href="${item.playUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-pure text-void font-mono text-[12.5px] font-semibold uppercase tracking-widest hover:bg-accent hover:text-pure transition-colors">PLAY BUILD ↗</a>`
             : '',
           item.videoUrl
-            ? `<a href="${item.videoUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border hairline-strong text-pure font-mono text-[11px] uppercase tracking-widest hover:border-accent hover:text-accent transition-colors">WATCH REEL ▶</a>`
+            ? `<a href="${item.videoUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border hairline-strong text-pure font-mono text-[12.5px] uppercase tracking-widest hover:border-accent hover:text-accent transition-colors">WATCH REEL ▶</a>`
             : '',
           item.repoUrl
-            ? `<a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border hairline text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">SOURCE ↗</a>`
+            ? `<a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border hairline text-silver font-mono text-[12.5px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">SOURCE ↗</a>`
             : '',
         ]
           .filter(Boolean)
@@ -634,14 +634,14 @@
               <!-- Right: Details & Engineering Notes -->
               <div class="lg:col-span-6 flex flex-col justify-between space-y-5">
                 <div>
-                  <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-widest mb-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[12.5px] uppercase tracking-widest mb-3">
                     <span class="text-accent font-semibold">${item.index} // ${item.engine}</span>
-                    <span class="px-2 py-0.5 border border-accent/40 bg-accent-soft text-pure text-[10px]">${item.status} &bull; ${item.year}</span>
+                    <span class="px-2 py-0.5 border border-accent/40 bg-accent-soft text-pure text-[11.5px]">${item.status} &bull; ${item.year}</span>
                   </div>
 
                   <h3 class="text-2xl sm:text-3xl font-bold text-pure leading-tight">
                     ${item.title}
-                    ${item.workingTitle ? '<span class="align-middle ml-2 px-1.5 py-0.5 border hairline font-mono text-[10px] font-normal text-muted uppercase tracking-widest">Working title</span>' : ''}
+                    ${item.workingTitle ? '<span class="align-middle ml-2 px-1.5 py-0.5 border hairline font-mono text-[11.5px] font-normal text-muted uppercase tracking-widest">Working title</span>' : ''}
                   </h3>
                   ${item.pitch ? `<p class="text-base sm:text-lg text-pure font-serif italic leading-relaxed mt-3">${item.pitch}</p>` : ''}
 
@@ -651,7 +651,7 @@
                           ${item.facts
                             .map(
                               (f) => `<div class="p-3 border-r border-b hairline">
-                                <dt class="font-mono text-[10px] text-muted uppercase tracking-widest">${f.label}</dt>
+                                <dt class="font-mono text-[11.5px] text-muted uppercase tracking-widest">${f.label}</dt>
                                 <dd class="text-sm text-pure mt-1">${f.value}</dd>
                               </div>`
                             )
@@ -663,7 +663,7 @@
                   ${
                     item.loop
                       ? `<div class="mt-5">
-                          <p class="font-mono text-[10px] text-muted uppercase tracking-widest mb-2">Core loop</p>
+                          <p class="font-mono text-[11.5px] text-muted uppercase tracking-widest mb-2">Core loop</p>
                           <ol class="flex flex-wrap items-center gap-1.5 text-xs text-chalk">
                             ${item.loop
                               .map((step, i) => `<li class="flex items-center gap-1.5">${i ? '<span class="text-accent" aria-hidden="true">→</span>' : ''}<span class="px-2 py-1 border hairline bg-void">${step}</span></li>`)
@@ -696,7 +696,7 @@
                     ${item.tags
                       .map(
                         (t) =>
-                          `<span class="px-2.5 py-1 border hairline bg-void font-mono text-[10px] text-chalk uppercase">${t}</span>`
+                          `<span class="px-2.5 py-1 border hairline bg-void font-mono text-[11.5px] text-chalk uppercase">${t}</span>`
                       )
                       .join('')}
                   </div>
@@ -739,8 +739,8 @@
     filterButtons.forEach((b) => {
       const isSelected = b.getAttribute('data-filter') === selected;
       b.className = isSelected
-        ? 'filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[11px] font-semibold uppercase tracking-widest transition-colors'
-        : 'filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors';
+        ? 'filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[12.5px] font-semibold uppercase tracking-widest transition-colors'
+        : 'filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[12.5px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors';
     });
   }
 
@@ -771,7 +771,7 @@
             class="spotlight-card group cursor-pointer border-r border-b hairline bg-surface hover:bg-surfaceElevated transition-colors duration-200 flex flex-col justify-between p-6 sm:p-7 ${highlightClass}"
           >
             <div>
-              <div class="flex items-center justify-between font-mono text-[11px] tracking-widest uppercase mb-4">
+              <div class="flex items-center justify-between font-mono text-[12.5px] tracking-widest uppercase mb-4">
                 <span class="text-accent font-semibold">${p.index}</span>
                 <span class="text-muted">${p.category}</span>
               </div>
@@ -794,16 +794,16 @@
             .slice(0, 3)
             .map(
               (t) =>
-                `<span class="px-2 py-0.5 border hairline font-mono text-[10px] text-chalk uppercase">${t}</span>`
+                `<span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-chalk uppercase">${t}</span>`
             )
             .join('')}
                 ${p.stack.length > 3
-            ? `<span class="px-2 py-0.5 font-mono text-[10px] text-muted uppercase">+${p.stack.length - 3}</span>`
+            ? `<span class="px-2 py-0.5 font-mono text-[11.5px] text-muted uppercase">+${p.stack.length - 3}</span>`
             : ''
           }
               </div>
 
-              <div class="pt-4 border-t hairline flex items-center justify-between font-mono text-[11px] tracking-widest uppercase text-pure">
+              <div class="pt-4 border-t hairline flex items-center justify-between font-mono text-[12.5px] tracking-widest uppercase text-pure">
                 <span>INSPECT CASE STUDY</span>
                 <span class="text-accent transform group-hover:translate-x-1.5 transition-transform">→</span>
               </div>
@@ -841,8 +841,8 @@
       filterButtons.forEach((b) => {
         const isAll = b.getAttribute('data-filter') === 'ALL';
         b.className = isAll
-          ? 'filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[11px] font-semibold uppercase tracking-widest transition-colors'
-          : 'filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[11px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors';
+          ? 'filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[12.5px] font-semibold uppercase tracking-widest transition-colors'
+          : 'filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[12.5px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors';
       });
 
       const banner = document.getElementById('activeSkillBanner');
@@ -892,7 +892,7 @@
       .map(
         (m) => `
         <div class="p-3 border hairline bg-void/70">
-          <p class="font-mono text-[10px] text-muted uppercase tracking-widest">${m.label}</p>
+          <p class="font-mono text-[11.5px] text-muted uppercase tracking-widest">${m.label}</p>
           <p class="font-mono text-sm font-semibold text-pure mt-1">${m.value}</p>
         </div>
       `
@@ -972,7 +972,7 @@
     { group: 'ACTION', label: 'Copy Phone (+91 99094 00874)', hint: 'CLIPBOARD', action: () => copyText('+91 99094 00874', 'PHONE COPIED // +91 99094 00874') },
     { group: 'ACTION', label: 'Cycle Viewport Theme (Studio / Mono / Blueprint)', hint: 'THEME', action: () => cycleTheme() },
     { group: 'ACTION', label: 'Toggle Blueprint Grid Overlay', hint: 'GRID', action: () => toggleBlueprintGrid() },
-    { group: 'ACTION', label: 'Print / Save PDF Resume', hint: 'PDF', action: () => window.print() },
+    { group: 'ACTION', label: 'Download PDF Resume', hint: 'PDF', action: () => window.open('assets/Mayank-Katrodia-Resume.pdf', '_blank', 'noopener') },
     { group: 'EXTERNAL', label: 'Open GitHub Profile', hint: 'github.com ↗', action: () => window.open('https://github.com/mayankkatrodia', '_blank', 'noopener') },
     { group: 'EXTERNAL', label: 'Open LinkedIn Profile', hint: 'linkedin.com ↗', action: () => window.open('https://linkedin.com/in/mayank-katrodia-193161a7', '_blank', 'noopener') },
   ];
@@ -1004,10 +1004,10 @@
           }"
         >
           <div class="flex items-center gap-3 min-w-0">
-            <span class="font-mono text-[10px] px-1.5 py-0.5 border hairline text-accent shrink-0">${c.group}</span>
+            <span class="font-mono text-[11.5px] px-1.5 py-0.5 border hairline text-accent shrink-0">${c.group}</span>
             <span class="text-sm truncate">${c.label}</span>
           </div>
-          <span class="font-mono text-[10px] text-muted uppercase shrink-0">${c.hint}</span>
+          <span class="font-mono text-[11.5px] text-muted uppercase shrink-0">${c.hint}</span>
         </button>
       `
       )
