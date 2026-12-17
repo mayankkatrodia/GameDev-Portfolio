@@ -10,7 +10,10 @@ Five rounded shapes: the **M**'s right stem doubles as the **K**'s stem, and the
 | `mk-logo-filled-light.svg` / `.eps` / `.png` | Main logo on white or light backgrounds |
 | `mk-logo-outline-dark.svg` / `.eps` / `.png` | Large or decorative use on dark: posters, splash screens, merch |
 | `mk-logo-outline-light.svg` / `.eps` / `.png` | Same, on light backgrounds |
-| `business-card-front.svg`, `business-card-back.svg` | Print card, 3.5 × 2 in plus 3 mm bleed on each side. Text is live; outline it before sending to a print shop. Rebuild with the **Download SVG** button in the site's card modal |
+| `business-card-print.pdf` | **Send this to the print shop.** Business card, both sides: CMYK inks, text as outlines, 3.5 × 2 in plus 3 mm bleed, trim box and crop marks |
+| `business-card-front.svg`, `business-card-back.svg` | The same card for screens (RGB, live text) |
+| `business-card.json` | The card's design. The site's card window draws from it; change it in the card editor (below), not by hand |
+| `fonts/` | Bricolage Grotesque ExtraBold in its headline cut (optical size 96), the website hero's look, so the print PDF outlines the card name in the same shape. Open Font License (`fonts/OFL.txt`) |
 | `portfolio-qr.svg` | QR code for the portfolio URL, black on white with the standard 4-module quiet zone |
 | `mk-avatar.png` | Profile pictures (LinkedIn, GitHub, Steam); sites crop it to a circle |
 | `mk-favicon.svg`, `apple-touch-icon.png`, `mk-icon-512.png` | Browser tab, phone home-screen and app icons |
@@ -34,3 +37,15 @@ node tools/export-logo.js
 ```
 
 That rewrites the SVGs and EPS files. To redo the PNGs, render each SVG at the size in the table above (any browser or vector tool works).
+
+## Changing the business card
+
+Run the site locally and open `/tools/card-editor.html` in Chrome or Edge. Drag things into place (they snap to the safe area, the centre and each other), edit text, fonts, sizes and colours, and set the CMYK ink for each colour in the **Card** panel. To colour part of a line, select the words and pick a colour, or type tags: `Mayank Katrodia[orange].[/]` (also `[white]`, `[grey]`, `[black]` or any `[#RRGGBB]`). The print check at the bottom flags text in the cut zone, type under 6 pt, low contrast, a QR code that's too small, colour that stops short of the bleed, and too much ink.
+
+Run `node tools/serve.js` from the repo root and open http://localhost:5500/tools/card-editor.html: every change then saves itself into this folder (`business-card.json`, both SVGs and `business-card-print.pdf`). Opened any other way, use **Save to repo** and pick the `GameDev-Portfolio` folder (Chrome or Edge). Commit the files, and the live site's card updates too.
+
+**Import SVG** (or drop an `.svg` on the card) brings in a design: its shapes become one drawing that prints as CMYK vectors, and its text becomes editable text, keeping font, size, weight, spacing, alignment and coloured words. The pieces arrive grouped. **Shift**+click selects several items; **Group** / **Ungroup** (Ctrl+G / Ctrl+Shift+G) make them move together or apart. On the card a click picks a whole group; in Layers it picks one item.
+
+**+ Pattern** puts a repeating texture (dots, grid, lines, diagonal lines or plus signs) over the background colour, behind everything else; select it in Layers to change it.
+
+The renderer is `business-card.js`, the PDF writer `tools/card-pdf.js`, the importer `tools/svg-import.js`.

@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Business card editor · MK</title>
+<!--
+  Arrange the business card, check it for print, and save it into the repo.
+  Run the site locally (any static server from the repo root) and open /tools/card-editor.html.
+  "Save to repo" writes assets/brand/business-card.json (the layout the site's card uses) plus the print files.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#0A0A0B; --panel:#121215; --line:#26262C; --text:#EDEDF0; --muted:#9A9AA6; --accent:#FF4D00; --sel:#3BA4FF; --snap:#FF2BD6; --warn:#FFB020; --bad:#FF4D6A; --ok:#3DDC97; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.4 Geist, system-ui, sans-serif; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { background: #1B1B20; border: 1px solid var(--line); border-radius: 9px; padding: 6px 11px; cursor: pointer; white-space: nowrap; }
+  button:hover { border-color: #3A3A44; background: #222228; }
+  button:disabled { opacity: .4; cursor: default; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button.primary:hover { filter: brightness(1.08); }
+  button.on { border-color: var(--accent); color: #fff; background: #2A1508; }
+  :focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
+  .app { display: grid; grid-template-rows: auto 1fr auto; height: 100%; }
+  header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 15px; margin: 0 10px 0 0; font-weight: 650; }
+  header .sp { flex: 1; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; }
+  .badge { font: 12px 'Geist Mono', monospace; padding: 3px 8px; border-radius: 99px; background: #2A1F08; color: var(--warn); }
+  .badge.saved { background: #0E2A1E; color: var(--ok); }
+  main { display: grid; grid-template-columns: 230px 1fr 290px; min-height: 0; }
+  aside { border-right: 1px solid var(--line); overflow: auto; padding: 12px; background: var(--panel); }
+  aside.right { border-right: 0; border-left: 1px solid var(--line); }
+  h2 { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 4px 0 8px; font-weight: 600; }
+  .stagewrap { position: relative; overflow: auto; display: grid; place-items: center; padding: 28px; background:
+    radial-gradient(circle at 50% 40%, #17171c, #0A0A0B 70%); }
+  #stage { width: min(100%, 980px); aspect-ratio: 94.9 / 56.8; box-shadow: 0 30px 80px -30px #000; touch-action: none; user-select: none; }
+  #stage svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  #stage [data-id] { cursor: move; }
+  #stage [data-type="pattern"] { pointer-events: none; } /* a background: clicks reach the card; pick it in Layers */
+  .layers { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 3px; }
+  .layers li { display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; }
+  .layers li:hover { background: #1A1A1F; }
+  .layers li.sel { border-color: var(--sel); background: #0F1C2B; }
+  .layers li.off .nm { opacity: .4; text-decoration: line-through; }
+  .layers li.grp { box-shadow: inset 3px 0 0 #3BA4FF; }
+  .badge.err { background: #2A0E12; color: #ff6b8a; }
+  .stagewrap.drop { outline: 2px dashed #3BA4FF; outline-offset: -8px; }
+  .layers .ic { font: 11px 'Geist Mono', monospace; color: var(--muted); width: 30px; }
+  .layers .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .layers button { padding: 1px 6px; font-size: 12px; border-radius: 6px; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .f { display: grid; grid-template-columns: 82px 1fr; align-items: center; gap: 6px; margin-bottom: 7px; }
+  .f > span { color: var(--muted); font-size: 12.5px; }
+  .f input[type=number], .f input[type=text], .f select, .f textarea { width: 100%; background: #0C0C0F; border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
+  .f textarea { resize: vertical; min-height: 34px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .unit { position: relative; }
+  .unit em { position: absolute; right: 26px; top: 50%; translate: 0 -50%; font: 11px 'Geist Mono', monospace; color: var(--muted); font-style: normal; pointer-events: none; }
+  .sw { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+  .sw button { width: 22px; height: 22px; padding: 0; border-radius: 6px; }
+  .sw input[type=color] { width: 30px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; }
+  .hint { color: var(--muted); font-size: 12.5px; margin: 6px 0 12px; }
+  .hint kbd { font: 11px 'Geist Mono', monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+  /* fixed size: a changing readout or list of issues must never resize the card above it */
+  footer { display: flex; gap: 16px; align-items: flex-start; padding: 8px 14px; border-top: 1px solid var(--line); background: var(--panel); height: 76px; box-sizing: border-box; }
+  #status { flex: 0 0 360px; font: 12px 'Geist Mono', monospace; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-top: 3px; }
+  #preflight { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; flex: 1; min-width: 0; height: 100%; overflow-y: auto; }
+  #preflight li { font-size: 12.5px; padding: 3px 9px; border-radius: 8px; background: #1A1A1F; cursor: pointer; }
+  #preflight li.warn { color: var(--warn); } #preflight li.bad { color: var(--bad); } #preflight li.ok { color: var(--ok); cursor: default; }
+  .inks { display: grid; gap: 6px; margin-bottom: 10px; }
+  .ink { display: grid; grid-template-columns: 22px repeat(4, 1fr) 40px; gap: 4px; align-items: center; }
+  .ink i { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line); }
+  .ink input { width: 100%; background: #0C0C0F; border: 1px solid var(--line); border-radius: 6px; padding: 3px 4px; font: 12px 'Geist Mono', monospace; text-align: center; }
+  .ink b { font: 11px 'Geist Mono', monospace; color: var(--muted); font-weight: 400; text-align: right; }
+  .ink b.hi { color: var(--warn); }
+  .inkhead { display: grid; grid-template-columns: 22px repeat(4, 1fr) 40px; gap: 4px; font: 11px 'Geist Mono', monospace; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Business card editor</h1>
+    <div class="seg" role="tablist" aria-label="Card side">
+      <button type="button" data-side="front" class="on">Front</button>
+      <button type="button" data-side="back">Back</button>
+    </div>
+    <button type="button" id="undoBtn" title="Undo (Ctrl+Z)">↶ Undo</button>
+    <button type="button" id="redoBtn" title="Redo (Ctrl+Shift+Z)">↷ Redo</button>
+    <button type="button" id="guidesBtn" class="on" title="Show bleed, trim and safe-area guides (G)">Guides</button>
+    <span id="draftBadge" class="badge" hidden></span>
+    <span class="sp"></span>
+    <label class="hint" style="margin:0"><input type="checkbox" id="cropMarks" checked /> Crop marks</label>
+    <button type="button" id="printBtn" title="CMYK PDF for the print shop: both sides, text outlined, with bleed">Print PDF (CMYK)</button>
+    <button type="button" id="downloadBtn">Download files</button>
+    <button type="button" id="saveBtn" class="primary">Save to repo</button>
+  </header>
+
+  <main>
+    <aside>
+      <h2>Layers <span style="text-transform:none;letter-spacing:0">(top first)</span></h2>
+      <ul id="layers" class="layers"></ul>
+      <div class="row">
+        <button type="button" id="addText">+ Text</button>
+        <button type="button" id="addRect">+ Shape</button>
+        <button type="button" id="addPattern" title="A repeating pattern over the background">+ Pattern</button>
+        <button type="button" id="importBtn" title="Shapes come in as one drawing, text as editable text (or drop an .svg on the card)">Import SVG</button>
+        <input type="file" id="importFile" accept=".svg,image/svg+xml" hidden />
+      </div>
+      <div class="row">
+        <button type="button" id="groupBtn" title="Group (Ctrl+G)">Group</button>
+        <button type="button" id="ungroupBtn" title="Ungroup (Ctrl+Shift+G)">Ungroup</button>
+        <button type="button" id="dupBtn" title="Duplicate (Ctrl+D)">Duplicate</button>
+        <button type="button" id="delBtn" title="Delete (Del)">Delete</button>
+      </div>
+      <p class="hint">Drag on the card to move. It snaps to the safe area, the centre and other items; hold <kbd>Alt</kbd> to place freely. The blue corner resizes.<br /><kbd>←↑→↓</kbd> 0.1 mm, with <kbd>Shift</kbd> 1 mm.</p>
+      <p class="hint"><kbd>Ctrl</kbd>+<kbd>V</kbd> pastes SVG code or a copied .svg file.</p>
+      <p class="hint"><kbd>Shift</kbd>+click to select several, then <b>Group</b> so they move together. On the card a click picks the whole group; in Layers it picks one item, to edit it on its own.</p>
+      <h2>Guides</h2>
+      <p class="hint"><span style="color:#ff6b8a">Pink</span>: bleed, cut away. Dashed: trim (3.5 × 2 in). Blue: safe area, keep text inside.</p>
+    </aside>
+
+    <section class="stagewrap"><div id="stage" aria-label="Card canvas"></div></section>
+
+    <aside class="right" id="inspector"></aside>
+  </main>
+
+  <footer>
+    <span id="status">—</span>
+    <ul id="preflight" aria-label="Print check"></ul>
+  </footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="../assets/brand/mk-logo.js"></script>
+<script src="../assets/brand/business-card.js?v=8"></script>
+<script src="card-pdf.js?v=8"></script>
+<script src="svg-import.js?v=1"></script>
+<script>
+(() => {
+  const C = window.MKCard;
+  const { W, H, BLEED, SAFE } = C;
+  const SAFE_BOX = { x1: BLEED + SAFE, y1: BLEED + SAFE, x2: W - BLEED - SAFE, y2: H - BLEED - SAFE };
+  const PT = 0.352778; // mm per point
+  const SWATCHES = ['#FF4D00', '#FAFAFA', '#B8B8C0', '#0B0B0E', '#000000', '#FFFFFF'];
+  const DRAFT_KEY = 'mk-card-draft';
+  const $ = (s) => document.querySelector(s);
+  const stage = $('#stage'), inspector = $('#inspector');
+
+  let layout = C.clone(C.DEFAULT), saved = '', side = 'front', sel = [], showGuides = true;
+  const past = [], future = [];
+  const items = () => layout[side];
+  const selItems = () => items().filter((i) => sel.includes(i.id));
+  const selected = () => (sel.length === 1 ? items().find((i) => i.id === sel[0]) : null); // the one item being edited
+  // a click on the card picks an item's whole group
+  const members = (id) => { const it = items().find((i) => i.id === id); return it?.group ? items().filter((i) => i.group === it.group).map((i) => i.id) : [id]; };
+  const json = () => JSON.stringify(layout);
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const uid = (p) => `${p}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+
+  // ---------- history + draft ----------
+  function commit(before) {
+    fieldBefore = null; // any field edited next starts from this state
+    if (before === json()) return;
+    past.push(before);
+    if (past.length > 200) past.shift();
+    future.length = 0;
+    persist();
+    scheduleSave();
+  }
+  function persist() {
+    localStorage.setItem(DRAFT_KEY, json());
+    const dirty = json() !== saved;
+    const b = $('#draftBadge');
+    b.hidden = false;
+    b.className = saveError ? 'badge err' : dirty ? 'badge' : 'badge saved';
+    b.textContent = saveError ? 'Save failed' : !dirty ? 'Saved in repo' : server && saveTimer ? 'Saving…' : 'Not saved to repo';
+    b.title = saveError || (server ? 'Every change is saved into assets/brand automatically.' : 'Run "node tools/serve.js" to save automatically, or use Save to repo.');
+    $('#undoBtn').disabled = !past.length;
+    $('#redoBtn').disabled = !future.length;
+  }
+  function undo() { if (!past.length) return; future.push(json()); layout = JSON.parse(past.pop()); fieldBefore = null; fixSel(); update(true); persist(); scheduleSave(); }
+  function redo() { if (!future.length) return; past.push(json()); layout = JSON.parse(future.pop()); fieldBefore = null; fixSel(); update(true); persist(); scheduleSave(); }
+  const fixSel = () => { sel = sel.filter((id) => items().some((i) => i.id === id)); };
+
+  // ---------- autosave (only with tools/serve.js, which can write the card files) ----------
+  let server = false, saveTimer = 0, saveError = '', saving = Promise.resolve();
+  function scheduleSave() {
+    if (!server) return;
+    clearTimeout(saveTimer);
+    const t = saveTimer = setTimeout(() => { saving = saving.then(() => autoSave(t)); }, 900);
+    persist();
+  }
+  async function autoSave(t) {
+    const snapshot = json();
+    try {
+      for (const [name, blob] of await files(JSON.parse(snapshot), true)) {
+        const r = await fetch(`/__card/file/${name}`, { method: 'PUT', body: blob });
+        if (!r.ok) throw new Error(`${name}: ${await r.text()}`);
+      }
+      saved = snapshot;
+      saveError = '';
+    } catch (err) {
+      saveError = `Couldn't save: ${err.message}`;
+    }
+    if (saveTimer === t) saveTimer = 0; // a newer change may already be waiting
+    persist();
+  }
+
+  // ---------- stage ----------
+  let svg = null;
+  const bboxes = new Map();
+  function drawStage(guides = []) {
+    stage.innerHTML = C.render(layout, side, { editor: true, fontCss: '' });
+    svg = stage.querySelector('svg');
+    bboxes.clear();
+    svg.querySelectorAll('[data-id]').forEach((g) => { try { const b = g.getBBox(); if (b.width || b.height) bboxes.set(g.dataset.id, b); } catch {} });
+    let o = '<g pointer-events="none">';
+    if (showGuides) {
+      o += `<path fill-rule="evenodd" fill="#ff3b6b" fill-opacity=".22" d="M0 0H${W}V${H}H0Z M${BLEED} ${BLEED}V${H - BLEED}H${W - BLEED}V${BLEED}Z"/>`;
+      o += `<rect x="${BLEED}" y="${BLEED}" width="${W - 2 * BLEED}" height="${H - 2 * BLEED}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".15" stroke-dasharray=".8 .6"/>`;
+      o += `<rect x="${SAFE_BOX.x1}" y="${SAFE_BOX.y1}" width="${SAFE_BOX.x2 - SAFE_BOX.x1}" height="${SAFE_BOX.y2 - SAFE_BOX.y1}" fill="none" stroke="#3BA4FF" stroke-opacity=".75" stroke-width=".12"/>`;
+    }
+    guides.forEach((g) => {
+      o += g.x != null
+        ? `<line x1="${g.x}" x2="${g.x}" y1="0" y2="${H}" stroke="#FF2BD6" stroke-width=".15"/>`
+        : `<line y1="${g.y}" y2="${g.y}" x1="0" x2="${W}" stroke="#FF2BD6" stroke-width=".15"/>`;
+    });
+    const b = selBox(), s = selected();
+    if (b) {
+      if (sel.length > 1) sel.forEach((id) => { const ib = bboxes.get(id); if (ib) o += `<rect x="${ib.x}" y="${ib.y}" width="${ib.width}" height="${ib.height}" fill="none" stroke="#3BA4FF" stroke-opacity=".6" stroke-width=".12" stroke-dasharray=".5 .4"/>`; });
+      o += `<rect x="${b.x - .4}" y="${b.y - .4}" width="${b.width + .8}" height="${b.height + .8}" fill="none" stroke="#3BA4FF" stroke-width=".22"/>`;
+      o += '</g>';
+      if (s) o += `<rect data-handle="1" x="${b.x + b.width - .3}" y="${b.y + b.height - .3}" width="1.6" height="1.6" fill="#3BA4FF" stroke="#fff" stroke-width=".15" style="cursor:nwse-resize"/>`;
+    } else o += '</g>';
+    svg.insertAdjacentHTML('beforeend', o);
+    $('#status').textContent = !b ? 'Nothing selected · card 88.9 × 50.8 mm + 3 mm bleed'
+      : `${s ? s.id : `${sel.length} items${isGroup() ? ' (group)' : ''}`} · x ${r1(b.x - BLEED)} y ${r1(b.y - BLEED)} mm · ${r1(b.width)} × ${r1(b.height)} mm (from the trim edge)`;
+  }
+  // the box around everything selected
+  function selBox() {
+    const bs = sel.map((id) => bboxes.get(id)).filter(Boolean);
+    if (!bs.length) return null;
+    const x = Math.min(...bs.map((b) => b.x)), y = Math.min(...bs.map((b) => b.y));
+    return { x, y, width: Math.max(...bs.map((b) => b.x + b.width)) - x, height: Math.max(...bs.map((b) => b.y + b.height)) - y };
+  }
+  const isGroup = () => { const g = selItems().map((i) => i.group); return sel.length > 1 && g[0] && g.every((x) => x === g[0]) && members(sel[0]).length === sel.length; };
+
+  function update(withInspector) {
+    drawStage();
+    drawLayers();
+    if (withInspector) drawInspector();
+    preflight();
+  }
+
+  function toMM(e) {
+    const p = svg.createSVGPoint();
+    p.x = e.clientX; p.y = e.clientY;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  }
+
+  // ---------- drag, snap, resize ----------
+  let drag = null;
+  stage.addEventListener('pointerdown', (e) => {
+    if (!svg || e.button !== 0) return;
+    const handle = e.target.closest('[data-handle]');
+    const g = e.target.closest('[data-id]');
+    if (!handle) {
+      const id = g?.dataset.id || null;
+      if (e.shiftKey) { // add or remove (a whole group at a time)
+        if (id) { const m = members(id); sel = m.every((x) => sel.includes(x)) ? sel.filter((x) => !m.includes(x)) : [...new Set([...sel, ...m])]; update(true); }
+        return;
+      }
+      if (!id) { if (sel.length) { sel = []; update(true); } return; }
+      if (!sel.includes(id)) { sel = members(id); update(true); }
+    }
+    const list = selItems(), b = selBox();
+    if (!list.length || !b || (handle && !selected())) return;
+    stage.setPointerCapture(e.pointerId);
+    const others = [];
+    bboxes.forEach((ob, id) => { if (!sel.includes(id)) others.push(ob); });
+    drag = { mode: handle ? 'resize' : 'move', start: toMM(e), it: { ...list[0] }, from: list.map((it) => ({ it, x: it.x, y: it.y })),
+      b: { x: b.x, y: b.y, w: b.width, h: b.height }, others, before: json(), moved: false };
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!svg) return;
+    if (!drag) return;
+    const p = toMM(e);
+    let dx = p.x - drag.start.x, dy = p.y - drag.start.y;
+    if (Math.hypot(dx, dy) > 0.15) drag.moved = true;
+    const it = drag.from[0].it;
+    const guides = [];
+    if (drag.mode === 'move') {
+      if (!e.altKey) {
+        const tol = 6 / svg.getScreenCTM().a; // 6 screen px, in mm
+        const xs = [SAFE_BOX.x1, SAFE_BOX.x2, W / 2], ys = [SAFE_BOX.y1, SAFE_BOX.y2, H / 2];
+        drag.others.forEach((o) => { xs.push(o.x, o.x + o.width, o.x + o.width / 2); ys.push(o.y, o.y + o.height, o.y + o.height / 2); });
+        const snap = (pos, size, targets) => {
+          let best = null;
+          [0, size / 2, size].forEach((off) => targets.forEach((t) => {
+            const d = t - (pos + off);
+            if (Math.abs(d) < tol && (!best || Math.abs(d) < Math.abs(best.d))) best = { d, at: t };
+          }));
+          return best;
+        };
+        const sx = snap(drag.b.x + dx, drag.b.w, xs), sy = snap(drag.b.y + dy, drag.b.h, ys);
+        if (sx) { dx += sx.d; guides.push({ x: sx.at }); }
+        if (sy) { dy += sy.d; guides.push({ y: sy.at }); }
+      }
+      drag.from.forEach((o) => {
+        o.it.x = place(o.x + dx, guides.some((g) => g.x != null));
+        o.it.y = place(o.y + dy, guides.some((g) => g.y != null));
+      });
+    } else {
+      const f = Math.max(0.15, (drag.b.w + dx) / drag.b.w);
+      if (it.type === 'text') it.size = +(drag.it.size * f).toFixed(3);
+      if (it.type === 'logo') it.h = r1(drag.it.h * f);
+      if (it.type === 'qr') { it.size = r1(drag.it.size * f); it.pad = +(drag.it.pad * f).toFixed(2); }
+      if (it.type === 'rect' || it.type === 'pattern') { it.w = Math.max(0.2, r1(drag.it.w + dx)); it.h = Math.max(0.2, r1(drag.it.h + dy)); }
+      if (it.type === 'svg') { it.w = Math.max(0.5, r1(drag.it.w * f)); it.h = +(drag.it.h * (it.w / drag.it.w)).toFixed(3); } // keeps its shape
+    }
+    drawStage(guides);
+  });
+  // snapped positions keep full precision so edges line up exactly; free moves round to 0.1 mm
+  const place = (v, snapped) => (snapped ? +v.toFixed(3) : r1(v));
+  const endDrag = () => {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    if (d.moved) commit(d.before);
+    update(true);
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  // ---------- layers ----------
+  const TYPE = { text: 'Aa', logo: 'MK', qr: 'QR', rect: '▭', svg: 'SVG', pattern: '░' };
+  function drawLayers() {
+    const list = $('#layers');
+    list.innerHTML = [...items()].reverse().map((it) => `
+      <li data-id="${it.id}" class="${sel.includes(it.id) ? 'sel' : ''} ${it.hidden ? 'off' : ''} ${it.group ? 'grp' : ''}">
+        <span class="ic">${TYPE[it.type] || '?'}</span>
+        <span class="nm" title="${esc(it.id)}${it.group ? ' (in a group)' : ''}">${esc(it.type === 'text' ? C.plainText(it.text) : it.name || it.id)}</span>
+        <button type="button" data-act="eye" title="${it.hidden ? 'Show' : 'Hide'}">${it.hidden ? '○' : '●'}</button>
+        <button type="button" data-act="up" title="Bring forward">↑</button>
+        <button type="button" data-act="down" title="Send backward">↓</button>
+      </li>`).join('');
+    $('#dupBtn').disabled = $('#delBtn').disabled = !sel.length;
+    $('#groupBtn').disabled = sel.length < 2 || isGroup();
+    $('#ungroupBtn').disabled = !selItems().some((i) => i.group);
+  }
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  $('#layers').addEventListener('click', (e) => {
+    const li = e.target.closest('li');
+    if (!li) return;
+    const list = items(), i = list.findIndex((x) => x.id === li.dataset.id), act = e.target.dataset.act;
+    const before = json();
+    if (act === 'eye') list[i].hidden = !list[i].hidden;
+    else if (act === 'up' && i < list.length - 1) list.splice(i + 1, 0, list.splice(i, 1)[0]);
+    else if (act === 'down' && i > 0) list.splice(i - 1, 0, list.splice(i, 1)[0]);
+    else if (e.shiftKey) sel = sel.includes(li.dataset.id) ? sel.filter((x) => x !== li.dataset.id) : [...sel, li.dataset.id];
+    else sel = [li.dataset.id]; // one item, even inside a group
+    commit(before);
+    update(true);
+  });
+
+  function add(...list) {
+    const before = json();
+    items().push(...list);
+    sel = list.map((it) => it.id);
+    commit(before);
+    update(true);
+  }
+  $('#addText').onclick = () => add({ id: uid('text'), type: 'text', x: SAFE_BOX.x1 + 3, y: H / 2, text: 'New text', font: 'Geist', weight: 500, italic: false, size: +(7 * PT).toFixed(3), color: '#FAFAFA', align: 'start', tracking: 0 });
+  $('#addRect').onclick = () => add({ id: uid('shape'), type: 'rect', x: SAFE_BOX.x1 + 3, y: H / 2, w: 20, h: 0.5, color: '#FF4D00' });
+  $('#addPattern').onclick = () => { // goes to the bottom of the stack, just above the background colour
+    const before = json(), it = { id: uid('pattern'), type: 'pattern', kind: 'dots', x: 0, y: 0, w: W, h: H, gap: 2.5, size: 0.35, color: '#2A2A32' };
+    items().unshift(it);
+    sel = [it.id];
+    commit(before);
+    update(true);
+  };
+  function duplicate() {
+    const regroup = new Map(); // a copied whole group becomes a new group
+    const whole = (g) => items().filter((i) => i.group === g).every((i) => sel.includes(i.id));
+    const copies = selItems().map((s) => {
+      const c = { ...C.clone(s), id: uid(s.type), x: r1(s.x + 2), y: r1(s.y + 2) };
+      delete c.group;
+      if (s.group && whole(s.group)) { if (!regroup.has(s.group)) regroup.set(s.group, uid('group')); c.group = regroup.get(s.group); }
+      return c;
+    });
+    if (copies.length) add(...copies);
+  }
+  function remove() {
+    if (!sel.length) return;
+    const before = json();
+    layout[side] = items().filter((i) => !sel.includes(i.id));
+    sel = [];
+    commit(before);
+    update(true);
+  }
+  function group() {
+    if (sel.length < 2) return;
+    const before = json(), g = uid('group');
+    selItems().forEach((i) => { i.group = g; });
+    commit(before);
+    update(true);
+  }
+  function ungroup() {
+    const before = json();
+    selItems().forEach((i) => { delete i.group; });
+    commit(before);
+    update(true);
+  }
+  $('#dupBtn').onclick = duplicate;
+  $('#delBtn').onclick = remove;
+  $('#groupBtn').onclick = group;
+  $('#ungroupBtn').onclick = ungroup;
+
+  // ---------- import SVG ----------
+  async function importSvg(file) {
+    if (!file) return;
+    if (!/\.svg$/i.test(file.name) && file.type !== 'image/svg+xml') { alert('Pick an .svg file.'); return; }
+    await importSvgText(await file.text(), file.name);
+  }
+  async function importSvgText(text, name) {
+    try {
+      const { items: list, notes } = MKSvgImport.read(text, name, { W, H, SAFE_BOX, FONTS: C.FONTS });
+      if (list.length > 1) { const g = uid('group'); list.forEach((i) => { i.group = g; }); }
+      add(...list);
+      await C.loadFonts(layout);
+      update(true);
+      if (notes.length) alert(`Imported ${name}.\n\n${notes.map((n) => '• ' + n).join('\n')}`);
+    } catch (err) {
+      alert(`Couldn't import ${name}: ${err.message}`);
+    }
+  }
+  // Ctrl+V with SVG code on the clipboard (Figma "Copy as SVG", Illustrator, a code editor) or a copied .svg file
+  document.addEventListener('paste', async (e) => {
+    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return; // normal paste into fields
+    const cd = e.clipboardData;
+    const file = [...cd.files].find((f) => f.type === 'image/svg+xml' || /\.svg$/i.test(f.name));
+    const text = file ? await file.text() : cd.getData('image/svg+xml') || cd.getData('text/plain');
+    if (!/<svg[\s>]/i.test(text || '')) return;
+    e.preventDefault();
+    await importSvgText(text.slice(text.search(/<svg[\s>]/i)), file?.name || 'pasted.svg'); // skips any <?xml …?> or comments before it
+  });
+  $('#importBtn').onclick = () => $('#importFile').click();
+  $('#importFile').onchange = (e) => { importSvg(e.target.files[0]); e.target.value = ''; };
+  const wrap = $('.stagewrap');
+  wrap.addEventListener('dragover', (e) => { if ([...e.dataTransfer.types].includes('Files')) { e.preventDefault(); wrap.classList.add('drop'); } });
+  wrap.addEventListener('dragleave', () => wrap.classList.remove('drop'));
+  wrap.addEventListener('drop', (e) => { e.preventDefault(); wrap.classList.remove('drop'); importSvg(e.dataTransfer.files[0]); });
+
+  // ---------- inspector ----------
+  const num = (label, key, { step = 0.1, unit = 'mm', scale = 1, min } = {}) =>
+    `<label class="f"><span>${label}</span><span class="unit"><input type="number" data-key="${key}" data-scale="${scale}" step="${step}" ${min != null ? `min="${min}"` : ''} value="${+(selected()[key] / scale).toFixed(unit === 'pt' ? 1 : 3)}" /><em>${unit}</em></span></label>`;
+  const color = (label, key, obj = selected()) => `<div class="f"><span>${label}</span><span class="sw">
+      ${SWATCHES.map((c) => `<button type="button" data-color="${c}" data-key="${key}" title="${c}" style="background:${c}"></button>`).join('')}
+      <input type="color" data-key="${key}" value="${toHex(obj[key])}" /></span></div>`;
+  const toHex = (c) => (/^#[0-9a-f]{6}$/i.test(c) ? c.toLowerCase() : '#000000');
+  const align = `<div class="f"><span>Align on card</span><span class="row" style="margin:0">
+      <button type="button" data-align="left" title="Left edge to the safe area">⇤</button>
+      <button type="button" data-align="hcenter" title="Centre across the card">↔</button>
+      <button type="button" data-align="right" title="Right edge to the safe area">⇥</button>
+      <button type="button" data-align="top" title="Top to the safe area">⤒</button>
+      <button type="button" data-align="vcenter" title="Centre down the card">↕</button>
+      <button type="button" data-align="bottom" title="Bottom to the safe area">⤓</button></span></div>`;
+
+  function drawInspector() {
+    const s = selected();
+    if (sel.length > 1) {
+      inspector.innerHTML = `<h2>${sel.length} items${isGroup() ? ' · group' : ''}</h2>
+        <div class="row"><button type="button" data-group ${isGroup() ? 'disabled' : ''}>Group</button>
+          <button type="button" data-ungroup ${selItems().some((i) => i.group) ? '' : 'disabled'}>Ungroup</button></div>
+        ${align}
+        <p class="hint">Drag or use the arrow keys to move them together. Click one in Layers to edit it on its own; <kbd>Shift</kbd>+click adds or removes items.</p>
+        <div class="row"><button type="button" data-dup>Duplicate</button><button type="button" data-del>Delete</button></div>`;
+      return;
+    }
+    if (!s) {
+      const inks = colorsUsed().map((hex) => {
+        const c = MKCardPdf.cmykOf(layout, hex), total = c.reduce((a, b) => a + b, 0);
+        return `<div class="ink" title="${hex}"><i style="background:${hex}"></i>
+          ${c.map((v, ch) => `<input type="number" min="0" max="100" step="1" data-ink="${hex}" data-ch="${ch}" value="${v}" aria-label="${hex} ${'CMYK'[ch]} %" />`).join('')}
+          <b class="${total > 300 ? 'hi' : ''}" title="Total ink">${total}%</b></div>`;
+      }).join('');
+      inspector.innerHTML = `<h2>Card</h2>${color('Background', 'bg', layout)}
+        <p class="hint">Select an item on the card or in Layers to edit it. Both sides share the background.</p>
+        <h2>Print inks (CMYK %)</h2>
+        <div class="inkhead"><span></span><span>C</span><span>M</span><span>Y</span><span>K</span><span>Σ</span></div>
+        <div class="inks">${inks}</div>
+        <p class="hint">What each colour prints as. Screen colours are RGB, so set exact values from your printer or brand guide;
+        new colours are converted automatically. Keep the total ink at 300% or less. 0 0 0 0 = no ink (paper white).</p>
+        <h2>Files</h2>
+        <p class="hint"><b>Print PDF (CMYK)</b>: both sides in one PDF with the 3 mm bleed, trim box and crop marks. Colours are CMYK inks
+        and text is turned into outlines, so it is ready for a print shop as it is.</p>
+        <p class="hint"><b>Saving</b>: ${server
+          ? 'every change is saved into <kbd>assets/brand/</kbd> automatically'
+          : 'open the editor through <kbd>node tools/serve.js</kbd> and every change saves automatically. Otherwise <b>Save to repo</b> and pick the <kbd>GameDev-Portfolio</kbd> folder (Chrome or Edge)'}:
+        the layout (the site's card uses it), front and back SVGs for screens, and the CMYK print PDF.</p>
+        <button type="button" data-reset>Start over from the default design</button>`;
+      return;
+    }
+    let h = `<h2>${esc(s.type)} · ${esc(s.id)}</h2>`;
+    if (s.type === 'text') {
+      const fonts = Object.keys(C.FONTS).map((f) => `<option ${f === s.font ? 'selected' : ''}>${f}</option>`).join('');
+      const weights = [300, 400, 500, 600, 700, 800].map((w) => `<option ${w === +s.weight ? 'selected' : ''}>${w}</option>`).join('');
+      h += `<label class="f"><span>Text</span><textarea data-key="text" rows="2">${esc(s.text)}</textarea></label>
+        <div class="f"><span>Colour words</span><span class="sw">
+          ${Object.entries({ orange: '#FF4D00', white: '#FAFAFA', grey: '#B8B8C0', black: '#0B0B0E' }).map(([name, c]) =>
+            `<button type="button" data-wrap="${name}" title="Make the selected words ${name}" style="background:${c}"></button>`).join('')}
+          <input type="color" data-wrap-pick value="#ff4d00" title="Any colour for the selected words" /></span></div>
+        <p class="hint" style="margin-top:-2px">Select words in the text, then pick a colour. Or type tags:
+          <kbd>[orange]</kbd>words<kbd>[/]</kbd>; also <kbd>[white]</kbd> <kbd>[grey]</kbd> <kbd>[black]</kbd> or any <kbd>[#RRGGBB]</kbd>.</p>
+        <label class="f"><span>Font</span><select data-key="font">${fonts}</select></label>
+        <div class="f"><span>Weight</span><span class="pair"><select data-key="weight">${weights}</select>
+          <label class="hint" style="margin:0"><input type="checkbox" data-key="italic" ${s.italic ? 'checked' : ''} /> Italic</label></span></div>
+        ${s.font === 'Bricolage Grotesque' ? `<label class="f"><span>Cut</span><select data-key="opsz">
+          <option value="" ${s.opsz ? '' : 'selected'}>Text (automatic)</option>
+          <option value="96" ${+s.opsz === 96 ? 'selected' : ''}>Headline, like the website</option></select></label>` : ''}
+        ${num('Size', 'size', { step: 0.5, unit: 'pt', scale: PT, min: 3 })}
+        ${num('Spacing', 'tracking', { step: 0.01, unit: 'em' })}
+        <label class="f"><span>Anchor</span><select data-key="align">
+          ${['start', 'middle', 'end'].map((a) => `<option value="${a}" ${a === s.align ? 'selected' : ''}>${{ start: 'Left', middle: 'Centre', end: 'Right' }[a]}</option>`).join('')}</select></label>
+        ${color('Colour', 'color')}`;
+    }
+    if (s.type === 'logo') {
+      h += `<label class="f"><span>Style</span><select data-key="style">
+          <option value="" ${s.style === 'outline' ? '' : 'selected'}>Filled</option>
+          <option value="outline" ${s.style === 'outline' ? 'selected' : ''}>Outline</option></select></label>`
+        + num('Height', 'h', { min: 2 }) + color('Letters', 'fg') + color('Bowl', 'accent');
+    }
+    if (s.type === 'qr') {
+      h += `<label class="f"><span>Link</span><input type="text" data-key="data" value="${esc(s.data)}" /></label>
+        ${num('Size', 'size', { min: 8 })}${num('Margin', 'pad', { min: 0 })}${color('Dots', 'color')}${color('Behind', 'bg')}`;
+    }
+    if (s.type === 'rect') h += `<div class="f"><span>Size</span><span class="pair">${numBare('w')}${numBare('h')}</span></div>${color('Colour', 'color')}`;
+    if (s.type === 'pattern') {
+      const dots = !s.kind || s.kind === 'dots';
+      h += `<label class="f"><span>Pattern</span><select data-key="kind">${Object.entries(C.PATTERNS).map(([k, v]) =>
+          `<option value="${k}" ${k === (s.kind || 'dots') ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+        ${num('Spacing', 'gap', { step: 0.1, min: 1.5 })}${num(dots ? 'Dot size' : 'Thickness', 'size', { step: 0.05, min: 0.05 })}
+        ${color('Colour', 'color')}${opacityRow('Alpha')}
+        <div class="f"><span>Area</span><span class="pair">${numBare('w')}${numBare('h')}</span></div>
+        <div class="row"><button type="button" data-fillcard>Fill the whole card</button></div>
+        <p class="hint">Patterns sit behind everything and ignore clicks on the card, so pick them in Layers. For a subtle texture use a light
+        colour with a low alpha (white at 10–20%), or a colour just off the background. Alpha prints as real transparency in the CMYK PDF.</p>`;
+    }
+    if (s.type === 'svg') {
+      h += `<div class="f"><span>Size</span><span class="pair">${numBare('w')}${numBare('h')}</span></div>
+        <p class="hint">Imported drawing${s.name ? ` from <b>${esc(s.name)}.svg</b>` : ''}, ${s.paths.length} shape${s.paths.length === 1 ? '' : 's'}. It keeps its proportions when resized.
+        Its colours print with the inks set in the Card panel (click an empty part of the card).</p>`;
+    }
+    h += `${s.type === 'pattern' ? '' : opacityRow('Opacity')}
+      <div class="f"><span>Position</span><span class="pair">${numBare('x')}${numBare('y')}</span></div>${align}
+      <p class="hint">Positions are mm from the card's bleed corner${s.type === 'text' ? '; text sits on its baseline' : ''}.</p>
+      <div class="row"><button type="button" data-dup>Duplicate</button><button type="button" data-del>Delete</button></div>`;
+    inspector.innerHTML = h;
+  }
+  // a slider and a % box that stay in step (see apply)
+  const opacityRow = (label) => {
+    const v = Math.round(C.opacityOf(selected()) * 100);
+    return `<div class="f"><span>${label}</span><span class="pair" style="align-items:center">
+      <input type="range" data-key="opacity" data-scale="0.01" min="0" max="100" step="1" value="${v}" aria-label="${label} slider" style="flex:1;min-width:0" />
+      <span class="unit" style="flex:0 0 74px"><input type="number" data-key="opacity" data-scale="0.01" min="0" max="100" step="5" value="${v}" aria-label="${label} %" /><em>%</em></span></span></div>`;
+  };
+  const numBare = (key) => `<span class="unit"><input type="number" data-key="${key}" data-scale="1" step="0.1" value="${+(+selected()[key]).toFixed(3)}" aria-label="${key}" /><em>${key}</em></span>`;
+
+  // every colour either side prints, background first
+  function colorsUsed() {
+    const set = new Set([String(layout.bg).toLowerCase()]);
+    ['front', 'back'].forEach((sd) => layout[sd].forEach((it) => {
+      if (it.hidden) return;
+      ['color', 'fg', 'accent', 'bg'].forEach((k) => it[k] && set.add(String(it[k]).toLowerCase()));
+      if (it.type === 'text') C.runs(it.text, it.color).forEach((r) => set.add(r.color.toLowerCase()));
+      if (it.type === 'svg') (it.paths || []).forEach((p) => [p.fill, p.stroke].forEach((c) => c && c !== 'none' && set.add(c.toLowerCase())));
+    }));
+    return [...set];
+  }
+
+  let fieldBefore = null;
+  inspector.addEventListener('focusin', (e) => { if (e.target.dataset.key || e.target.dataset.ink) fieldBefore = json(); });
+  inspector.addEventListener('change', (e) => {
+    const el = e.target;
+    if (!el.dataset.ink) return;
+    const hex = el.dataset.ink;
+    if (!fieldBefore) fieldBefore = json();
+    layout.cmyk = layout.cmyk || {};
+    const c = [...MKCardPdf.cmykOf(layout, hex)];
+    c[+el.dataset.ch] = Math.max(0, Math.min(100, Math.round(+el.value || 0)));
+    layout.cmyk[hex] = c;
+    if (fieldBefore) commit(fieldBefore);
+    fieldBefore = null; // the next change records its own starting point
+    drawInspector();
+    preflight();
+  });
+  inspector.addEventListener('input', (e) => apply(e.target, false));
+  inspector.addEventListener('change', (e) => apply(e.target, true));
+  function apply(el, done) {
+    const key = el.dataset.key;
+    if (!key || el.dataset.ink) return;
+    if (!fieldBefore) fieldBefore = json(); // in case the field changed without getting focus first
+    const obj = selected() || layout;
+    let v = el.type === 'checkbox' ? el.checked : el.value;
+    if (el.type === 'number' || el.type === 'range') { if (v === '' || isNaN(+v)) return; v = +v * +(el.dataset.scale || 1); }
+    if (key === 'opacity') inspector.querySelectorAll('[data-key="opacity"]').forEach((o) => { if (o !== el) o.value = el.value; });
+    if (key === 'weight') v = +v;
+    if (key === 'opsz' || key === 'style') v = v ? (key === 'opsz' ? +v : v) : undefined; // the default is stored as nothing
+    if (key === 'opacity') v = v >= 1 ? undefined : +Math.max(0, v).toFixed(2); // 100% is stored as nothing
+    if (key === 'align' && bboxes.get(sel[0])) { // keep the text where it is when its anchor changes
+      const b = bboxes.get(sel[0]);
+      obj.x = r1(v === 'start' ? b.x : v === 'end' ? b.x + b.width : b.x + b.width / 2);
+    }
+    if (obj.type === 'svg' && (key === 'w' || key === 'h') && v > 0) { // keep the drawing's proportions
+      if (key === 'w') obj.h = +(obj.h * (v / obj.w)).toFixed(3); else obj.w = +(obj.w * (v / obj.h)).toFixed(3);
+      if (done) setTimeout(drawInspector);
+    }
+    obj[key] = v;
+    if (key === 'kind' && done) setTimeout(drawInspector); // "Dot size" ↔ "Thickness"
+    if (key === 'font') C.loadFonts(layout).then(() => drawStage());
+    if (key === 'bg' || key === 'color' || key === 'fg' || key === 'accent') { el.closest('.sw')?.querySelector('input[type=color]')?.setAttribute('value', v); }
+    drawStage();
+    if (done) {
+      if (fieldBefore) commit(fieldBefore);
+      fieldBefore = null;
+      drawLayers();
+      preflight();
+    }
+  }
+  // Wrap the selected words of the text box in a colour tag.
+  function wrapSelection(tag) {
+    const ta = inspector.querySelector('textarea[data-key="text"]'), s = selected();
+    if (!ta || !s) return;
+    const a = ta.selectionStart, b = ta.selectionEnd;
+    if (a === b) { alert('Select the words to colour in the Text box first.'); ta.focus(); return; }
+    const before = json();
+    s.text = `${ta.value.slice(0, a)}[${tag}]${ta.value.slice(a, b)}[/]${ta.value.slice(b)}`;
+    commit(before);
+    update(true);
+  }
+  // keep the text box's selection when a colour button is pressed
+  inspector.addEventListener('mousedown', (e) => { if (e.target.dataset.wrap) e.preventDefault(); });
+  inspector.addEventListener('change', (e) => { if ('wrapPick' in e.target.dataset) wrapSelection(e.target.value.toUpperCase()); });
+
+  inspector.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.dataset.wrap) { wrapSelection(t.dataset.wrap); return; }
+    if (t.dataset.color) {
+      const before = json();
+      (selected() || layout)[t.dataset.key] = t.dataset.color;
+      commit(before);
+      update(true);
+    } else if (t.dataset.align) alignTo(t.dataset.align);
+    else if ('dup' in t.dataset) duplicate();
+    else if ('del' in t.dataset) remove();
+    else if ('group' in t.dataset) group();
+    else if ('fillcard' in t.dataset && selected()) {
+      const before = json();
+      Object.assign(selected(), { x: 0, y: 0, w: W, h: H });
+      commit(before);
+      update(true);
+    }
+    else if ('ungroup' in t.dataset) ungroup();
+    else if ('reset' in t.dataset && confirm('Replace the whole card with the default design? You can undo this.')) {
+      const before = json();
+      layout = C.clone(C.DEFAULT);
+      sel = [];
+      commit(before);
+      update(true);
+    }
+  });
+  function alignTo(where) {
+    const b = selBox();
+    if (!b) return;
+    const before = json();
+    const dx = { left: SAFE_BOX.x1 - b.x, right: SAFE_BOX.x2 - (b.x + b.width), hcenter: W / 2 - (b.x + b.width / 2) }[where] || 0;
+    const dy = { top: SAFE_BOX.y1 - b.y, bottom: SAFE_BOX.y2 - (b.y + b.height), vcenter: H / 2 - (b.y + b.height / 2) }[where] || 0;
+    selItems().forEach((s) => { s.x = +(s.x + dx).toFixed(3); s.y = +(s.y + dy).toFixed(3); });
+    commit(before);
+    update(true);
+  }
+
+  // ---------- keyboard ----------
+  document.addEventListener('keydown', (e) => {
+    const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+    if (mod && e.key.toLowerCase() === 'y' && !typing) { e.preventDefault(); redo(); return; }
+    if (typing) return;
+    if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); duplicate(); return; }
+    if (mod && e.key.toLowerCase() === 'g') { e.preventDefault(); e.shiftKey ? ungroup() : group(); return; }
+    if (mod && e.key.toLowerCase() === 'a') { e.preventDefault(); sel = items().map((i) => i.id); update(true); return; }
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); remove(); return; }
+    if (e.key === 'Escape') { sel = []; update(true); return; }
+    if (e.key.toLowerCase() === 'g' && !mod) { toggleGuides(); return; }
+    const step = e.shiftKey ? 1 : 0.1;
+    const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (sel.length && d) {
+      e.preventDefault();
+      const before = json();
+      selItems().forEach((s) => { s.x = r1(s.x + d[0]); s.y = r1(s.y + d[1]); });
+      commit(before);
+      update(true);
+    }
+  });
+
+  // ---------- header ----------
+  document.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
+    side = b.dataset.side;
+    sel = [];
+    document.querySelectorAll('[data-side]').forEach((x) => x.classList.toggle('on', x === b));
+    update(true);
+  }));
+  $('#undoBtn').onclick = undo;
+  $('#redoBtn').onclick = redo;
+  function toggleGuides() { showGuides = !showGuides; $('#guidesBtn').classList.toggle('on', showGuides); drawStage(); }
+  $('#guidesBtn').onclick = toggleGuides;
+
+  // ---------- print check ----------
+  function luminance(hex) {
+    if (!/^#[0-9a-f]{6}$/i.test(hex)) return null;
+    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  const mix = (a, b, t) => (t >= 1 || !/^#[0-9a-f]{6}$/i.test(a) || !/^#[0-9a-f]{6}$/i.test(b) ? a
+    : '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * t + parseInt(b.slice(i, i + 2), 16) * (1 - t)).toString(16).padStart(2, '0')).join(''));
+  const contrast = (a, b) => { const x = luminance(a), y = luminance(b); return x == null || y == null ? 99 : (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+
+  // Checks both sides (the hidden side is measured off-screen), most serious first.
+  function preflight() {
+    const issues = [];
+    ['front', 'back'].forEach((sd) => {
+      let boxes = bboxes;
+      if (sd !== side) {
+        const tmp = document.createElement('div');
+        tmp.style.cssText = 'position:absolute;left:-9999px;width:900px;height:540px';
+        tmp.innerHTML = C.render(layout, sd, { editor: true, fontCss: '' });
+        document.body.appendChild(tmp);
+        boxes = new Map();
+        tmp.querySelectorAll('[data-id]').forEach((g) => { try { const b = g.getBBox(); if (b.width || b.height) boxes.set(g.dataset.id, b); } catch {} });
+        tmp.remove();
+      }
+      const where = sd === 'front' ? 'Front' : 'Back';
+      layout[sd].forEach((it) => {
+        if (it.hidden) return;
+        const b = boxes.get(it.id);
+        const name = it.type === 'text' ? `“${C.plainText(it.text).slice(0, 24)}”` : it.id;
+        const say = (level, msg) => issues.push({ level, msg: `${where}: ${name} ${msg}`, sd, id: it.id });
+        if (it.type === 'pattern') return; // background texture: no print rules apply
+        if (it.type === 'rect') {
+          const e = 0.01;
+          const touches = (pos, edge) => Math.abs(pos - edge) < 0.6;
+          if (b && ((touches(b.x, BLEED) && b.x > e) || (touches(b.y, BLEED) && b.y > e) || (touches(b.x + b.width, W - BLEED) && b.x + b.width < W - e) || (touches(b.y + b.height, H - BLEED) && b.y + b.height < H - e))) {
+            say('bad', 'stops at the cut line: run it out to the bleed edge, or a thin gap may show');
+          }
+          return;
+        }
+        // a drawing that runs past the cut line is bleed artwork on purpose; only smaller ones must stay in the safe area
+        if (it.type === 'svg' && b && (b.x < BLEED || b.y < BLEED || b.x + b.width > W - BLEED || b.y + b.height > H - BLEED)) return;
+        if (b && (b.x < SAFE_BOX.x1 - 0.05 || b.y < SAFE_BOX.y1 - 0.05 || b.x + b.width > SAFE_BOX.x2 + 0.05 || b.y + b.height > SAFE_BOX.y2 + 0.05)) {
+          say(b.x < BLEED || b.y < BLEED || b.x + b.width > W - BLEED || b.y + b.height > H - BLEED ? 'bad' : 'warn', 'is outside the safe area, so the cut may clip it');
+        }
+        if (it.type === 'text') {
+          const pt = it.size / PT;
+          if (pt < 5) say('bad', `is ${pt.toFixed(1)} pt: too small to print sharply (keep text 6 pt or more)`);
+          else if (pt < 5.95) say('warn', `is ${pt.toFixed(1)} pt: readable, but 6 pt or more is safer`);
+          // every coloured part of the text, not just its main colour
+          // see-through text reads as its colour mixed with the background
+          const cr = Math.min(...C.runs(it.text, it.color).map((r) => contrast(mix(r.color, layout.bg, C.opacityOf(it)), layout.bg)));
+          if (cr < 4.5) say(cr < 3 ? 'bad' : 'warn', `has low contrast with the background (${cr.toFixed(1)}:1)`);
+        }
+        if (it.type === 'qr') {
+          if (it.size < 15) say('warn', `is ${r1(it.size)} mm: phones read QR codes best at 15 mm or more`);
+          if (it.pad < 1) say('warn', 'needs at least 1 mm of margin around the dots');
+          if (contrast(it.color, it.bg) < 7) say('bad', 'dots need much stronger contrast to scan');
+        }
+      });
+    });
+    colorsUsed().forEach((hex) => {
+      const total = MKCardPdf.cmykOf(layout, hex).reduce((a, b) => a + b, 0);
+      if (total > 300) issues.push({ level: 'warn', msg: `Ink: ${hex} prints at ${total}% total ink; most printers want 300% or less (Card panel)`, sd: side, id: null });
+    });
+    const order = { bad: 0, warn: 1 };
+    issues.sort((a, b) => order[a.level] - order[b.level]);
+    const list = $('#preflight');
+    list.innerHTML = issues.length
+      ? issues.map((x, i) => `<li class="${x.level}" data-i="${i}">${x.level === 'bad' ? '✕' : '!'} ${esc(x.msg)}</li>`).join('')
+      : '<li class="ok">✓ Print check passed: text inside the safe area, 6 pt or larger, readable, QR scannable, colour runs into the bleed.</li>';
+    list.onclick = (e) => {
+      const x = issues[e.target.closest('li')?.dataset.i];
+      if (!x) return;
+      if (x.sd !== side) document.querySelector(`[data-side="${x.sd}"]`).click();
+      sel = x.id ? [x.id] : [];
+      update(true);
+    };
+    return issues;
+  }
+
+  // ---------- files ----------
+  async function printPdf(l = layout, quiet = false) {
+    const { blob, notes } = await MKCardPdf.buildPdf(l, { cropMarks: $('#cropMarks').checked });
+    if (notes.length && !quiet) alert(`Font notes for the print PDF:\n\n${[...new Set(notes)].join('\n')}`);
+    return blob;
+  }
+  // l is a snapshot, so a change made while the PDF builds can't mix into these files
+  async function files(l = C.clone(layout), quiet = false) {
+    return [
+      ['business-card.json', new Blob([JSON.stringify(l, null, 2) + '\n'], { type: 'application/json' })],
+      ['business-card-front.svg', new Blob([C.render(l, 'front')], { type: 'image/svg+xml' })],
+      ['business-card-back.svg', new Blob([C.render(l, 'back')], { type: 'image/svg+xml' })],
+      ['business-card-print.pdf', await printPdf(l, quiet)],
+    ];
+  }
+  const download = (name, blob) => {
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  async function busy(btn, label, job) {
+    const text = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = label;
+    try { await job(); } catch (err) { alert(`Something went wrong: ${err.message}`); } finally { btn.disabled = false; btn.textContent = text; }
+  }
+  function checkBeforeExport() {
+    const bad = preflight().filter((x) => x.level === 'bad');
+    return !bad.length || confirm(`The print check found ${bad.length} problem(s):\n\n${bad.map((x) => '• ' + x.msg).join('\n')}\n\nExport anyway?`);
+  }
+
+  $('#saveBtn').onclick = async () => {
+    if (server) { // saves now instead of waiting for the next change
+      clearTimeout(saveTimer);
+      const t = saveTimer = -1;
+      persist();
+      await busy($('#saveBtn'), 'Saving…', () => (saving = saving.then(() => autoSave(t))));
+      return;
+    }
+    if (!checkBeforeExport()) return;
+    if (!window.showDirectoryPicker) {
+      alert('This browser can\'t write into folders. Use Chrome or Edge, or "Download files" and copy them into assets/brand/.');
+      return;
+    }
+    let dir;
+    try { dir = await showDirectoryPicker({ id: 'mk-card-repo', mode: 'readwrite' }); } catch { return; }
+    let brand = dir;
+    if (dir.name !== 'brand') {
+      try { brand = await (await dir.getDirectoryHandle('assets')).getDirectoryHandle('brand'); }
+      catch { alert('Pick the GameDev-Portfolio folder (or its assets/brand folder).'); return; }
+    }
+    await busy($('#saveBtn'), 'Saving…', async () => {
+      for (const [name, blob] of await files()) {
+        const w = await (await brand.getFileHandle(name, { create: true })).createWritable();
+        await w.write(blob);
+        await w.close();
+      }
+      saved = json();
+      persist();
+    });
+  };
+
+  $('#downloadBtn').onclick = () => {
+    if (!checkBeforeExport()) return;
+    busy($('#downloadBtn'), 'Preparing…', async () => {
+      // browsers drop several downloads fired in the same tick
+      (await files()).forEach(([name, blob], i) => setTimeout(() => download(name, blob), i * 350));
+    });
+  };
+
+  $('#printBtn').onclick = () => {
+    if (!checkBeforeExport()) return;
+    busy($('#printBtn'), 'Building PDF…', async () => download('business-card-print.pdf', await printPdf()));
+  };
+
+  // ---------- start ----------
+  (async () => {
+    let repo = null;
+    try { const r = await fetch('../assets/brand/business-card.json', { cache: 'no-store' }); if (r.ok) repo = await r.json(); } catch {}
+    const base = repo || C.DEFAULT;
+    saved = repo ? JSON.stringify(repo) : '';
+    const draft = localStorage.getItem(DRAFT_KEY);
+    layout = C.clone(draft ? JSON.parse(draft) : base);
+    if (draft && draft !== JSON.stringify(base)) {
+      $('#draftBadge').title = 'You have unsaved changes from last time. Undo to go back to the version in the repo.';
+      past.push(JSON.stringify(base)); // one undo returns to the repo version
+    }
+    try { const r = await fetch('/__card/ping', { cache: 'no-store' }); server = r.ok && (await r.json()).ok === true; } catch {}
+    await C.loadFonts(layout);
+    update(true);
+    persist();
+  })();
+})();
+</script>
+</body>
+</html>

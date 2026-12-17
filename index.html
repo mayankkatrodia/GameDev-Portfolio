@@ -44,7 +44,7 @@
 
   <script>document.documentElement.classList.add('js')</script>
   <!-- Components first, then Tailwind utilities, so utilities like lg:hidden can override them -->
-  <link rel="stylesheet" href="styles.css?v=glass20" />
+  <link rel="stylesheet" href="styles.css?v=card1" />
   <link rel="stylesheet" href="assets/utilities.css?v=2026-12-17v">
   <script defer src="assets/liquid-glass.js?v=glass18"></script>
 </head>
@@ -771,43 +771,15 @@
 
   <!-- ==================== PRINT-READY BUSINESS CARD (only shown when printing the card) ==================== -->
   <!-- 3.5 × 2 in trim + 3 mm bleed per side. Page 1 = front, page 2 = back. -->
+  <!-- Filled by main.js with the card's print SVGs (design: assets/brand/business-card.json, edit in tools/card-editor.html) -->
   <div id="printCard" aria-hidden="true">
-    <div class="pc-page pc-front">
-      <div class="pc-stripe"></div>
-      <div class="pc-safe">
-        <div class="pc-row">
-          <span data-mk-logo data-fg="#FAFAFA" data-accent="#FF4D00" class="pc-logo" aria-hidden="true"></span>
-          <span class="pc-mono pc-accent">RAJKOT, INDIA</span>
-        </div>
-        <div>
-          <p class="pc-name">Mayank Katrodia</p>
-          <p class="pc-role">Game Developer</p>
-          <p class="pc-mono pc-dim">Unreal Engine 5 &middot; Unity &middot; 7+ yrs &middot; 40+ shipped titles</p>
-        </div>
-        <p class="pc-mono pc-dim">Building original games: The Seed &middot; Tidy Up</p>
-      </div>
-    </div>
-
-    <div class="pc-page pc-back">
-      <div class="pc-stripe"></div>
-      <div class="pc-safe pc-back-grid">
-        <dl class="pc-contacts">
-          <div><dt>Phone / WhatsApp</dt><dd>+91 99094 00874</dd></div>
-          <div><dt>Email</dt><dd>mayankkatrodia@gmail.com</dd></div>
-          <div><dt>Portfolio</dt><dd>mayankkatrodia.github.io/GameDev-Portfolio</dd></div>
-          <div><dt>GitHub</dt><dd>github.com/mayankkatrodia</dd></div>
-          <div><dt>LinkedIn</dt><dd>in/mayank-katrodia-193161a7</dd></div>
-        </dl>
-        <div class="pc-qr-wrap">
-          <div id="printCardQr" class="pc-qr"></div>
-          <p class="pc-mono pc-accent">SCAN · PORTFOLIO</p>
-        </div>
-      </div>
-    </div>
+    <div class="pc-page"></div>
+    <div class="pc-page"></div>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
   <script src="assets/brand/mk-logo.js?v=2026-12-17v" defer></script>
-  <script src="main.js?v=glass19" defer></script>
+  <script src="assets/brand/business-card.js?v=card8" defer></script>
+  <script src="main.js?v=card1" defer></script>
 </body>
 </html>

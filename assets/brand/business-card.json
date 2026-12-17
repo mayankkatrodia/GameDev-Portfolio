@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "bg": "#0B0B0E",
+  "cmyk": {
+    "#0b0b0e": [
+      60,
+      40,
+      40,
+      100
+    ],
+    "#ff4d00": [
+      0,
+      75,
+      100,
+      0
+    ],
+    "#fafafa": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "#b8b8c0": [
+      3,
+      2,
+      0,
+      30
+    ],
+    "#000000": [
+      0,
+      0,
+      0,
+      100
+    ],
+    "#ffffff": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "front": [
+    {
+      "id": "pattern-mxrigg8ioy2",
+      "type": "pattern",
+      "kind": "dots",
+      "x": -1.4,
+      "y": -1.5,
+      "w": 94.9,
+      "h": 56.7,
+      "gap": 2.5,
+      "size": 0.35,
+      "color": "#2A2A32",
+      "opacity": 0.5
+    },
+    {
+      "id": "stripe",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 5,
+      "h": 56.8,
+      "color": "#FF4D00"
+    },
+    {
+      "id": "logo",
+      "type": "logo",
+      "x": 9,
+      "y": 6.5,
+      "h": 9,
+      "fg": "#FAFAFA",
+      "accent": "#FF4D00"
+    },
+    {
+      "id": "location",
+      "type": "text",
+      "x": 88.4,
+      "y": 11.7,
+      "text": "RAJKOT, INDIA",
+      "font": "Geist Mono",
+      "weight": 400,
+      "italic": false,
+      "size": 2.117,
+      "color": "#FF4D00",
+      "align": "end",
+      "tracking": 0.06
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "x": 9,
+      "y": 30,
+      "text": "Mayank Katrodia[orange].[/]",
+      "font": "Bricolage Grotesque",
+      "weight": 800,
+      "italic": false,
+      "size": 4.94,
+      "color": "#FAFAFA",
+      "align": "start",
+      "tracking": -0.03,
+      "opsz": 96
+    },
+    {
+      "id": "role",
+      "type": "text",
+      "x": 9.111,
+      "y": 34.84,
+      "text": "Game [orange]&[/] AI Developer",
+      "font": "Instrument Serif",
+      "weight": 500,
+      "italic": true,
+      "size": 3.528,
+      "color": "#FAFAFA",
+      "align": "start",
+      "tracking": 0
+    },
+    {
+      "id": "skills",
+      "type": "text",
+      "x": 9.111,
+      "y": 48.2,
+      "text": "Unreal Engine 5 · Unity · 7+ yrs",
+      "font": "Geist Mono",
+      "weight": 400,
+      "italic": false,
+      "size": 2.117,
+      "color": "#B8B8C0",
+      "align": "start",
+      "tracking": 0.06
+    }
+  ],
+  "back": [
+    {
+      "id": "stripe-b",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 5,
+      "h": 56.8,
+      "color": "#FF4D00"
+    },
+    {
+      "id": "phone-label",
+      "type": "text",
+      "x": 9,
+      "y": 12.1,
+      "text": "PHONE / WHATSAPP",
+      "font": "Geist Mono",
+      "weight": 400,
+      "italic": false,
+      "size": 1.764,
+      "color": "#FF4D00",
+      "align": "start",
+      "tracking": 0.06,
+      "group": "group-mxri8xbs8xt"
+    },
+    {
+      "id": "phone",
+      "type": "text",
+      "x": 9,
+      "y": 14.8,
+      "text": "+91 99094 00874",
+      "font": "Geist Mono",
+      "weight": 400,
+      "italic": false,
+      "size": 2.117,
+      "color": "#FAFAFA",
+      "align": "start",
+      "tracking": 0.06,
+      "group": "group-mxri8xbs8xt"
+    },
+    {
+      "id": "email-label",
+      "type": "text",
+      "x": 9,
+      "y": 19.5,
+      "text": "EMAIL",
+      "font": "Geist Mono",
+      "weight": 400,
+      "italic": false,
+      "size": 1.764,
+      "color": "#FF4D00",
+      "align": "start",
+      "tracking": 0.06,
+      "group": "group-mxri8vl20rj"
+    },
+    {
+      "id": "email",
+      "type": "text",
+      "x": 9,
+      "y": 22.2,
+      "text": "mayankkatrodia@gmail.com",
+      "font": "Geist Mono",
+      "weight": 400,
+      "italic": false,
+      "size": 2.117,
+      "color": "#FAFAFA",
+      "align": "start",
+      "tracking": 0.06,
+      "group": "group-mxri8vl20rj"
+    },
+    {
+      "id": "web-label",
+      "type": "text",
+      "x": 9,
+      "y": 41.7,
+      "text": "PORTFOLIO",
+      "font": "Geist Mono",
+      "weight": 400,
+      "italic": false,
+      "size": 1.764,
+      "color": "#FF4D00",
+      "align": "start",
+      "tracking": 0.06,
+      "group": "group-mxri8n8p5xn"
+    },
+    {
+      "id": "web",
+      "type": "text",
+      "x": 9,
+      "y": 44.4,
+      "text": "mayankkatrodia.github.io/GameDev-Portfolio",
+      "font": "Geist Mono",
+      "weight": 400,
+      "italic": false,
+      "size": 2.117,
+      "color": "#FAFAFA",
+      "align": "start",
+      "tracking": 0.06,
+      "group": "group-mxri8n8p5xn"
+    },
+    {
+      "id": "github-label",
+      "type": "text",
+      "x": 9,
+      "y": 26.76,
+      "text": "GITHUB",
+      "font": "Geist Mono",
+      "weight": 400,
+      "italic": false,
+      "size": 1.764,
+      "color": "#FF4D00",
+      "align": "start",
+      "tracking": 0.06,
+      "group": "group-mxri8qjg62m"
+    },
+    {
+      "id": "github",
+      "type": "text",
+      "x": 9,
+      "y": 29.46,
+      "text": "github.com/mayankkatrodia",
+      "font": "Geist Mono",
+      "weight": 400,
+      "italic": false,
+      "size": 2.117,
+      "color": "#FAFAFA",
+      "align": "start",
+      "tracking": 0.06,
+      "group": "group-mxri8qjg62m"
+    },
+    {
+      "id": "linkedin-label",
+      "type": "text",
+      "x": 9,
+      "y": 34.343,
+      "text": "LINKEDIN",
+      "font": "Geist Mono",
+      "weight": 400,
+      "italic": false,
+      "size": 1.764,
+      "color": "#FF4D00",
+      "align": "start",
+      "tracking": 0.06,
+      "group": "group-mxri8t3dsmr"
+    },
+    {
+      "id": "linkedin",
+      "type": "text",
+      "x": 9,
+      "y": 37.043,
+      "text": "in/mayank-katrodia-193161a7",
+      "font": "Geist Mono",
+      "weight": 400,
+      "italic": false,
+      "size": 2.117,
+      "color": "#FAFAFA",
+      "align": "start",
+      "tracking": 0.06,
+      "group": "group-mxri8t3dsmr"
+    },
+    {
+      "id": "qr",
+      "type": "qr",
+      "x": 72.4,
+      "y": 17,
+      "size": 16,
+      "pad": 1.3,
+      "data": "https://mayankkatrodia.github.io/GameDev-Portfolio/",
+      "color": "#FAFAFA",
+      "bg": "#000000"
+    },
+    {
+      "id": "qr-label",
+      "type": "text",
+      "x": 80.4,
+      "y": 35.913,
+      "text": "SCAN",
+      "font": "Geist Mono",
+      "weight": 400,
+      "italic": false,
+      "size": 2.117,
+      "color": "#FF4D00",
+      "align": "middle",
+      "tracking": 0.06
+    },
+    {
+      "id": "svg-mxri8625",
+      "type": "svg",
+      "name": "pasted",
+      "x": 71.8,
+      "y": 16.4,
+      "w": 17.2,
+      "h": 17.2,
+      "vb": [
+        173.569,
+        173.568,
+        204.193,
+        204.194
+      ],
+      "paths": [
+        {
+          "d": "M173.569 206.749L173.569 175.665C173.569 174.507 174.508 173.568 175.666 173.568L206.749 173.568L206.749 177.762L177.762 177.762L177.762 206.749L173.569 206.749ZM344.582 173.568L375.666 173.568C376.824 173.568 377.762 174.507 377.762 175.665L377.762 206.749L373.569 206.749L373.569 177.762L344.582 177.762L344.582 173.568ZM377.762 344.581L377.762 375.665C377.762 376.823 376.824 377.762 375.666 377.762L344.582 377.762L344.582 373.568L373.569 373.568L373.569 344.581L377.762 344.581ZM206.749 377.762L175.666 377.762C174.508 377.762 173.569 376.823 173.569 375.665L173.569 344.581L177.762 344.581L177.762 373.568L206.749 373.568L206.749 377.762Z",
+          "fill": "#FF4D00",
+          "rule": "evenodd"
+        }
+      ]
+    }
+  ]
+}
