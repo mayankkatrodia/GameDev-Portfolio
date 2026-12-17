@@ -1194,8 +1194,13 @@ html[data-theme="mono"] .hero-blob { background: conic-gradient(from 200deg, rgb
               linear-gradient(165deg,#ffffff19,transparent 60%,#ffffff12),var(--liquid-color);
 }
 
-.flowing:not(.clip-label):not(.clip-play)::before {
-  clip-path: none;
+/* The tint stays on the synchronous outline while the blur mask decodes. */
+.flowing:not(.clip-label):not(.clip-play)::after {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  z-index: -2;
+  pointer-events: none;
   mask: var(--lens-mask) center / 100% 100% no-repeat;
   -webkit-backdrop-filter: blur(13px) saturate(1.65);
   backdrop-filter: blur(13px) saturate(1.65);
