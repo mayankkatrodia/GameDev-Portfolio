@@ -201,7 +201,7 @@
       stack: ['HeyGen API', 'D-ID API', 'REST APIs', 'Unity', 'JavaScript', 'Blender'],
       landscape: true,
       media: [
-        { src: 'assets/work/avatar.webp', preview: 'assets/work/avatar-idle.gif', video: 'assets/work/avatar.mp4?v=2', caption: 'AI avatar listening between responses' },
+        { src: 'assets/work/avatar.webp', preview: 'assets/work/avatar-idle.webp', video: 'assets/work/avatar.mp4?v=2', caption: 'AI avatar listening between responses' },
         { src: 'assets/work/chat.webp', caption: 'Video call interface and controls' },
       ],
     },
@@ -460,7 +460,7 @@
       dot.className =
         i === idx
           ? 'indie-dot-btn w-5 h-1.5 bg-accent transition-all'
-          : 'indie-dot-btn w-2 h-1.5 bg-pure/35 hover:bg-pure/70 transition-all';
+          : 'indie-dot-btn w-2 h-1.5 bg-pure opacity-40 hover:opacity-80 transition-all';
     });
   }
 
@@ -582,7 +582,7 @@
                               type="button"
                               onclick="event.stopPropagation(); goToIndieSlide('${item.id}', ${idx})"
                               aria-label="Go to slide ${idx + 1}"
-                              class="indie-dot-btn ${idx === 0 ? 'w-5 h-1.5 bg-accent' : 'w-2 h-1.5 bg-pure/35 hover:bg-pure/70'} transition-all"
+                              class="indie-dot-btn ${idx === 0 ? 'w-5 h-1.5 bg-accent' : 'w-2 h-1.5 bg-pure opacity-40 hover:opacity-80'} transition-all"
                             ></button>
                           `
                           )
@@ -999,12 +999,13 @@
   let filteredCommands = [];
 
   const commands = [
-    { group: 'NAVIGATE', label: '01. Selected Projects', hint: '#work', action: () => scrollToSection('#work') },
-    { group: 'NAVIGATE', label: '★ My Games (Original IP)', hint: 'GAMES', action: () => openIndieTab() },
-    { group: 'NAVIGATE', label: '02. Engine Lab (Seed Swarm, Tidy Placement)', hint: '#sandbox', action: () => scrollToSection('#sandbox') },
-    { group: 'NAVIGATE', label: '03. Experience Timeline', hint: '#experience', action: () => scrollToSection('#experience') },
-    { group: 'NAVIGATE', label: '04. Education & Certification', hint: '#credentials', action: () => scrollToSection('#credentials') },
-    { group: 'NAVIGATE', label: '05. Contact & Resume', hint: '#contact', action: () => scrollToSection('#contact') },
+    { group: 'NAVIGATE', label: '02. Game & AI Solutions (Hire for a project)', hint: '#solutions', action: () => scrollToSection('#solutions') },
+    { group: 'NAVIGATE', label: '03. Selected Projects', hint: '#work', action: () => scrollToSection('#work') },
+    { group: 'NAVIGATE', label: '01. ★ My Games (Original IP)', hint: 'GAMES', action: () => openIndieTab() },
+    { group: 'NAVIGATE', label: '04. Engine Lab (Seed Swarm, Tidy Placement)', hint: '#sandbox', action: () => scrollToSection('#sandbox') },
+    { group: 'NAVIGATE', label: '05. Experience Timeline', hint: '#experience', action: () => scrollToSection('#experience') },
+    { group: 'NAVIGATE', label: '06. Education & Certification', hint: '#credentials', action: () => scrollToSection('#credentials') },
+    { group: 'NAVIGATE', label: '07. Contact & Résumé', hint: '#contact', action: () => scrollToSection('#contact') },
     ...projects.map((p) => ({
       group: 'CASE STUDY',
       label: `${p.index}. ${p.title}`,
@@ -1047,7 +1048,7 @@
         <button
           type="button"
           data-cmd-idx="${i}"
-          class="cmd-item w-full px-4 py-3 flex items-center justify-between gap-4 text-left transition-colors ${i === cmdActiveIndex ? 'bg-surfaceElevated text-pure' : 'text-chalk hover:bg-surfaceElevated/60'
+          class="cmd-item w-full px-4 py-3 flex items-center justify-between gap-4 text-left transition-colors ${i === cmdActiveIndex ? 'bg-surfaceElevated text-pure' : 'text-chalk hover:bg-surfaceElevated'
           }"
         >
           <div class="flex items-center gap-3 min-w-0">
@@ -1695,6 +1696,12 @@ ${body}
     });
   });
 
+  // Links like "Discuss a project" pre-fill the form subject (only if the visitor hasn't typed one).
+  document.querySelectorAll('a[data-subject]').forEach((a) => a.addEventListener('click', () => {
+    const field = document.getElementById('senderSubject');
+    if (field && !field.value.trim()) field.value = a.dataset.subject;
+  }));
+
   // Mailto Contact Form
   document.getElementById('contactForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -1723,7 +1730,7 @@ ${body}
   // Scroll Progress + Active Nav Highlight
   const scrollProgressEl = document.getElementById('scrollProgress');
   const navLinks = document.querySelectorAll('.nav-link');
-  const sections = ['games', 'work', 'sandbox', 'experience', 'credentials', 'contact']
+  const sections = ['games', 'solutions', 'work', 'sandbox', 'experience', 'credentials', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
