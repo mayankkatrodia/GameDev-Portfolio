@@ -1,6 +1,6 @@
 /* ==========================================================================
    MAYANK KATRODIA — GAME DEVELOPER PORTFOLIO
-   Main Interactive Engine: 3D Viewport, Physics & Pooling Lab, Case Studies & HUD
+   Main Interactive Engine: 3D Viewport, Game Mechanics Lab, Case Studies & HUD
    ========================================================================== */
 
 (() => {
@@ -130,146 +130,103 @@
   // ==================== 2. PROJECTS DATA & ANIMATED BLUEPRINTS ====================
   const projects = [
     {
-      id: 1,
-      index: '01',
-      category: 'UNREAL ENGINE 5',
-      filters: ['UNREAL ENGINE 5'],
-      title: 'Real-Time Multiplayer Chat & Voice System',
-      role: 'Senior Game Developer • JHK Infotech & Metaverse Development',
-      shortDesc: 'Live player messaging, emoji, voice audio, and rich text tags engineered in Unreal Engine 5 using C++ networking foundations and modular Blueprints.',
-      metrics: [
-        { label: 'Engine', value: 'UE5 C++ / BP' },
-        { label: 'Channels', value: 'Text + Voice' },
-        { label: 'Architecture', value: 'Real-Time Sync' },
-      ],
-      highlights: [
-        'Architected real-time text messaging, emoji rendering, and rich text tags between live connected players.',
-        'Integrated low-latency live voice audio streaming inside Unreal Engine 5 multiplayer sessions.',
-        'Combined C++ networking foundations with modular Blueprints for rapid UI and gameplay integration.',
-      ],
-      stack: ['Unreal Engine 5', 'C++', 'Blueprints', 'Multiplayer Networking', 'Voice & Audio'],
-      svg: `<svg viewBox="0 0 280 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <line x1="20" y1="50" x2="260" y2="50" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 3"/>
-        <circle cx="52" cy="50" r="18" stroke="rgba(255,255,255,0.38)" stroke-width="1"/>
-        <circle cx="52" cy="50" r="9" stroke="var(--accent)" stroke-opacity="0.7" stroke-width="1" class="svg-pulse"/>
-        <circle cx="52" cy="50" r="3" fill="#FAFAFA"/>
-        <circle cx="228" cy="50" r="18" stroke="rgba(255,255,255,0.38)" stroke-width="1"/>
-        <circle cx="228" cy="50" r="9" stroke="var(--accent)" stroke-opacity="0.7" stroke-width="1" class="svg-pulse"/>
-        <circle cx="228" cy="50" r="3" fill="#FAFAFA"/>
-        <path d="M78 50 L92 32 L104 66 L118 22 L134 78 L148 26 L162 64 L176 34 L190 56 L202 50" stroke="#FAFAFA" stroke-width="1.3" stroke-opacity="0.9"/>
-        <path d="M78 50 L202 50" stroke="var(--accent)" stroke-width="1" class="svg-flow"/>
-      </svg>`,
-    },
-    {
       id: 2,
-      index: '02',
+      index: '01',
       category: 'UNREAL ENGINE 5 // AI',
       filters: ['UNREAL ENGINE 5', 'AI & WEB'],
-      title: 'UE5 Car Showroom & AI-NPC Mobile App',
-      role: 'Senior Game Developer • JHK Infotech & Metaverse Development',
-      shortDesc: 'Interactive luxury car showcase mobile app featuring real-time 3D vehicle inspection, appointment booking, live staff chat, and context-aware AI NPC conversations via Convai.',
+      title: '3D Vehicle Showroom with AI Assistance',
+      role: 'Senior Game Developer • JHK Infotech in collaboration with Metaverse Development',
+      shortDesc: 'I developed a mobile showroom in Unreal Engine 5 where customers can inspect vehicles, speak with an AI assistant and schedule appointments.',
       metrics: [
         { label: 'Platform', value: 'UE5 Mobile' },
         { label: 'AI Engine', value: 'Convai NPC' },
-        { label: 'Comms', value: 'Live Staff Chat' },
+        { label: 'Communication', value: 'Live Staff Chat' },
       ],
       highlights: [
-        'Built real-time 3D luxury car showcases optimized for smooth mobile rendering in Unreal Engine 5.',
-        'Integrated the Convai AI plugin for natural, context-aware AI NPC conversations.',
-        'Engineered appointment booking workflows and live staff chat directly within the mobile application.',
+        'Optimized real-time 3D vehicle rendering for mobile devices.',
+        'Integrated Convai so virtual assistants could respond to questions in the context of the conversation.',
+        'Built appointment scheduling and live chat so customers could contact showroom staff directly.',
       ],
       stack: ['Unreal Engine 5', 'Blueprints', 'C++', 'Convai AI Plugin', 'Mobile Builds'],
-      svg: `<svg viewBox="0 0 280 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="140,12 216,50 140,88 64,50" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
-        <polygon points="140,24 190,50 140,76 90,50" stroke="#FAFAFA" stroke-width="1.1" stroke-opacity="0.8"/>
-        <line x1="140" y1="12" x2="140" y2="88" stroke="rgba(255,255,255,0.14)" stroke-dasharray="2 2"/>
-        <line x1="64" y1="50" x2="216" y2="50" stroke="rgba(255,255,255,0.14)" stroke-dasharray="2 2"/>
-        <circle cx="140" cy="50" r="4" fill="var(--accent)" class="svg-pulse"/>
-        <circle cx="216" cy="50" r="3" fill="#FAFAFA"/>
-        <circle cx="64" cy="50" r="3" fill="#FAFAFA"/>
-        <path d="M140 24 L216 50 L140 76" stroke="var(--accent)" stroke-width="1" stroke-opacity="0.7" class="svg-flow"/>
-      </svg>`,
+      landscape: true,
+      media: [
+        { src: 'assets/work/showroom.webp', video: 'assets/work/showroom.mp4', caption: 'Orbiting the vehicle in the showroom' },
+        { src: 'assets/work/cockpit.webp', caption: 'Interior view from the passenger side' },
+      ],
     },
     {
       id: 3,
-      index: '03',
+      index: '02',
       category: 'UNITY // TOOLING',
       filters: ['UNITY'],
-      title: 'Multi-Client Unity Build Pipeline',
-      role: 'Senior Game Developer • JHK Infotech & Metaverse Development',
-      shortDesc: 'Custom Unity Editor extension producing separate, fully configured builds per client from a single unified project, removing duplicate codebases and accelerating releases.',
+      title: 'Chillin Cheetah — 3D Viewer & Client Build Tool',
+      role: 'Senior Game Developer • JHK Infotech in collaboration with Metaverse Development',
+      shortDesc: 'Chillin Cheetah lets visitors browse product categories and inspect 3D models. I built a Unity Editor tool that generates a branded version of the viewer for each client.',
       metrics: [
-        { label: 'Codebase', value: 'Single Source' },
-        { label: 'Output', value: 'Multi-Client' },
+        { label: 'Codebase', value: 'Shared project' },
+        { label: 'Output', value: 'Branded builds' },
         { label: 'Tooling', value: 'C# Editor API' },
       ],
       highlights: [
-        'Engineered a custom Unity Editor extension producing separate, fully configured client builds from one unified project.',
-        'Eliminated duplicate codebases, reducing maintenance overhead and accelerating release cycles.',
-        'Built with clean C# Editor APIs and automated asset/configuration switching.',
+        'Created client profiles that define the color palette, typography and imagery for each build.',
+        'Kept the viewer in a single Unity project so clients share the same codebase.',
+        'Used the Unity Editor API in C# to apply the selected profile and switch assets during export.',
       ],
       stack: ['Unity', 'C#', 'Custom Editor Tooling', 'Build Automation'],
-      svg: `<svg viewBox="0 0 280 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="30" y="36" width="28" height="28" stroke="#FAFAFA" stroke-width="1.3"/>
-        <rect x="38" y="44" width="12" height="12" fill="var(--accent)" class="svg-pulse"/>
-        <line x1="58" y1="50" x2="122" y2="50" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/>
-        <path d="M122 50 L166 22 H214 M122 50 H214 M122 50 L166 78 H214" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
-        <path d="M122 50 L166 22 H214 M122 50 L166 78 H214" stroke="var(--accent)" stroke-width="1" class="svg-flow"/>
-        <rect x="214" y="14" width="16" height="16" stroke="#FAFAFA" stroke-width="1.1"/>
-        <rect x="214" y="42" width="16" height="16" stroke="var(--accent)" stroke-width="1.2"/>
-        <rect x="214" y="70" width="16" height="16" stroke="#FAFAFA" stroke-width="1.1"/>
-      </svg>`,
+      landscape: true,
+      media: [
+        { src: 'assets/work/cheetah.webp', video: 'assets/work/cheetah.mp4', caption: 'Exploring the 3D showroom' },
+        { src: 'assets/work/catalog.webp', video: 'assets/work/catalog.mp4', caption: 'Browsing the product catalog by type' },
+        { src: 'assets/work/display.webp', caption: 'Category display inside the viewer' },
+      ],
     },
     {
       id: 4,
-      index: '04',
+      index: '03',
       category: 'AI & WEB // UNITY',
       filters: ['AI & WEB', 'UNITY'],
-      title: 'AI Chatbot & 3D Product Showcase Web Apps',
-      role: 'Senior Game Developer • JHK Infotech & Metaverse Development',
-      shortDesc: 'Real-time AI avatar chatbot web app integrating Heygen & D-ID APIs alongside a Unity 3D product showcase web app with optimized asset loading and full billing flow.',
+      title: 'Live AI Video Chat & 3D Product Showcase',
+      role: 'Senior Game Developer • JHK Infotech in collaboration with Metaverse Development',
+      shortDesc: 'I built a live video chat application with an AI avatar and a separate Unity application for exploring and purchasing products in 3D.',
       metrics: [
-        { label: 'AI APIs', value: 'Heygen & D-ID' },
-        { label: 'Blocker SLA', value: '2–4 Hours' },
-        { label: 'Commerce', value: '3D + Billing' },
+        { label: 'AI APIs', value: 'HeyGen & D-ID' },
+        { label: 'Issue resolution', value: '2–4 Hours' },
+        { label: 'Commerce', value: '3D catalog and billing' },
       ],
       highlights: [
-        'Integrated Heygen and D-ID REST APIs to deliver an interactive real-time AI avatar chatbot web app.',
-        'Developed a Unity 3D product showcase web application with optimized asset loading and complete billing flow.',
-        'Resolved third-party API and plugin integration blockers within 2–4 hours.',
+        'Integrated the HeyGen and D-ID REST APIs to support real-time conversations with AI avatars.',
+        'Optimized asset loading and implemented the billing workflow for the Unity product viewer.',
+        'Resolved third-party API and plugin integration issues within two to four hours.',
       ],
-      stack: ['Heygen API', 'D-ID API', 'REST APIs', 'Unity', 'JavaScript', 'Blender'],
-      svg: `<svg viewBox="0 0 280 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="84" cy="50" r="26" stroke="rgba(255,255,255,0.3)" stroke-dasharray="4 3"/>
-        <circle cx="196" cy="50" r="26" stroke="rgba(255,255,255,0.3)" stroke-dasharray="4 3"/>
-        <rect x="122" y="32" width="36" height="36" stroke="#FAFAFA" stroke-width="1.2"/>
-        <rect x="135" y="45" width="10" height="10" fill="var(--accent)" class="svg-pulse"/>
-        <circle cx="84" cy="50" r="3.5" fill="#FAFAFA"/>
-        <circle cx="196" cy="50" r="3.5" fill="#FAFAFA"/>
-        <line x1="88" y1="50" x2="122" y2="50" stroke="var(--accent)" stroke-width="1.1" class="svg-flow"/>
-        <line x1="158" y1="50" x2="192" y2="50" stroke="var(--accent)" stroke-width="1.1" class="svg-flow"/>
-      </svg>`,
+      stack: ['HeyGen API', 'D-ID API', 'REST APIs', 'Unity', 'JavaScript', 'Blender'],
+      landscape: true,
+      media: [
+        { src: 'assets/work/avatar.webp', preview: 'assets/work/avatar-idle.gif', video: 'assets/work/avatar.mp4?v=2', caption: 'AI avatar listening between responses' },
+        { src: 'assets/work/chat.webp', caption: 'Video call interface and controls' },
+      ],
     },
     {
       id: 5,
-      index: '05',
+      index: '04',
       category: 'UNITY // MOBILE',
       filters: ['UNITY'],
-      title: '40+ Hyper-Casual Titles at ZHAKAAS GAMES',
+      title: 'Mobile Game Development at ZHAKAAS GAMES',
       role: 'Senior Game Developer • BooBoo Games / ZHAKAAS GAMES LLP',
-      shortDesc: 'Shipped 40+ titles to Google Play & App Store across racing, puzzle, slicing, mesh deformation and physics genres, including Pendulum Rush, Ragdoll Escape, Wood Runner and Cop Chase. Footage below: Fix My Tattoo 3D, What The Slice, Wake Me Up, Super Jump.',
+      shortDesc: 'I shipped more than 40 Unity games on Google Play and the App Store, including Pendulum Rush, Ragdoll Escape, Wood Runner and Cop Chase.',
       metrics: [
         { label: 'Shipped', value: '40+ Titles' },
-        { label: 'Metric Lift', value: '+30% Perf' },
-        { label: 'Stores', value: 'iOS & Android' },
+        { label: 'Engine', value: 'Unity' },
+        { label: 'Platforms', value: 'iOS & Android' },
       ],
       highlights: [
-        'Shipped 40+ hyper-casual Unity titles to Google Play and the App Store.',
-        'Programmed gameplay across racing, puzzle, action, mesh deformation, and physics destruction genres, growing title performance metrics by 30% through rapid prototyping.',
-        'Built mechanics shown in the footage: tattoo removal with laser, ointment and spray tools; knife slicing with per-piece percentage scoring; draw-a-shape physics puzzles.',
-        'Led a team of 3D artists and animators to deliver optimized models and animation.',
+        'I used newer Unity features to refine the logic gates that control gameplay across racing, action and puzzle titles. I estimate these changes improved overall game quality by 60%.',
+        'Reduced Android build sizes and integrated Google Play Asset Delivery to manage game assets across releases. These changes made the build and release workflow faster and more reliable.',
+        'Implemented real-time mesh deformation and physics-based destruction for mobile devices.',
+        'Built interactive tattoo removal tools, a slicing mechanic that scores each piece by percentage and physics puzzles where players draw shapes.',
+        'Led a team of 3D artists and animators in optimizing assets for mobile devices.',
+        'For a choice-driven life simulation game, I guided the animation workflow and worked directly with the animator to refine character movement. I estimate that these revisions improved animation quality by 30%.',
       ],
-      stack: ['Unity', 'C#', 'Physics', 'Mobile Optimization', 'Blender', 'Affinity Designer'],
+      stack: ['Unity', 'C#', 'Physics', 'Mobile Optimization', 'Google Play Asset Delivery', 'Blender', 'Affinity Designer'],
       media: [
         { video: 'assets/work/fix-my-tattoo.mp4', src: 'assets/work/fix-my-tattoo.webp', caption: 'Fix My Tattoo 3D — laser removal tool' },
         { video: 'assets/work/what-the-slice-fruits.mp4', src: 'assets/work/what-the-slice-fruits.webp', caption: 'What The Slice — slice, blend, serve' },
@@ -292,21 +249,21 @@
     },
     {
       id: 6,
-      index: '06',
+      index: '05',
       category: 'UNITY // PERSONAL',
       filters: ['UNITY'],
-      title: 'Shaky Ballz — Solo Mobile Release',
-      role: 'Solo Developer • Personal project, published as 9Dreamz Games (2019)',
-      shortDesc: 'A Unity mobile game I designed, programmed and published on my own: keep a row of balls rolling down lanes that break apart beneath them, level after level.',
+      title: 'Shaky Ballz — Independent Mobile Game',
+      role: 'Solo Developer • 9Dreamz Games • 2019',
+      shortDesc: 'I designed, programmed and published this Unity game under my own label, 9Dreamz Games. Players guide several balls along parallel lanes as the track breaks apart.',
       metrics: [
         { label: 'Team', value: 'Solo' },
         { label: 'Store', value: 'Google Play' },
         { label: 'Year', value: '2019' },
       ],
       highlights: [
-        'Built the whole game alone: gameplay, level progression, and the full UI flow (menu, fail, revive, level complete).',
-        'Added rewarded-video revive and a "No Ads" option, plus rate, share and leaderboard buttons.',
-        'Took it from first prototype to a public Google Play release under my own label, 9Dreamz Games.',
+        'Developed the core gameplay, level progression and interface, including menus, retries and level completion screens.',
+        'Implemented rewarded video ads that let players continue a run, an ad removal option and controls for ratings, sharing and leaderboards.',
+        'Managed development from the initial prototype through publication on Google Play.',
       ],
       stack: ['Unity', 'C#', 'Mobile Ads', 'Google Play'],
       media: [
@@ -321,6 +278,31 @@
         <circle cx="154" cy="68" r="6" fill="#FAFAFA"/><circle cx="184" cy="68" r="6" fill="var(--accent)" class="svg-pulse"/>
       </svg>`,
     },
+    {
+      id: 7,
+      index: '06',
+      category: 'UNITY // AUTOMOTIVE',
+      filters: ['UNITY'],
+      title: 'Toyota — 3D Vehicle Configurator',
+      role: 'Senior Game Developer • JHK Infotech in collaboration with Metaverse Development',
+      shortDesc: 'I took over an existing Unity configurator from another developer, redesigned the interface and improved how customers inspect Toyota vehicles and compare models.',
+      metrics: [
+        { label: 'Engine', value: 'Unity' },
+        { label: 'View', value: '3D exterior' },
+        { label: 'Selection', value: 'Model & trim' },
+      ],
+      highlights: [
+        'Redesigned the full user interface and reworked the underlying code for vehicle inspection and model selection.',
+        'Improved the 3D exterior view and the model selector so customers could review trim specifications and pricing alongside the vehicle.',
+        'Vehicle customization remained unfinished as project requirements changed.',
+      ],
+      stack: ['Unity', '3D Visualization', 'UI'],
+      landscape: true,
+      media: [
+        { src: 'assets/work/toyota.webp', video: 'assets/work/toyota.mp4', caption: 'Exterior walkthrough in the 3D studio' },
+        { src: 'assets/work/models.webp', caption: 'Toyota model and trim selector in Unity' },
+      ],
+    },
   ];
 
   // ==================== 2B. INDIE PROJECTS SHOWCASE (EASY TO EDIT) ====================
@@ -330,6 +312,7 @@
   const indieProjects = [
     {
       id: 'indie-01',
+      demo: 'labSeed', demoLabel: 'Try the seed swarm',
       workingTitle: true,
       index: 'GAME // 01',
       title: 'The Seed: Planet Destroyer',
@@ -337,26 +320,28 @@
       status: 'ALPHA — PLANETS 1–100 BUILT',
       year: '2026',
       pitch:
-        'Plant living seeds on a planet, press Play, and watch them breed, evolve and eat it layer by layer — triangles, squares, pentagons, hexagons — down to the core. Every planet you finish keeps paying while you play the next.',
+        'Choose a mix of seeds and plant them on a planet. As the swarm reproduces and evolves, it breaks through successive layers to reach the core. Each planet you conquer continues to generate income as you explore the next.',
       facts: [
-        { label: 'Genre', value: 'Incremental + living simulation' },
+        { label: 'Genre', value: 'Incremental simulation' },
         { label: 'Platform', value: 'Steam — Windows & Steam Deck' },
-        { label: 'Tech', value: 'Own engine: Odin, SDL3, wgpu' },
+        { label: 'Tech', value: 'Custom engine (Odin, SDL3, wgpu)' },
         { label: 'Stage', value: 'Alpha — planets 1–100 built' },
-        { label: 'Length', value: '4–6 h main game + post-game 101–1000' },
-        { label: 'Price', value: '$2.99–4.99 (planned)' },
+        { label: 'Length', value: '4–6 hours, plus planets 101–1,000 after the main game' },
+        { label: 'Price', value: '$2.99–$4.99 (planned)' },
       ],
-      loop: ['Build a seed loadout', 'Plant & press Play', 'Seeds breed and break layers', 'Crack the core & earn', 'Evolve seeds, next planet'],
+      loop: ['Select seeds', 'Plant the swarm', 'Break through layers', 'Capture the core', 'Evolve the next generation'],
       description:
-        'Built without a commercial engine: a deterministic, multithreaded simulation in Odin (30 Hz, up to a million seeds), SDL3 for windowing and input, and wgpu compute and render shaders for the planets. Developed solo with a fully AI-assisted workflow, backed by written design docs, automated tests and performance budgets.',
+        'I built a deterministic, multithreaded simulation in Odin. It updates up to a million seeds 30 times per second. SDL3 manages input and windowing. I use wgpu compute and rendering shaders to generate the planets.',
       highlights: [
-        'Seeds age, spend life on powers, breed (male / female), mutate and evolve; mixing elements sets off reactions such as Steam Burst.',
-        'Meta-progression in place: galaxy map with 100 frontiers, Seed Lab crafting, Factory, Skill Tree, Generators with offline income, and a species Codex.',
-        'Performance measured, not guessed: Steam Deck frames of 7–11 ms against a 22 ms budget, hot-reloadable game code, and saves of a million-seed run in about 83 KB.',
+        'I use unit tests to verify progression timing and automated bot playthroughs to compare how different seed status effects influence planet destruction.',
+        'I can reload code while the simulation runs and compare gameplay before and after a tuning change. Automated checks review code quality and keep the documentation in sync.',
+        'On Steam Deck, I measured frame times of 7–11 ms against a 22 ms budget. A saved simulation with one million seeds occupies about 83 KB.',
+        'Activating an ability shortens a seed’s lifespan. Breeding and mutation change the swarm, while elemental combinations trigger reactions such as Steam Burst.',
+        'Players explore 100 frontiers, craft seeds in the lab, upgrade their factory and collect income while offline.',
       ],
-      tags: ['Odin', 'SDL3', 'wgpu / WGSL', 'Incremental', 'Simulation', 'Steamworks', 'AI-Assisted Workflow'],
+      tags: ['Odin', 'SDL3', 'wgpu / WGSL', 'Incremental', 'Simulation', 'Steamworks', 'AI-assisted development'],
       playUrl: '',
-      videoUrl: '',
+      videoUrl: 'assets/indie/seed.mp4',
       repoUrl: '',
       screenshots: [
         { src: 'assets/indie/project-1-planetlevel.webp', caption: 'Seeds breaking through planet layers toward the core' },
@@ -365,6 +350,7 @@
     },
     {
       id: 'indie-02',
+      demo: 'labTidy', demoLabel: 'Try object placement',
       workingTitle: true,
       index: 'GAME // 02',
       title: 'Tidy Up: Knight Story',
@@ -372,26 +358,26 @@
       status: 'VERTICAL SLICE — HUT LEVEL',
       year: '2026',
       pitch:
-        'A goddess brings her beloved knight back from another timeline, but he has lost his memories. Tidy a forgotten hut, town and castle back to how he remembers them — every restored set returns a little of her power and unlocks a memory of their story.',
+        'A goddess brings a knight back from another timeline, but he no longer remembers her. As you restore the rooms they once knew, each completed set of objects returns some of her power and reveals a memory of their life together.',
       facts: [
         { label: 'Genre', value: 'First-person medieval tidying adventure' },
         { label: 'Platform', value: 'Steam — Windows PC' },
         { label: 'Tech', value: 'Unity 6, URP, C#' },
-        { label: 'Stage', value: 'Vertical slice — Hut playable' },
+        { label: 'Stage', value: 'Playable hut level' },
         { label: 'Levels', value: 'Hut → Town → Castle' },
-        { label: 'Fail state', value: 'None — cozy, no pressure' },
+        { label: 'Fail state', value: 'None' },
       ],
-      loop: ['Enter a messy area', 'Read the clues', 'Pick up objects', 'Place them in their container', 'Complete a set → Goddess Power'],
+      loop: ['Explore the room', 'Follow clues', 'Return objects', 'Complete a set', 'Unlock a memory'],
       description:
-        'Designed for a crowded genre by answering the common complaints about other tidy games: clear clues on every object, ghost previews when placing, a finder for lost items, and no fail state. The tidy rules and authoring tools are built as reusable Unity packages for future tidy-up games. Art: licensed Asset Store packs (Hivemind, Leartes Studios), restyled for the game.',
+        'I designed the game around observation and discovery. Each object offers a clue, a preview shows where it belongs, and a search tool helps players find missing items. I adapted licensed artwork from Hivemind and Leartes Studios for the game.',
       highlights: [
-        'Placement system: every object has a kind and a home spot in a container (shelf, table, chest); placing stardust previews the spot, and wrong placements are allowed and handled.',
-        'Mess is scattered automatically from seeds by a settings-driven tool, so levels can be re-authored quickly.',
-        'Goddess Power points from completed sets feed a skill tree (e.g. carry more objects, Goddess\'s Eye container hints) and unlock story cinematics.',
+        'I packaged the placement rules and level design tools as reusable Unity components. Each object has a designated position on a shelf, table or other surface. Players can correct misplaced items without penalty.',
+        'A custom Unity Editor tool uses a seed value to distribute objects throughout a room. Designers can reproduce a layout or generate a new one without moving each item by hand.',
+        'Completing sets restores Goddess Power, unlocks story sequences and grants access to abilities such as carrying more objects or revealing placement hints.',
       ],
       tags: ['Unity 6', 'C#', 'URP', 'Cinemachine', 'Input System', 'Editor Tools', 'Reusable Packages'],
       playUrl: '',
-      videoUrl: '',
+      videoUrl: 'assets/indie/tidy.mp4',
       repoUrl: '',
       screenshots: [
         { src: 'assets/indie/project-2-gameplay1.webp', caption: 'Clearing a ruined loft — pick up and carry objects' },
@@ -416,8 +402,6 @@
   const projectsGrid = document.getElementById('projectsGrid');
   const indieShowcase = document.getElementById('indieShowcase');
   const filterButtons = document.querySelectorAll('.filter-btn');
-  let activeCategoryFilter = 'ALL';
-  let activeSkillFilter = null;
 
   // Track active slide state & timers for each Indie project slideshow
   const indieSlideState = {};
@@ -656,7 +640,7 @@
             ? `<a href="${item.playUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-pure text-void font-mono text-[12.5px] font-semibold uppercase tracking-widest hover:bg-accent hover:text-pure transition-colors">PLAY BUILD ↗</a>`
             : '',
           item.videoUrl
-            ? `<a href="${item.videoUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border hairline-strong text-pure font-mono text-[12.5px] uppercase tracking-widest hover:border-accent hover:text-accent transition-colors">WATCH REEL ▶</a>`
+            ? `<a data-reel href="${item.videoUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border hairline-strong text-pure font-mono text-[12.5px] uppercase tracking-widest hover:border-accent hover:text-accent transition-colors">WATCH GAMEPLAY ▶</a>`
             : '',
           item.repoUrl
             ? `<a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border hairline text-silver font-mono text-[12.5px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">SOURCE ↗</a>`
@@ -666,7 +650,7 @@
           .join('');
 
         return `
-          <article data-indie-id="${item.id}" class="spotlight-card border hairline bg-surface p-6 sm:p-8 crosshair-box">
+          <article id="${item.id}" data-indie-id="${item.id}" class="spotlight-card border hairline bg-surface p-6 sm:p-8 crosshair-box">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
               <!-- Left: 16:9 Interactive Slideshow Gallery -->
               <div class="lg:col-span-6">
@@ -702,6 +686,9 @@
                       : ''
                   }
 
+                  <a href="#sandbox" data-demo="${item.demo}" class="inline-block mt-5 px-4 py-3 bg-pure text-void hover:bg-accent font-mono text-xs uppercase tracking-wider">${item.demoLabel} ↗</a>
+                  <details class="mt-5">
+                    <summary class="cursor-pointer text-chalk hover:text-accent font-mono text-sm">Gameplay &amp; engineering notes</summary>
                   ${
                     item.loop
                       ? `<div class="mt-5">
@@ -731,6 +718,7 @@
                       )
                       .join('')}
                   </ul>
+                  </details>
                 </div>
 
                 <div class="pt-4 border-t hairline space-y-4">
@@ -792,17 +780,11 @@
   window.openIndieTab = openIndieTab;
 
   function renderProjects(filter = 'ALL') {
-    activeCategoryFilter = filter;
 
     const list = filter === 'ALL' ? projects : projects.filter((p) => p.filters.includes(filter));
 
     projectsGrid.innerHTML = list
       .map((p) => {
-        const isSkillMatch =
-          activeSkillFilter &&
-          p.stack.some((s) => s.toLowerCase().includes(activeSkillFilter.toLowerCase()));
-        const highlightClass = isSkillMatch ? 'project-card-highlighted' : '';
-
         return `
           <article
             role="button"
@@ -810,7 +792,7 @@
             data-project-id="${p.id}"
             onclick="openProjectModal(${p.id})"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal(${p.id});}"
-            class="spotlight-card group cursor-pointer border-r border-b hairline bg-surface hover:bg-surfaceElevated transition-colors duration-200 flex flex-col justify-between p-6 sm:p-7 ${highlightClass}"
+            class="spotlight-card group cursor-pointer border-r border-b hairline bg-surface hover:bg-surfaceElevated transition-colors duration-200 flex flex-col justify-between p-6 sm:p-7"
           >
             <div>
               <div class="flex items-center justify-between font-mono text-[12.5px] tracking-widest uppercase mb-4">
@@ -818,9 +800,11 @@
                 <span class="text-muted">${p.category}</span>
               </div>
 
-              ${p.media
+              ${p.landscape
+            ? `<div class="relative h-28 mb-5 overflow-hidden border hairline"><img loading="lazy" src="${p.media[0].preview && !matchMedia('(prefers-reduced-motion: reduce)').matches ? p.media[0].preview : p.media[0].src}" alt="${p.media[0].caption}" class="w-full h-full object-cover">${mediaBadge(p.media[0])}</div>`
+            : p.media
             ? `<div class="h-28 mb-5 border hairline bg-void/90 grid grid-cols-4 gap-1 overflow-hidden p-1">
-                ${p.media.slice(0, 4).map((m) => `<img src="${m.src}" alt="${m.caption}" loading="lazy" class="w-full h-full object-cover" />`).join('')}
+                ${p.media.slice(0, 4).map((m) => `<div class="relative"><img src="${m.src}" alt="${m.caption}" loading="lazy" class="w-full h-full object-cover" />${mediaBadge(m, 'bottom-1 left-1')}</div>`).join('')}
               </div>`
             : `<div class="h-28 mb-5 border hairline bg-void/90 flex items-center justify-center overflow-hidden p-2">
                 ${p.svg}
@@ -850,7 +834,7 @@
               </div>
 
               <div class="pt-4 border-t hairline flex items-center justify-between font-mono text-[12.5px] tracking-widest uppercase text-pure">
-                <span>INSPECT CASE STUDY</span>
+                <span>VIEW CASE STUDY</span>
                 <span class="text-accent transform group-hover:translate-x-1.5 transition-transform">→</span>
               </div>
             </div>
@@ -863,6 +847,9 @@
   }
 
   filterButtons.forEach((btn) => {
+    const filter = btn.dataset.filter;
+    const count = projects.filter((p) => filter === 'ALL' || p.filters.includes(filter)).length;
+    btn.textContent = btn.textContent.replace(/\(\d+\)/, '(' + String(count).padStart(2, '0') + ')');
     btn.addEventListener('click', () => {
       const selected = btn.getAttribute('data-filter');
       setFilterTabUI(selected);
@@ -870,50 +857,29 @@
     });
   });
 
-  // Skill Pill -> Highlight Projects
-  document.querySelectorAll('.skill-pill[data-skill]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const skill = btn.getAttribute('data-skill');
-      if (activeSkillFilter === skill) {
-        clearSkillHighlight();
-        return;
-      }
-      activeSkillFilter = skill;
-      document.querySelectorAll('.skill-pill[data-skill]').forEach((p) => {
-        p.classList.toggle('skill-active', p.getAttribute('data-skill') === skill);
-      });
-
-      // Reset category filter to ALL so all matching projects are visible
-      filterButtons.forEach((b) => {
-        const isAll = b.getAttribute('data-filter') === 'ALL';
-        b.className = isAll
-          ? 'filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[12.5px] font-semibold uppercase tracking-widest transition-colors'
-          : 'filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[12.5px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors';
-      });
-
-      const banner = document.getElementById('activeSkillBanner');
-      const nameEl = document.getElementById('activeSkillName');
-      if (banner && nameEl) {
-        nameEl.textContent = skill;
-        banner.classList.remove('hidden');
-      }
-
-      renderProjects('ALL');
-      document.getElementById('work')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      showToast(`FILTERED BY SKILL // ${skill.toUpperCase()}`);
-    });
-  });
-
-  function clearSkillHighlight() {
-    activeSkillFilter = null;
-    document.querySelectorAll('.skill-pill[data-skill]').forEach((p) => p.classList.remove('skill-active'));
-    document.getElementById('activeSkillBanner')?.classList.add('hidden');
-    renderProjects(activeCategoryFilter);
-  }
-  window.clearSkillHighlight = clearSkillHighlight;
-
   renderProjects('ALL');
   renderIndieShowcase();
+
+  // Only attach the recording after an explicit play request.
+  const reel = document.getElementById('reel');
+  const player = reel.querySelector('video');
+  document.querySelectorAll('[data-reel]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (!reel.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const game = indieProjects.find((item) => item.videoUrl === link.getAttribute('href'));
+      if (!game) return;
+      event.preventDefault();
+      document.getElementById('reelTitle').textContent = game.title;
+      player.poster = game.screenshots[0].src;
+      player.src = link.href;
+      reel.showModal();
+      player.play().catch(() => {}); // Native controls remain available.
+    });
+  });
+  reel.addEventListener('close', () => {
+    player.removeAttribute('src');
+    player.load();
+  });
 
   // ==================== 4. TECHNICAL CASE STUDY MODAL ====================
   const modal = document.getElementById('projectModal');
@@ -922,6 +888,21 @@
   const modalNextBtn = document.getElementById('modalNextBtn');
   let currentModalProjectId = null;
 
+  // Corner icon telling clips from stills; the full name slides out on hover.
+  function mediaBadge(m, pos = 'top-1.5 left-1.5') {
+    const MEDIA_ICONS = {
+      video: '<path d="M4 2.5v11l9-5.5z" fill="currentColor"/>',
+      shot: '<rect x="1.5" y="2.5" width="13" height="11" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="5.5" cy="6" r="1.3" fill="currentColor"/><path d="M2 13l4-4.5 3 3 2-2 3.5 3.5z" fill="currentColor"/>',
+    };
+    const [icon, label, look] = m.video
+      ? [MEDIA_ICONS.video, 'Video', 'bg-accent text-void']
+      : [MEDIA_ICONS.shot, 'Screenshot', 'bg-void text-pure border hairline'];
+    return `<span class="group/badge absolute ${pos} z-10 inline-flex items-center p-1 ${look} font-mono text-[11px] font-bold uppercase tracking-wider">
+      <svg viewBox="0 0 16 16" class="w-3 h-3 shrink-0" aria-hidden="true">${icon}</svg>
+      <span class="max-w-0 overflow-hidden whitespace-nowrap transition-all duration-200 group-hover/badge:max-w-[7rem] group-hover/badge:ml-1">${label}</span>
+    </span>`;
+  }
+
   function openProjectModal(id) {
     const p = projects.find((item) => item.id === id);
     if (!p || !modal) return;
@@ -929,7 +910,9 @@
 
     document.getElementById('modalIndex').textContent = `ARCHIVE // ${p.index}`;
     document.getElementById('modalCategory').textContent = p.category;
-    document.getElementById('modalSvgContainer').innerHTML = p.svg;
+    const diagram = document.getElementById('modalSvgContainer');
+    diagram.style.display = p.svg ? '' : 'none';
+    diagram.innerHTML = p.svg || '';
     document.getElementById('modalTitle').textContent = p.title;
     document.getElementById('modalRole').textContent = p.role;
     document.getElementById('modalSummary').textContent = p.shortDesc;
@@ -958,13 +941,17 @@
 
     const mediaWrap = document.getElementById('modalMediaWrap');
     mediaWrap.classList.toggle('hidden', !p.media);
-    document.getElementById('modalMedia').innerHTML = (p.media || [])
+    const gallery = document.getElementById('modalMedia');
+    gallery.classList.toggle('landscape', !!p.landscape);
+    const autoplay = matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay';
+    gallery.innerHTML = (p.media || [])
       .map(
         (m) => `
-        <figure class="border hairline bg-void">
+        <figure class="relative border hairline bg-void">
+          ${mediaBadge(m)}
           ${m.video
-            ? `<video src="${m.video}" poster="${m.src}" autoplay muted loop playsinline preload="metadata" aria-label="${m.caption}" class="w-full aspect-[3/4] object-cover"></video>`
-            : `<img src="${m.src}" alt="${m.caption}" loading="lazy" class="w-full aspect-[3/4] object-cover" />`}
+            ? `<video src="${m.video}" poster="${m.src}" ${autoplay} controls muted loop playsinline preload="metadata" aria-label="${m.caption}" class="w-full aspect-[3/4] object-cover"></video>`
+            : `<a href="${m.src}" target="_blank" rel="noopener"><img src="${m.src}" alt="${m.caption}" loading="lazy" class="w-full aspect-[3/4] object-cover" /></a>`}
           <figcaption class="px-2 py-1.5 font-mono text-[11.5px] text-silver leading-snug">${m.caption}</figcaption>
         </figure>`
       )
@@ -1012,13 +999,12 @@
   let filteredCommands = [];
 
   const commands = [
-    { group: 'NAVIGATE', label: '01. Selected Works', hint: '#work', action: () => scrollToSection('#work') },
+    { group: 'NAVIGATE', label: '01. Selected Projects', hint: '#work', action: () => scrollToSection('#work') },
     { group: 'NAVIGATE', label: '★ My Games (Original IP)', hint: 'GAMES', action: () => openIndieTab() },
-    { group: 'NAVIGATE', label: '02. Engine Lab (Physics, Seed Swarm, Tidy Placement)', hint: '#sandbox', action: () => scrollToSection('#sandbox') },
-    { group: 'NAVIGATE', label: '03. Technical Systems Matrix', hint: '#systems', action: () => scrollToSection('#systems') },
-    { group: 'NAVIGATE', label: '04. Experience Timeline', hint: '#experience', action: () => scrollToSection('#experience') },
-    { group: 'NAVIGATE', label: '05. Education & Certification', hint: '#credentials', action: () => scrollToSection('#credentials') },
-    { group: 'NAVIGATE', label: '06. Contact & Resume', hint: '#contact', action: () => scrollToSection('#contact') },
+    { group: 'NAVIGATE', label: '02. Engine Lab (Seed Swarm, Tidy Placement)', hint: '#sandbox', action: () => scrollToSection('#sandbox') },
+    { group: 'NAVIGATE', label: '03. Experience Timeline', hint: '#experience', action: () => scrollToSection('#experience') },
+    { group: 'NAVIGATE', label: '04. Education & Certification', hint: '#credentials', action: () => scrollToSection('#credentials') },
+    { group: 'NAVIGATE', label: '05. Contact & Resume', hint: '#contact', action: () => scrollToSection('#contact') },
     ...projects.map((p) => ({
       group: 'CASE STUDY',
       label: `${p.index}. ${p.title}`,
@@ -1448,8 +1434,8 @@
       '*MAYANK KATRODIA*',
       '_Game Developer — Unreal Engine 5 (Blueprints & C++) • Unity (C#)_',
       '━━━━━━━━━━━━━━━━━━━━',
-      '• 7+ Years in Games Industry | 40+ Shipped Titles',
-      '• Real-Time Multiplayer, Physics, AI-NPC & Tooling',
+      '• 7+ years in game development | 40+ shipped mobile titles',
+      '• Gameplay programming, simulation and developer tools',
       '• Location: Rajkot, Gujarat, India',
       '',
       '📞 Phone: +91 99094 00874',
@@ -1737,7 +1723,7 @@ ${body}
   // Scroll Progress + Active Nav Highlight
   const scrollProgressEl = document.getElementById('scrollProgress');
   const navLinks = document.querySelectorAll('.nav-link');
-  const sections = ['games', 'work', 'sandbox', 'systems', 'experience', 'credentials', 'contact']
+  const sections = ['games', 'work', 'sandbox', 'experience', 'credentials', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -1796,12 +1782,10 @@ ${body}
   // ==================== 7. REAL-TIME 3D ENGINE VIEWPORT (HERO) ====================
   (function initHeroViewport() {
     const canvas = document.getElementById('heroCanvas');
-    const gizmoCanvas = document.getElementById('gizmoCanvas');
     const heroSection = document.getElementById('heroSection');
     if (!canvas || !heroSection) return;
 
     const ctx = canvas.getContext('2d');
-    const gCtx = gizmoCanvas ? gizmoCanvas.getContext('2d') : null;
     const hudFps = document.getElementById('hudFps');
     const hudMs = document.getElementById('hudMs');
     const hudCam = document.getElementById('hudCam');
@@ -1891,55 +1875,6 @@ ${body}
       const y2 = y * cosP - z1 * sinP;
       const z2 = y * sinP + z1 * cosP;
       return { x: x1, y: y2, z: z2 };
-    }
-
-    function drawGizmo(yaw, pitch) {
-      if (!gCtx || !gizmoCanvas) return;
-      const gw = gizmoCanvas.width;
-      const gh = gizmoCanvas.height;
-      gCtx.clearRect(0, 0, gw, gh);
-
-      const cx = gw * 0.5;
-      const cy = gh * 0.54;
-      const scale = 30;
-      const axes = [
-        { label: 'X', v: { x: 1, y: 0, z: 0 }, color: '#FF4D00' },
-        { label: 'Y', v: { x: 0, y: -1, z: 0 }, color: '#22C55E' },
-        { label: 'Z', v: { x: 0, y: 0, z: 1 }, color: '#3B82F6' },
-      ];
-
-      const projected = axes
-        .map((a) => {
-          const r = rotate3D(a.v.x, a.v.y, a.v.z, yaw, pitch);
-          return { ...a, rx: r.x, ry: r.y, rz: r.z };
-        })
-        .sort((a, b) => a.rz - b.rz);
-
-      // Subtle origin ring
-      gCtx.strokeStyle = 'rgba(255,255,255,0.14)';
-      gCtx.lineWidth = 1;
-      gCtx.beginPath();
-      gCtx.arc(cx, cy, scale, 0, Math.PI * 2);
-      gCtx.stroke();
-
-      projected.forEach((a) => {
-        const px = cx + a.rx * scale;
-        const py = cy + a.ry * scale;
-        gCtx.strokeStyle = a.color;
-        gCtx.lineWidth = 1.6;
-        gCtx.beginPath();
-        gCtx.moveTo(cx, cy);
-        gCtx.lineTo(px, py);
-        gCtx.stroke();
-
-        gCtx.fillStyle = a.color;
-        gCtx.beginPath();
-        gCtx.arc(px, py, 2.5, 0, Math.PI * 2);
-        gCtx.fill();
-
-        gCtx.font = '600 9px "JetBrains Mono", monospace';
-        gCtx.fillText(a.label, px + (a.rx >= 0 ? 5 : -11), py + 3);
-      });
     }
 
     function getAccentColor() {
@@ -2121,358 +2056,12 @@ ${body}
         ctx.fillRect(v.x - size * 0.5, v.y - size * 0.5, size, size);
       });
 
-      // Draw Synchronized 3D Axis Gizmo
-      drawGizmo(coreYaw, corePitch);
     }
 
     resize();
     requestAnimationFrame(render);
   })();
 
-  // ==================== 8. INTERACTIVE PHYSICS & OBJECT POOLING LAB ====================
-  (function initPhysicsLab() {
-    const canvas = document.getElementById('physicsCanvas');
-    const section = document.getElementById('sandbox');
-    if (!canvas || !section) return;
-
-    const ctx = canvas.getContext('2d');
-    const simActiveEl = document.getElementById('simActive');
-    const simReusedEl = document.getElementById('simReused');
-    const simAllocsEl = document.getElementById('simAllocs');
-    const simCollisionsEl = document.getElementById('simCollisions');
-    const simPoolBadge = document.getElementById('simPoolBadge');
-    const poolToggleBtn = document.getElementById('simPoolToggleBtn');
-    const burstBtn = document.getElementById('simBurstBtn');
-    const clearBtn = document.getElementById('simClearBtn');
-    const gravitySlider = document.getElementById('gravitySlider');
-    const bounceSlider = document.getElementById('bounceSlider');
-    const gravityValEl = document.getElementById('gravityVal');
-    const bounceValEl = document.getElementById('bounceVal');
-
-    let width = 0;
-    let height = 0;
-    let isVisible = false;
-
-    const MAX_BODIES = 42;
-    let poolingEnabled = true;
-    let gravity = 0.45;
-    let restitution = 0.78;
-
-    let activeBodies = [];
-    const pool = [];
-    let poolReused = 0;
-    let heapAllocs = 0;
-    let collisionCount = 0;
-
-    // Slingshot Drag State
-    const drag = { active: false, startX: 0, startY: 0, currX: 0, currY: 0 };
-
-    // Pre-warm Object Pool
-    for (let i = 0; i < MAX_BODIES; i++) {
-      pool.push({
-        x: 0, y: 0, vx: 0, vy: 0, r: 12, angle: 0, vAngle: 0, accent: false,
-      });
-    }
-    heapAllocs = MAX_BODIES;
-
-    function spawnBody(x, y, vx = (Math.random() - 0.5) * 7, vy = (Math.random() - 0.5) * 4 - 2) {
-      let body = null;
-
-      if (activeBodies.length >= MAX_BODIES) {
-        const oldest = activeBodies.shift();
-        if (poolingEnabled) {
-          pool.push(oldest);
-        }
-      }
-
-      if (poolingEnabled && pool.length > 0) {
-        body = pool.pop();
-        poolReused++;
-      } else {
-        body = {};
-        heapAllocs++;
-      }
-
-      body.x = x;
-      body.y = y;
-      body.vx = vx;
-      body.vy = vy;
-      body.r = 9 + Math.random() * 11;
-      body.angle = Math.random() * Math.PI * 2;
-      body.vAngle = (Math.random() - 0.5) * 0.14;
-      body.accent = Math.random() < 0.28;
-      activeBodies.push(body);
-      updateProfilerUI();
-    }
-
-    function updateProfilerUI() {
-      if (simActiveEl) simActiveEl.textContent = String(activeBodies.length);
-      if (simReusedEl) simReusedEl.textContent = String(poolReused);
-      if (simAllocsEl) simAllocsEl.textContent = String(heapAllocs);
-      if (simCollisionsEl) simCollisionsEl.textContent = String(collisionCount);
-    }
-
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    window.addEventListener('resize', resize);
-
-    // Controls
-    gravitySlider?.addEventListener('input', (e) => {
-      gravity = Number(e.target.value) / 100;
-      if (gravityValEl) gravityValEl.textContent = `${gravity.toFixed(2)} G`;
-    });
-
-    bounceSlider?.addEventListener('input', (e) => {
-      restitution = Number(e.target.value) / 100;
-      if (bounceValEl) bounceValEl.textContent = restitution.toFixed(2);
-    });
-
-    poolToggleBtn?.addEventListener('click', () => {
-      poolingEnabled = !poolingEnabled;
-      poolToggleBtn.textContent = poolingEnabled ? 'POOL: ON' : 'POOL: OFF';
-      if (simPoolBadge) {
-        simPoolBadge.textContent = poolingEnabled ? 'POOLING: ENABLED' : 'POOLING: DISABLED (GC ALLOC)';
-        simPoolBadge.className = poolingEnabled
-          ? 'px-2.5 py-1 bg-accent-soft border border-accent text-pure'
-          : 'px-2.5 py-1 bg-void/85 border hairline text-silver';
-      }
-      showToast(poolingEnabled ? 'OBJECT POOLING // ENABLED (ZERO GC)' : 'OBJECT POOLING // DISABLED (HEAP ALLOC)');
-    });
-
-    burstBtn?.addEventListener('click', () => {
-      for (let i = 0; i < 12; i++) {
-        spawnBody(
-          width * (0.2 + Math.random() * 0.6),
-          height * (0.15 + Math.random() * 0.25),
-          (Math.random() - 0.5) * 10,
-          (Math.random() - 0.5) * 5
-        );
-      }
-    });
-
-    clearBtn?.addEventListener('click', () => {
-      while (activeBodies.length) {
-        const b = activeBodies.pop();
-        if (poolingEnabled) pool.push(b);
-      }
-      collisionCount = 0;
-      updateProfilerUI();
-      showToast('SIMULATION RESET');
-    });
-
-    // Pointer Interactions (Click or Drag-to-Slingshot)
-    function getLocalCoords(e) {
-      const rect = canvas.getBoundingClientRect();
-      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    }
-
-    canvas.addEventListener('pointerdown', (e) => {
-      const pos = getLocalCoords(e);
-      drag.active = true;
-      drag.startX = pos.x;
-      drag.startY = pos.y;
-      drag.currX = pos.x;
-      drag.currY = pos.y;
-      canvas.setPointerCapture(e.pointerId);
-    });
-
-    canvas.addEventListener('pointermove', (e) => {
-      if (!drag.active) return;
-      const pos = getLocalCoords(e);
-      drag.currX = pos.x;
-      drag.currY = pos.y;
-    });
-
-    canvas.addEventListener('pointerup', (e) => {
-      if (!drag.active) return;
-      const pos = getLocalCoords(e);
-      const dx = drag.startX - pos.x;
-      const dy = drag.startY - pos.y;
-      const dist = Math.hypot(dx, dy);
-      if (dist > 8) {
-        spawnBody(drag.startX, drag.startY, dx * 0.14, dy * 0.14);
-      } else {
-        spawnBody(pos.x, pos.y);
-      }
-      drag.active = false;
-    });
-    canvas.addEventListener('pointercancel', () => { drag.active = false; });
-
-    // Observe visibility & seed initial bodies on first view
-    let seeded = false;
-    const labObserver = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0].isIntersecting;
-        if (isVisible && !seeded) {
-          seeded = true;
-          resize();
-          for (let i = 0; i < 10; i++) {
-            spawnBody(width * (0.2 + Math.random() * 0.6), height * (0.2 + Math.random() * 0.3));
-          }
-        }
-      },
-      { threshold: 0.05 }
-    );
-    labObserver.observe(section);
-
-    function stepPhysics() {
-      const n = activeBodies.length;
-
-      // Integrate velocity & wall collisions
-      for (let i = 0; i < n; i++) {
-        const b = activeBodies[i];
-        b.vy += gravity;
-        b.x += b.vx;
-        b.y += b.vy;
-        b.angle += b.vAngle;
-
-        // Air damping
-        b.vx *= 0.996;
-        b.vy *= 0.996;
-
-        // Floor / Ceiling
-        if (b.y + b.r > height) {
-          b.y = height - b.r;
-          b.vy = -b.vy * restitution;
-          b.vx *= 0.96;
-          if (Math.abs(b.vy) > 1.2) collisionCount++;
-        } else if (b.y - b.r < 0) {
-          b.y = b.r;
-          b.vy = -b.vy * restitution;
-        }
-
-        // Left / Right walls
-        if (b.x + b.r > width) {
-          b.x = width - b.r;
-          b.vx = -b.vx * restitution;
-          collisionCount++;
-        } else if (b.x - b.r < 0) {
-          b.x = b.r;
-          b.vx = -b.vx * restitution;
-          collisionCount++;
-        }
-      }
-
-      // Circle-Circle Elastic Collisions
-      for (let i = 0; i < n; i++) {
-        for (let j = i + 1; j < n; j++) {
-          const a = activeBodies[i];
-          const b = activeBodies[j];
-          const dx = b.x - a.x;
-          const dy = b.y - a.y;
-          const dist = Math.hypot(dx, dy);
-          const minDist = a.r + b.r;
-
-          if (dist > 0 && dist < minDist) {
-            const nx = dx / dist;
-            const ny = dy / dist;
-            const overlap = (minDist - dist) * 0.5;
-            a.x -= nx * overlap;
-            a.y -= ny * overlap;
-            b.x += nx * overlap;
-            b.y += ny * overlap;
-
-            const rvx = b.vx - a.vx;
-            const rvy = b.vy - a.vy;
-            const velAlongNormal = rvx * nx + rvy * ny;
-            if (velAlongNormal < 0) {
-              const impulse = (-(1 + restitution) * velAlongNormal) * 0.5;
-              a.vx -= impulse * nx;
-              a.vy -= impulse * ny;
-              b.vx += impulse * nx;
-              b.vy += impulse * ny;
-              collisionCount++;
-            }
-          }
-        }
-      }
-    }
-
-    let frameTick = 0;
-    function renderPhysics() {
-      requestAnimationFrame(renderPhysics);
-      if (!isVisible || !canvas.offsetWidth) return; // paused while its lab tab is hidden
-
-      stepPhysics();
-      frameTick++;
-      if (frameTick % 6 === 0) updateProfilerUI();
-
-      ctx.clearRect(0, 0, width, height);
-      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#FF4D00';
-
-      // Subtle Engineering Grid Backdrop
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
-      ctx.lineWidth = 1;
-      const step = 40;
-      for (let x = step; x < width; x += step) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, height);
-        ctx.stroke();
-      }
-      for (let y = step; y < height; y += step) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(width, y);
-        ctx.stroke();
-      }
-
-      // Draw Rigid Bodies
-      for (let i = 0; i < activeBodies.length; i++) {
-        const b = activeBodies[i];
-        ctx.save();
-        ctx.translate(b.x, b.y);
-        ctx.rotate(b.angle);
-
-        ctx.fillStyle = b.accent ? 'rgba(255, 77, 0, 0.14)' : 'rgba(255, 255, 255, 0.05)';
-        ctx.strokeStyle = b.accent ? accent : 'rgba(255, 255, 255, 0.72)';
-        ctx.lineWidth = 1.3;
-
-        ctx.beginPath();
-        ctx.arc(0, 0, b.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        // Orientation Radius Tick (shows rotation clearly)
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(b.r, 0);
-        ctx.stroke();
-
-        ctx.fillStyle = b.accent ? accent : '#FAFAFA';
-        ctx.fillRect(-1.5, -1.5, 3, 3);
-        ctx.restore();
-      }
-
-      // Draw Slingshot Vector when Dragging
-      if (drag.active) {
-        ctx.strokeStyle = accent;
-        ctx.lineWidth = 1.5;
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(drag.startX, drag.startY);
-        ctx.lineTo(drag.currX, drag.currY);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.fillStyle = accent;
-        ctx.beginPath();
-        ctx.arc(drag.startX, drag.startY, 4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    resize();
-    requestAnimationFrame(renderPhysics);
-  })();
   // ==================== 9. ENGINE LAB: TABS + SEED SWARM + TIDY PLACEMENT ====================
   (function initLabDemos() {
     const section = document.getElementById('sandbox');
@@ -2485,6 +2074,7 @@ ${body}
     function selectLabTab(id) {
       tabs.forEach((t) => {
         const on = t.dataset.labTab === id;
+        t.tabIndex = on ? 0 : -1;
         t.setAttribute('aria-selected', String(on));
         t.classList.remove(...(on ? OFF : ON));
         t.classList.add(...(on ? ON : OFF));
@@ -2496,8 +2086,25 @@ ${body}
       });
       window.dispatchEvent(new Event('resize')); // canvases measure themselves once shown
     }
-    tabs.forEach((t) => t.addEventListener('click', () => selectLabTab(t.dataset.labTab)));
-    selectLabTab('labPhysics');
+    tabs.forEach((tab, index) => {
+      const id = tab.dataset.labTab;
+      tab.id = id + 'Tab';
+      tab.setAttribute('aria-controls', id);
+      document.getElementById(id).setAttribute('aria-labelledby', tab.id);
+      tab.addEventListener('click', () => selectLabTab(id));
+      tab.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 :
+          (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[next].focus();
+        selectLabTab(tabs[next].dataset.labTab);
+      });
+    });
+    document.querySelectorAll('[data-demo]').forEach((link) => {
+      link.addEventListener('click', () => selectLabTab(link.dataset.demo));
+    });
+    selectLabTab('labSeed');
 
     let sectionVisible = false;
     new IntersectionObserver((e) => { sectionVisible = e[0].isIntersecting; }, { threshold: 0.05 }).observe(section);
@@ -2516,7 +2123,7 @@ ${body}
       return { x: e.clientX - r.left, y: e.clientY - r.top };
     };
 
-    // --- Demo 02: Seed Swarm ---
+    // --- Demo 01: Seed Swarm ---
     (function seedSwarm() {
       const canvas = document.getElementById('seedCanvas');
       if (!canvas) return;
@@ -2527,6 +2134,45 @@ ${body}
       const MAX_SEEDS = 260;
       let size = { w: 0, h: 0 };
       let tiles, seeds, broken, deepest, coreHp;
+      const timeline = document.getElementById('seedTime');
+      const clock = document.getElementById('seedClock');
+      const playback = document.getElementById('seedPlayback');
+      const hz = 30;
+      const frames = [];
+      let cursor = 0, paused = false, lastTick = 0;
+
+      // Keep snapshots independent so planting in the past can fork the run.
+      function record() {
+        frames.push({ tiles: tiles.map(row => row.slice()), seeds: seeds.map(s => ({ ...s })), broken, deepest, coreHp });
+        if (frames.length > hz * 8 + 1) frames.shift();
+        cursor = frames.length - 1;
+      }
+
+      function seek(index) {
+        cursor = index;
+        const frame = frames[cursor];
+        tiles = frame.tiles.map(row => row.slice());
+        seeds = frame.seeds.map(s => ({ ...s }));
+        ({ broken, deepest, coreHp } = frame);
+        draw();
+      }
+
+      timeline.addEventListener('input', () => {
+        paused = true;
+        seek(timeline.valueAsNumber);
+      });
+      playback.addEventListener('click', () => {
+        if (finished()) {
+          paused = false;
+          seek(0);
+        } else {
+          paused = !paused;
+          draw();
+        }
+      });
+      function finished() {
+        return cursor === frames.length - 1 && (!seeds.length || !coreHp);
+      }
 
       function newPlanet() {
         tiles = SEGS.map((n, k) => Array.from({ length: n }, () => 2 + k));
@@ -2534,6 +2180,10 @@ ${body}
         broken = 0;
         deepest = 0;
         coreHp = 30;
+        frames.length = 0;
+        paused = false;
+        for (let i = 0; i < 10; i++) plant(i * Math.PI / 5);
+        record();
       }
       const tileIndex = (k, a) => Math.floor((((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI) * SEGS[k]);
       function plant(a) {
@@ -2570,12 +2220,24 @@ ${body}
       }
 
       function draw() {
+        timeline.max = frames.length - 1;
+        timeline.value = cursor;
+        clock.value = (cursor / hz).toFixed(1) + ' s';
+        playback.textContent = finished() ? 'Replay' : paused ? 'Resume' : 'Pause';
         const { w, h } = size;
+        if (!w || !h) return;
         const cx = w / 2, cy = h / 2;
         const R = Math.min(w, h) * 0.42;
         const t = (R * 0.78) / RINGS;
         const acc = accentColor();
         ctx.clearRect(0, 0, w, h);
+        const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.25);
+        glow.addColorStop(0, acc);
+        glow.addColorStop(1, 'transparent');
+        ctx.globalAlpha = coreHp ? 0.33 : 0.7;
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalAlpha = 1;
         for (let k = 0; k < RINGS; k++) {
           const outer = R - k * t, inner = outer - t + 1.5;
           const n = SEGS[k], maxHp = 2 + k;
@@ -2587,7 +2249,7 @@ ${body}
             ctx.closePath();
             const hp = tiles[k][i];
             if (hp > 0) {
-              ctx.fillStyle = `rgba(255,255,255,${0.05 + 0.13 * (hp / maxHp)})`;
+              ctx.fillStyle = `rgba(255,255,255,${0.04 + (0.08 + k * 0.045) * (hp / maxHp)})`;
               ctx.fill();
               ctx.strokeStyle = hp < maxHp ? acc : 'rgba(255,255,255,0.22)';
               ctx.lineWidth = 1;
@@ -2605,39 +2267,73 @@ ${body}
         ctx.fill();
         ctx.strokeStyle = acc;
         ctx.stroke();
-        ctx.fillStyle = acc;
+        ctx.fillStyle = coreHp ? '#fff' : '#111';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 13px monospace';
+        ctx.fillText(coreHp ? coreHp + ' HP' : 'CLEAR', cx, cy + 4);
+        ctx.shadowColor = acc;
+        ctx.shadowBlur = 8;
+        ctx.fillStyle = '#fff';
         for (const s of seeds) {
           const r = s.k >= RINGS ? coreR + 2 : R - s.k * t - t / 2;
-          ctx.fillRect(cx + Math.cos(s.a) * r - 2, cy + Math.sin(s.a) * r - 2, 4, 4);
+          ctx.beginPath();
+          ctx.arc(cx + Math.cos(s.a) * r, cy + Math.sin(s.a) * r, 3, 0, Math.PI * 2);
+          ctx.fill();
         }
+        ctx.shadowBlur = 0;
         els[0].textContent = String(seeds.length);
         els[1].textContent = String(broken);
         els[2].textContent = `${deepest} / ${RINGS}`;
         els[3].textContent = coreHp > 0 ? `${coreHp} HP` : 'CRACKED';
       }
 
+      function addSeeds(count, angle) {
+        if (!coreHp) newPlanet();
+        frames.length = cursor + 1;
+        frames.pop(); // Planting changes this tick without advancing the clock.
+        for (let i = 0; i < count; i++) plant(angle + i * 0.04);
+        paused = false;
+        record();
+        draw();
+      }
       canvas.addEventListener('pointerdown', (e) => {
         const p = localPos(canvas, e);
         const R = Math.min(size.w, size.h) * 0.42;
         const dx = p.x - size.w / 2, dy = p.y - size.h / 2;
-        if (Math.hypot(dx, dy) <= R + 24) plant(Math.atan2(dy, dx));
+        if (Math.hypot(dx, dy) <= R + 24) addSeeds(1, Math.atan2(dy, dx));
       });
       document.getElementById('seedPlantBtn')?.addEventListener('click', () => {
-        for (let i = 0; i < 5; i++) plant(Math.random() * Math.PI * 2);
+        addSeeds(5, Math.random() * Math.PI * 2);
       });
-      document.getElementById('seedResetBtn')?.addEventListener('click', newPlanet);
-      window.addEventListener('resize', () => { if (canvas.offsetWidth) size = fitCanvas(canvas, ctx); });
+      document.getElementById('seedResetBtn').addEventListener('click', () => { newPlanet(); draw(); });
+      function resizePlanet() {
+        if (canvas.offsetWidth) {
+          size = fitCanvas(canvas, ctx);
+          draw();
+        }
+      }
+      window.addEventListener('resize', resizePlanet);
 
       newPlanet();
-      (function loop() {
+      resizePlanet();
+      new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      function loop(now) {
         requestAnimationFrame(loop);
-        if (!sectionVisible || !canvas.offsetWidth) return;
+        if (!sectionVisible || !canvas.offsetWidth || paused || finished()) {
+          lastTick = now;
+          return;
+        }
+        if (now - lastTick < 1000 / hz) return;
+        lastTick = Math.max(lastTick + 1000 / hz, now - 1000 / hz);
+        if (cursor < frames.length - 1) return seek(cursor + 1);
         step();
+        record();
         draw();
-      })();
+      }
+      requestAnimationFrame(loop);
     })();
 
-    // --- Demo 03: Tidy Placement ---
+    // --- Demo 02: Tidy Placement ---
     (function tidyPlacement() {
       const canvas = document.getElementById('tidyCanvas');
       if (!canvas) return;
@@ -2732,7 +2428,7 @@ ${body}
         } else {
           if (s) {
             wrong++;
-            showToast(`REFUSED // THAT SPOT TAKES A ${s.kind.toUpperCase()}`);
+            showToast(`RESERVED FOR THE ${s.kind.toUpperCase()}`);
           }
           it.ty = floorY();
           it.tx = Math.max(30, Math.min(size.w - 30, it.x));
