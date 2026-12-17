@@ -1465,116 +1465,49 @@
   }
   window.downloadVCard = downloadVCard;
 
-  // Print-ready card: 2 pages (front, back) at 3.5 × 2 in + 3 mm bleed; layout lives in #printCard + styles.css
-  const PRINT_CARD_URL = 'https://mayankkatrodia.github.io/GameDev-Portfolio/'; // fixed: printing from localhost must not encode localhost
+  // The card's design is assets/brand/business-card.json, arranged in tools/card-editor.html and drawn by
+  // assets/brand/business-card.js, so the on-screen card, its PNG and the printed card always match the print files.
+  let cardLayout = window.MKCard.DEFAULT;
+  const cardLayoutReady = fetch('assets/brand/business-card.json')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((l) => { if (l) cardLayout = l; })
+    .catch(() => {})
+    .then(fillCardFaces);
+
+  // side: 'front' | 'back'. opts as MKCard.render: trim (crop the bleed), px, fontCss.
+  function businessCardSvg(side, opts = {}) {
+    return window.MKCard.render(cardLayout, side, opts);
+  }
+  window.businessCardSvg = businessCardSvg;
+
+  // The card's fonts load only when the card is shown or printed; the rest of the site doesn't use them.
+  let cardFontsPromise = null;
+  function loadCardFonts() {
+    cardFontsPromise ||= cardLayoutReady.then(() => window.MKCard.loadFonts(cardLayout));
+    return cardFontsPromise;
+  }
+
+  // The on-screen flip card shows exactly the printed design.
+  function fillCardFaces() {
+    document.querySelectorAll('#bcardInner .bcard-face').forEach((face) => {
+      face.innerHTML = businessCardSvg(face.classList.contains('bcard-back') ? 'back' : 'front', { trim: true, fontCss: '' });
+    });
+  }
+
+  // Print: 2 pages (front, back) at 3.5 × 2 in + 3 mm bleed, the same SVGs as the print files.
   async function printBusinessCard() {
-    const qrBox = document.getElementById('printCardQr');
-    if (qrBox && !qrBox.firstChild && window.qrcode) {
-      const qr = window.qrcode(0, 'M');
-      qr.addData(PRINT_CARD_URL);
-      qr.make();
-      qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-    }
     await loadCardFonts(); // printed text must use the card fonts, not fallbacks
+    document.querySelectorAll('#printCard .pc-page').forEach((page, i) => {
+      page.innerHTML = businessCardSvg(i ? 'back' : 'front', { fontCss: '' }).replace(/^<\?xml[^>]*>\s*/, '');
+    });
     document.body.classList.add('print-card');
     window.addEventListener('afterprint', () => document.body.classList.remove('print-card'), { once: true });
     window.print();
   }
   window.printBusinessCard = printBusinessCard;
 
-  // Same design as #printCard, as standalone SVGs in mm: 94.9 × 56.8 = 3.5 × 2 in trim + 3 mm bleed.
-  // Text stays live (fonts load from Google Fonts in browsers); outline it before sending to a print shop.
-  // opts.trim: crop the bleed and fill the container (on-screen card and PNG). opts.fontCss: embedded @font-face rules.
-  function businessCardSvg(side, opts = {}) {
-    const W = 94.9, H = 56.8, L = 9, R = W - 6.5, T = 6.5, B = H - 6.5;
-    const ORANGE = '#FF4D00', WHITE = '#FAFAFA', DIM = '#B8B8C0';
-    const mono = (x, y, size, fill, text, extra = '') =>
-      `<text x="${x}" y="${y}" font-family="'JetBrains Mono', monospace" font-size="${size}" letter-spacing="${(size * 0.06).toFixed(3)}" fill="${fill}"${extra}>${text}</text>`;
-    let body = '';
-    if (side === 'front') {
-      const logoH = 9, logoW = logoH * window.MKLogo.ASPECT;
-      body +=
-        window.MKLogo.buildLogo({ fg: WHITE, accent: ORANGE, id: 'cardlogo', title: false })
-          .replace('<svg ', `<svg x="${L}" y="${T}" width="${logoW.toFixed(2)}" height="${logoH}" `) +
-        mono(R, T + 5.2, 2.117, ORANGE, 'RAJKOT, INDIA', ' text-anchor="end"') +
-        `<text x="${L}" y="30" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="4.94" fill="${WHITE}">MAYANK KATRODIA</text>` +
-        `<text x="${L}" y="35.6" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="4.23" fill="${WHITE}">Game Developer</text>` +
-        mono(L, 39.8, 2.117, DIM, 'Unreal Engine 5 · Unity · 7+ yrs · 40+ shipped titles') +
-        mono(L, B - 0.4, 2.117, DIM, 'Building original games: The Seed · Tidy Up');
-    } else {
-      const contacts = [
-        ['PHONE / WHATSAPP', '+91 99094 00874'],
-        ['EMAIL', 'mayankkatrodia@gmail.com'],
-        ['PORTFOLIO', 'mayankkatrodia.github.io/GameDev-Portfolio'],
-        ['GITHUB', 'github.com/mayankkatrodia'],
-        ['LINKEDIN', 'in/mayank-katrodia-193161a7'],
-      ];
-      contacts.forEach(([label, value], i) => {
-        const y = 10.5 + i * 7.4;
-        body += mono(L, y + 1.6, 1.764, ORANGE, label) + mono(L, y + 4.3, 2.117, WHITE, value);
-      });
-      const qrSize = 16, pad = 1.3, qx = R - qrSize, qy = 17;
-      body += `<rect x="${qx}" y="${qy}" width="${qrSize}" height="${qrSize}" fill="#FFFFFF"/>`;
-      if (window.qrcode) {
-        const qr = window.qrcode(0, 'M');
-        qr.addData(PRINT_CARD_URL);
-        qr.make();
-        const n = qr.getModuleCount(), cell = (qrSize - 2 * pad) / n;
-        let d = '';
-        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
-        body += `<path transform="translate(${qx + pad} ${qy + pad}) scale(${cell.toFixed(5)})" d="${d}" fill="#000000"/>`;
-      }
-      body += mono(R, qy + qrSize + 3.2, 2.117, ORANGE, 'SCAN · PORTFOLIO', ' text-anchor="end"');
-    }
-    const bg = `<rect width="${W}" height="${H}" fill="#0B0B0E"/><rect width="5" height="${H}" fill="${ORANGE}"/>`;
-    if (opts.trim) {
-      const size = opts.px ? `width="${opts.px[0]}" height="${opts.px[1]}"` : 'width="100%" height="100%"';
-      return `<svg xmlns="http://www.w3.org/2000/svg" ${size} viewBox="3 3 ${W - 6} ${H - 6}" role="img" aria-label="Business card ${side}">` +
-        (opts.fontCss ? `<style>${opts.fontCss}</style>` : '') + bg + body + '</svg>';
-    }
-    return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">
-<title>Mayank Katrodia business card (${side}) - 3.5 x 2 in trim + 3 mm bleed</title>
-<style>@import url('${CARD_FONT_CSS.replace(/&/g, '&amp;')}');</style>
-${bg}
-${body}
-</svg>
-`;
-  }
-  window.businessCardSvg = businessCardSvg;
-  const CARD_FONT_CSS = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono&family=Space+Grotesk:wght@700&display=swap';
-
-  // The card keeps its own print fonts; the site doesn't use them, so they load only when the card is shown or printed.
-  let cardFontsPromise = null;
-  function loadCardFonts() {
-    cardFontsPromise ||= new Promise((resolve) => {
-      const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: CARD_FONT_CSS });
-      link.onload = link.onerror = resolve;
-      document.head.appendChild(link);
-    }).then(() => Promise.all(["700 12px 'Space Grotesk'", "italic 12px 'Instrument Serif'", "12px 'JetBrains Mono'"].map((f) => document.fonts.load(f).catch(() => {}))));
-    return cardFontsPromise;
-  }
-
-  // The on-screen flip card shows exactly the printed design.
-  document.querySelectorAll('#bcardInner .bcard-face').forEach((face) => {
-    face.innerHTML = businessCardSvg(face.classList.contains('bcard-back') ? 'back' : 'front', { trim: true });
-  });
-
-  // An SVG drawn into a canvas can't load web fonts, so the PNG embeds them (latin subset) as data URLs.
-  async function cardFontCss() {
-    try {
-      const css = await (await fetch(CARD_FONT_CSS)).text();
-      const latin = css.split('/*').filter((b) => b.startsWith(' latin */')).map((b) => b.slice(' latin */'.length)).join('');
-      const urls = [...new Set(latin.match(/https:[^)'"]+/g) || [])];
-      const data = await Promise.all(urls.map(async (u) => {
-        const blob = await (await fetch(u)).blob();
-        return new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(blob); });
-      }));
-      return urls.reduce((s, u, i) => s.split(u).join(data[i]), latin);
-    } catch {
-      return ''; // offline: PNG falls back to system fonts
-    }
-  }
+  // An SVG drawn into a canvas can't load web fonts, so the PNG embeds them.
+  const cardFontCss = () => cardLayoutReady.then(() => window.MKCard.embeddedFontCss(cardLayout));
 
   // PNG: front above back, 1050 px wide each (300 dpi at 3.5 in).
   let cardPngPromise = null;

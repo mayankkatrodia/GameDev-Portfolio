@@ -1,0 +1,16 @@
+# Scratch files, test screenshots and browser test profiles
+tmp/
+
+# Local AI-assistant settings and design mockups
+.claude/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Tooling
+node_modules/
+*.log
