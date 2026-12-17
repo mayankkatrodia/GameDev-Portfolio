@@ -645,7 +645,33 @@
   }
   // keep the text box's selection when a colour button is pressed
   inspector.addEventListener('mousedown', (e) => { if (e.target.dataset.wrap) e.preventDefault(); });
-  inspector.addEventListener('change', (e) => { if ('wrapPick' in e.target.dataset) wrapSelection(e.target.value.toUpperCase()); });
+  // The "any colour" picker previews live: the first colour wraps the selected words, later ones just retint that tag.
+  // Only the card is redrawn meanwhile (redrawing the panel would close the open picker); one undo step when it closes.
+  let wrapLive = null;
+  inspector.addEventListener('input', (e) => {
+    if (!('wrapPick' in e.target.dataset)) return;
+    const ta = inspector.querySelector('textarea[data-key="text"]'), s = selected();
+    if (!ta || !s) return;
+    if (!wrapLive) {
+      const a = ta.selectionStart, b = ta.selectionEnd;
+      if (a === b) return; // nothing selected: explained when the picker closes
+      wrapLive = { before: json(), a, b, orig: ta.value };
+    }
+    const { a, b, orig } = wrapLive, tag = e.target.value.toUpperCase();
+    s.text = `${orig.slice(0, a)}[${tag}]${orig.slice(a, b)}[/]${orig.slice(b)}`;
+    ta.value = s.text;
+    ta.setSelectionRange(a + tag.length + 2, b + tag.length + 2); // the same words stay selected
+    drawStage();
+  });
+  inspector.addEventListener('change', (e) => {
+    if (!('wrapPick' in e.target.dataset)) return;
+    if (!wrapLive) { wrapSelection(e.target.value.toUpperCase()); return; } // no live preview happened
+    const before = wrapLive.before;
+    wrapLive = null;
+    commit(before);
+    drawLayers();
+    preflight();
+  });
 
   inspector.addEventListener('click', (e) => {
     const t = e.target;
