@@ -1,96 +1,114 @@
-<!doctype html>
-<!-- Source of assets/Mayank-Katrodia-Resume.pdf. After editing, re-export with Edge/Chrome: msedge --headless --no-pdf-header-footer --print-to-pdf=assets/Mayank-Katrodia-Resume.pdf resume/resume.html -->
+﻿<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<title>Mayank Katrodia — Game Developer — Resume</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayank Katrodia - Senior Game Developer</title>
 <style>
-  @page { size: A4; margin: 11mm 14mm; }
+  @page { size: A4; margin: 15mm 17mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 9.4pt; line-height: 1.32; color: #111; }
-  h1 { font-size: 21pt; margin: 0; letter-spacing: 0.01em; }
-  .title { font-size: 11pt; margin: 2px 0 5px; color: #333; }
-  .contact { font-size: 8.8pt; color: #333; }
-  .contact a { color: #111; text-decoration: none; }
-  .bar { height: 3px; background: #FF4D00; margin: 8px 0 2px; }
-  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.08em; color: #C23A00; margin: 9px 0 3px; border-bottom: 1px solid #ddd; padding-bottom: 2px; }
-  .role { display: flex; justify-content: space-between; gap: 12px; margin-top: 5px; }
-  .role b { font-size: 10pt; }
-  .role span { color: #444; white-space: nowrap; }
-  .org { color: #444; margin: 0 0 2px; }
-  ul { margin: 2px 0 0; padding-left: 15px; }
-  li { margin: 1.5px 0; }
-  p { margin: 0; }
-  .skills p { margin: 2px 0; }
-  .note { margin-top: 9px; font-size: 8.8pt; color: #444; }
+  body { margin: 0; color: #202b35; font: 10.8pt/1.36 Arial, sans-serif; }
+  h1, h2, h3, p, ul { margin: 0; }
+  h1 { font-size: 26pt; line-height: 1.1; letter-spacing: -.7pt; }
+  .title { font-size: 13pt; font-weight: bold; color: #853510; margin: 4pt 0 6pt; }
+  .contact, .org { font-size: 10pt; color: #364859; }
+  a { color: #174a68; text-underline-offset: 2px; }
+  h2 { margin: 14pt 0 6pt; font-size: 11pt; color: #853510; letter-spacing: .9pt;
+       text-transform: uppercase; border-bottom: 1pt solid #c8cfd3; padding-bottom: 3pt; }
+  h3 { font-size: 12pt; margin: 10pt 0 1pt; }
+  h2 + h3 { margin-top: 0; }
+  .org { font-weight: bold; margin-bottom: 4pt; }
+  ul { padding-left: 15pt; }
+  li { padding-left: 1pt; margin-top: 3pt; }
+  .skills p + p, .education p + p { margin-top: 3pt; }
+  .next { break-before: page; margin-top: 0; }
+  @media screen {
+    body { max-width: 210mm; padding: 5%; margin: auto; overflow-wrap: anywhere; }
+    .next { margin-top: 14pt; }
+  }
 </style>
 </head>
 <body>
-  <h1>MAYANK KATRODIA</h1>
-  <p class="title">Game Developer — Unreal Engine 5 (Blueprints &amp; C++) · Unity (C#)</p>
-  <p class="contact">
-    Rajkot, Gujarat, India (IST) · +91 99094 00874 · <a href="mailto:mayankkatrodia@gmail.com">mayankkatrodia@gmail.com</a><br />
-    <a href="https://mayankkatrodia.github.io/GameDev-Portfolio/">mayankkatrodia.github.io/GameDev-Portfolio</a> ·
-    <a href="https://github.com/mayankkatrodia">github.com/mayankkatrodia</a> ·
-    <a href="https://www.linkedin.com/in/mayank-katrodia-193161a7">linkedin.com/in/mayank-katrodia-193161a7</a>
-  </p>
-  <div class="bar"></div>
+<h1>Mayank Katrodia</h1>
+<p class="title">Senior Game Developer | Unity &amp; Unreal Engine 5</p>
+<p class="contact">Rajkot, Gujarat, India | <a href="tel:+919909400874">+91 99094 00874</a> | <a href="mailto:mayankkatrodia@gmail.com">mayankkatrodia@gmail.com</a></p>
+<p class="contact">Portfolio: <a href="https://mayankkatrodia.github.io/GameDev-Portfolio/">mayankkatrodia.github.io/GameDev-Portfolio</a> | <a href="https://github.com/mayankkatrodia">github.com/mayankkatrodia</a></p>
+<p class="contact"><a href="https://www.linkedin.com/in/mayank-katrodia-193161a7">linkedin.com/in/mayank-katrodia-193161a7</a></p>
 
-  <h2>Summary</h2>
-  <p>
-    Game developer with 7+ years in the games industry: 5+ years in Unity (C#) and 2 years in Unreal Engine 5 (Blueprints &amp; C++).
-    Built real-time multiplayer chat and voice systems, AI-NPC mobile experiences and custom editor pipelines, and shipped
-    40+ mobile titles to Google Play and the App Store. Now building two original games. Open to studio roles and to
-    publishing or investment partners.
-  </p>
+<h2>Professional Summary</h2>
+<p>Game developer with 7+ years of experience, including 5+ years with Unity and 2 years with Unreal Engine 5. Shipped 40+ mobile games on Android and iOS. Expertise in gameplay programming, mobile optimization and editor tools. Currently developing two original PC games, one powered by a custom engine that simulates up to one million seeds.</p>
 
-  <h2>Experience</h2>
-  <div class="role"><b>Independent Game Developer</b><span>Jul 2026 – Present</span></div>
-  <p class="org">Self-employed · Rajkot</p>
-  <ul>
-    <li><b>The Seed: Planet Destroyer</b> (working title) — incremental living-simulation game on my own Odin / SDL3 / wgpu engine; planets 1–100 built; targeting Steam.</li>
-    <li><b>Tidy Up: Knight Story</b> (working title) — first-person medieval tidying adventure in Unity 6 (C#, URP); vertical-slice stage.</li>
-    <li>Earlier: <b>Shaky Ballz</b> (2019) — Unity mobile game I built alone and published on Google Play as 9Dreamz Games.</li>
-  </ul>
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><b>Game engines:</b> Unity 6 and 2022 LTS, Universal Render Pipeline (URP), Unreal Engine 5, Blueprints</p>
+  <p><b>Programming:</b> C#, C++, Odin, JavaScript, Python, SDL3, wgpu, WGSL</p>
+  <p><b>Engineering:</b> Multithreaded simulation, physics, performance profiling, Unity Editor scripting, build automation, unit testing, automated playtesting, Git, GitHub</p>
+  <p><b>Platforms and integrations:</b> Android, iOS, Windows, Steam Deck, Google Play Asset Delivery, REST APIs, Convai, HeyGen, D-ID</p>
+</div>
 
-  <div class="role"><b>Senior Game Developer</b><span>Jan 2023 – Jul 2026</span></div>
-  <p class="org">JHK Infotech Pvt. Ltd. &amp; Metaverse Development · Rajkot</p>
-  <ul>
-    <li>Built real-time chat and audio systems in Unreal Engine 5 (Blueprints + C++): messaging, emoji, voice and text tags between live players.</li>
-    <li>Developed a UE5 car-showroom mobile app with car showcases, appointment booking, live staff chat and AI-NPC conversations (Convai plugin).</li>
-    <li>Engineered a Unity Editor tool that produces separate, fully configured builds per client from one project, removing duplicate codebases.</li>
-    <li>Built an AI chatbot web app (HeyGen, D-ID APIs) and a Unity 3D product-showcase web app with optimized asset loading and billing flow.</li>
-    <li>Led a 3-person team of 3D artists and UI/UX designers; ran code reviews enforcing MVC, Observer and Object Pooling patterns.</li>
-    <li>Worked directly with clients to turn feature requests into builds; resolved API/plugin blockers within 2–4 hours.</li>
-  </ul>
+<h2>Professional Experience</h2>
+<h3>Independent Game Developer</h3>
+<p class="org">Self-employed | Rajkot, India | Jul 2026 - Present</p>
+<ul>
+  <li>Design, program and playtest two independent PC games, The Seed: Planet Destroyer and Tidy Up: Knight Story.</li>
+  <li>Translate original concepts and client briefs into technical specifications. Use AI-assisted development and code review to implement features and identify code quality issues.</li>
+  <li>Automate unit tests, bot playthroughs and documentation updates. Compare builds to evaluate gameplay changes before moving features beyond the prototype stage.</li>
+</ul>
 
-  <div class="role"><span style="color:#111"><b>Senior Game Developer</b> (promoted from Junior)</span><span>Jan 2020 – Dec 2022</span></div>
-  <p class="org">BooBoo Games / ZHAKAAS GAMES LLP · Ahmedabad</p>
-  <ul>
-    <li>Shipped 40+ hyper-casual Unity titles to Google Play and the App Store, including Pendulum Rush, Ragdoll Escape, Wood Runner and Cop Chase.</li>
-    <li>Programmed gameplay across racing, puzzle, action, mesh-deformation and physics-destruction genres; improved title performance metrics by 30% through rapid prototyping.</li>
-    <li>Led 3D artists and animators to deliver optimized models and animation.</li>
-  </ul>
+<h3>Senior Game Developer</h3>
+<p class="org">JHK Infotech Pvt. Ltd. | Rajkot, India | Jan 2023 - Jul 2026</p>
+<ul>
+  <li>Collaborated with Metaverse Development on interactive 3D applications. Led a team of three artists and UI/UX designers, reviewed code and worked directly with clients to define features.</li>
+  <li>Developed a mobile vehicle showroom in Unreal Engine 5 (UE5) with 3D inspection, appointment booking, live staff chat and conversational AI characters powered by Convai.</li>
+  <li>Built a Unity Editor tool for Chillin Cheetah, a 3D product viewer. Automated client builds from one codebase using profiles for color themes, fonts and images.</li>
+  <li>Redesigned the interface of an existing Toyota configurator and reworked the Unity code for vehicle inspection, model selection and trim comparisons.</li>
+  <li>Integrated HeyGen and D-ID REST APIs for live AI avatar conversations. Built a separate Unity web application with optimized 3D product loading and billing.</li>
+  <li>Resolved third-party API and plugin integration issues within two to four hours.</li>
+</ul>
 
-  <div class="role"><b>Junior Game Developer</b><span>Jul 2019 – Dec 2019</span></div>
-  <p class="org">QBX Solution · Rajkot</p>
-  <ul>
-    <li>Shipped puzzle and action hyper-casual games in Unity with custom gameplay programming.</li>
-  </ul>
+<h2 class="next">Professional Experience (Continued)</h2>
+<h3>Senior Game Developer</h3>
+<p class="org">BooBoo Games / ZHAKAAS GAMES LLP | Ahmedabad, India | Jan 2020 - Dec 2022</p>
+<ul>
+  <li>Promoted from Junior to Senior Game Developer. Shipped 40+ hyper-casual Unity games on Google Play and the App Store, including Pendulum Rush, Ragdoll Escape, Wood Runner and Cop Chase.</li>
+  <li>Used newer Unity features to refine gameplay logic across racing, action and puzzle titles. Implemented real-time mesh deformation, physics-based destruction and percentage-based scoring for slicing mechanics.</li>
+  <li>Reduced Android build sizes and integrated Google Play Asset Delivery to simplify asset distribution and accelerate releases across multiple titles.</li>
+  <li>Led 3D artists and animators in optimizing mobile assets. Directed the animation workflow for a choice-driven life simulation game, working with the animator to refine character movement.</li>
+</ul>
 
-  <h2>Skills</h2>
-  <div class="skills">
-    <p><b>Engines:</b> Unreal Engine 5 (Blueprints, C++), Unity 6 / 2022 LTS (C#, URP, Editor tooling), Godot</p>
-    <p><b>Languages:</b> C++, C#, Python, JavaScript, Odin</p>
-    <p><b>Engineering:</b> gameplay programming, physics, multiplayer networking, profiling &amp; optimization, mobile optimization, OOP, MVC, Observer, Object Pooling</p>
-    <p><b>Tools:</b> Git / GitHub, VS Code, Blender, Affinity Designer, REST APIs, Convai, AI-assisted workflows</p>
-  </div>
+<h3>Junior Game Developer</h3>
+<p class="org">QBX Solution | Rajkot, India | Jul 2019 - Dec 2019</p>
+<ul>
+  <li>Programmed gameplay mechanics in Unity and C# for hyper-casual puzzle and action games released on mobile devices.</li>
+</ul>
 
-  <h2>Education</h2>
-  <div class="role"><span style="color:#111"><b>MCA</b>, Master of Computer Applications — Marwadi University</span><span>2017 – 2019</span></div>
-  <div class="role"><span style="color:#111"><b>BCA</b>, Bachelor of Computer Applications — Saurashtra University</span><span>2014 – 2017</span></div>
-  <div class="role"><span style="color:#111"><b>Unity3D Certificate Course</b> (game engine &amp; C# fundamentals) — Marwadi University</span><span>2019</span></div>
+<h2>Selected Projects</h2>
+<h3>The Seed: Planet Destroyer | Odin, SDL3, wgpu</h3>
+<p class="org">Independent PC game | Alpha | Planned Steam release</p>
+<ul>
+  <li>Built a deterministic, multithreaded engine that updates up to one million seeds 30 times per second. Built the first 100 planets and added hot reloading to test code changes during live simulations.</li>
+  <li>Measured frame times of 7-11 ms on Steam Deck against a 22 ms budget. A saved simulation with one million seeds occupies approximately 83 KB.</li>
+  <li>Created unit tests for progression timing and automated bot playthroughs to compare how seed status effects affect planet destruction.</li>
+</ul>
 
-  <p class="note">Experience letters from every employer are available on request.</p>
+<h3>Tidy Up: Knight Story | Unity 6, C#, URP</h3>
+<p class="org">Independent PC game | Playable vertical slice</p>
+<ul>
+  <li>Developed the first level of a narrative adventure in which players restore a room to recover a knight’s memories. Built reusable Unity packages for object placement, visual hints and level design.</li>
+  <li>Created an editor tool that distributes objects from a seed value so designers can reproduce a room layout and compare changes to placement clues.</li>
+</ul>
+
+<h3>Shaky Ballz | Unity, C#</h3>
+<p class="org">9Dreamz Games | Google Play | 2019</p>
+<ul>
+  <li>Designed, programmed and published the game independently. Implemented lane-based gameplay, level progression, menus, rewarded video ads and leaderboard controls.</li>
+</ul>
+
+<h2>Education and Certification</h2>
+<div class="education">
+  <p><b>Master of Computer Applications (MCA)</b> | Marwadi University | 2017 - 2019</p>
+  <p><b>Bachelor of Computer Applications (BCA)</b> | Saurashtra University | 2014 - 2017</p>
+  <p><b>Unity3D Certificate Course</b> | Marwadi University | 2019</p>
+</div>
 </body>
 </html>

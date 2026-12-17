@@ -23,13 +23,50 @@
   --accent-soft: rgba(255, 77, 0, 0.14);
   --accent-glow: rgba(255, 77, 0, 0.38);
 
-  /* Gizmo Axis Colors */
-  --axis-x: #FF4D00;
-  --axis-y: #22C55E;
-  --axis-z: #3B82F6;
-
+  --preview-shadow: rgba(0, 0, 0, .92);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+[data-indie-id] { scroll-margin-top: 6rem; }
+
+#reel::backdrop { background: rgba(0, 0, 0, .85); }
+body:has(#reel[open]) { overflow: hidden; }
+
+.game-preview {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: clamp(10rem, 15vw, 13rem);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+}
+.game-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.game-preview span {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 3rem 1rem 1rem;
+  background: linear-gradient(transparent, var(--preview-shadow));
+  color: white;
+  font-weight: 700;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+.game-preview small {
+  align-self: center;
+  margin-left: .5rem;
+  white-space: nowrap;
+  font: 600 .8rem 'JetBrains Mono', monospace;
+}
+.game-preview:is(:hover, :focus-visible) { border-color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .game-preview img { transition: transform .45s ease; }
+  .game-preview:hover img { transform: scale(1.04); }
 }
 
 /* Monochrome Mode Override (Toggleable from HUD) */
@@ -273,56 +310,38 @@ html[data-grid="on"] .blueprint-grid-overlay {
   transform: translateY(0);
 }
 
-/* Skill Pill Interactive States */
-.skill-pill {
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-.skill-pill:hover {
-  border-color: var(--text-pure);
+.replay-bar {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) 4rem;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-top: 1px solid var(--border-medium);
+  font: 12px 'JetBrains Mono', monospace;
+  text-transform: uppercase;
   color: var(--text-pure);
-  background-color: rgba(255, 255, 255, 0.06);
 }
-.skill-pill.skill-active {
-  border-color: var(--accent);
-  color: var(--text-pure);
-  background-color: var(--accent-soft);
+.replay-bar button {
+  border: 1px solid var(--border-strong);
+  min-height: 44px;
+  text-transform: inherit;
 }
-
-/* Project Card Highlight when matched by Skill Filter */
-.project-card-highlighted {
-  box-shadow: inset 0 0 0 1px var(--accent);
+.replay-bar button:hover { color: var(--accent); }
+.replay-bar input { width: 100%; accent-color: var(--accent); cursor: ew-resize; height: 44px; }
+.replay-bar output { text-align: right; }
+.lab-note {
+  color: var(--text-silver);
+  font-size: .875rem;
+  line-height: 1.55;
+  border-left: 2px solid var(--accent);
+  padding-left: 14px;
+  margin-bottom: 16px;
 }
-
-/* Custom Range Sliders (for Physics Lab) */
-input[type="range"].engine-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.18);
-  outline: none;
-}
-input[type="range"].engine-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 12px;
-  height: 12px;
-  background: var(--text-pure);
-  border: 1px solid var(--bg-void);
-  cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.15s ease;
-}
-input[type="range"].engine-slider::-webkit-slider-thumb:hover {
-  background: var(--accent);
-  transform: scale(1.15);
-}
-input[type="range"].engine-slider::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
-  border-radius: 0;
-  background: var(--text-pure);
-  border: 1px solid var(--bg-void);
-  cursor: pointer;
+.lab-note strong { display: block; margin-bottom: 4px; color: var(--text-pure); }
+#seedCanvas { touch-action: manipulation; }
+@media (max-width: 480px) {
+  #sandbox .lab-tab { flex: 1; padding-inline: 4px; letter-spacing: 0; }
+  #sandbox .lab-panel > div:last-child { padding: 16px; }
 }
 
 /* Modal & Command Palette Entrance */
@@ -586,3 +605,12 @@ input[type="range"].engine-slider::-moz-range-thumb {
 
 /* MK logo placeholders (filled by assets/brand/mk-logo.js): the wrapper sets the height, the logo keeps its proportions */
 [data-mk-logo] svg { height: 100%; width: auto; display: block; }
+
+#modalMedia.landscape { grid-template-columns: 1fr; }
+#modalMedia.landscape :is(img, video) {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+@media (min-width: 640px) {
+  #modalMedia.landscape { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

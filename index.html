@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mayank Katrodia — Game Developer (UE5 &amp; Unity)</title>
-  <meta name="description" content="Interactive portfolio of Mayank Katrodia — Game Developer with 7+ years in Unreal Engine 5 (Blueprints & C++), Unity (C#), real-time multiplayer systems, physics, and 40+ shipped mobile titles." />
+  <meta name="description" content="Mayank Katrodia is a game developer with 7+ years of experience and 40+ shipped mobile titles. Explore his work in Unity, Unreal Engine 5 and custom game engines." />
 
   <!-- OpenGraph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Mayank Katrodia — Game Developer (UE5 & Unity)" />
-  <meta property="og:description" content="7+ years in the games industry. Unreal Engine 5 (Blueprints & C++), Unity (C#), real-time multiplayer chat & voice, AI-NPC systems, and 40+ shipped titles." />
+  <meta property="og:description" content="Mayank Katrodia is a game developer with 7+ years of experience and 40+ shipped mobile titles. Explore his work in Unity, Unreal Engine 5 and custom game engines." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:url" content="https://mayankkatrodia.github.io/GameDev-Portfolio/" />
   <meta property="og:image" content="https://mayankkatrodia.github.io/GameDev-Portfolio/assets/brand/og-image.png" />
@@ -42,33 +42,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            void: 'var(--bg-void)',
-            surface: 'var(--bg-surface)',
-            surfaceElevated: 'var(--bg-elevated)',
-            muted: 'var(--text-muted)',
-            silver: 'var(--text-silver)',
-            chalk: 'var(--text-chalk)',
-            pure: 'var(--text-pure)',
-          },
-          fontFamily: {
-            serif: ['Instrument Serif', 'Georgia', 'serif'],
-            sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
-
+  <link rel="stylesheet" href="assets/utilities.css">
   <!-- Custom Engine Viewport Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=2026-12-08b" />
+  <link rel="stylesheet" href="styles.css?v=2026-12-16e" />
 </head>
 <body class="bg-void text-chalk antialiased">
 
@@ -97,7 +73,6 @@
           <a href="#games" data-section="games" class="nav-link hover:text-pure"><span class="text-accent mr-1">★</span>Games</a>
           <a href="#work" data-section="work" class="nav-link hover:text-pure">Work</a>
           <a href="#sandbox" data-section="sandbox" class="nav-link hover:text-pure">Lab</a>
-          <a href="#systems" data-section="systems" class="nav-link hover:text-pure">Systems</a>
           <a href="#experience" data-section="experience" class="nav-link hover:text-pure">Experience</a>
           <a href="#contact" data-section="contact" class="nav-link hover:text-pure">Contact</a>
         </nav>
@@ -156,10 +131,9 @@
       <a href="#games" class="mobile-nav-link block px-3 py-2.5 text-accent hover:bg-pure hover:text-void transition-colors">★ My Games</a>
       <a href="#work" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">01. Work</a>
       <a href="#sandbox" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">02. Engine Lab</a>
-      <a href="#systems" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">03. Systems</a>
-      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">04. Experience</a>
-      <a href="#credentials" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">05. Credentials</a>
-      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">06. Contact</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">03. Experience</a>
+      <a href="#credentials" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">04. Credentials</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:bg-pure hover:text-void transition-colors">05. Contact</a>
       <div class="pt-3 border-t hairline flex gap-2">
         <button
           type="button"
@@ -194,7 +168,7 @@
           <!-- Status Badge -->
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 border hairline-strong bg-surface/90 backdrop-blur-sm font-mono text-[12.5px] tracking-[0.15em] uppercase text-pure">
             <span class="w-2 h-2 rounded-full pulse-accent"></span>
-            <span>INDEPENDENT GAME DEVELOPER // RAJKOT, IN</span>
+            <span>RAJKOT, INDIA</span>
           </div>
 
           <!-- Real-Time Viewport Telemetry + Mode Controls -->
@@ -228,40 +202,24 @@
 
       <!-- Main Editorial Hero Content -->
       <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 my-auto py-8 sm:py-12">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div class="lg:col-span-9 space-y-5">
-            <p class="font-mono text-xs tracking-[0.22em] text-accent uppercase">
-              [VIEWPORT_00] // REAL-TIME SYSTEMS &amp; GAMEPLAY ARCHITECTURE
-            </p>
-
-            <h1 class="font-sans text-5xl sm:text-7xl lg:text-[86px] font-bold tracking-[-0.04em] text-pure leading-[0.93] uppercase">
-              Mayank<br class="sm:hidden" /> Katrodia
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <p class="font-mono text-xs tracking-[0.18em] text-accent uppercase">Independent Game Developer</p>
+            <h1 class="text-[clamp(3rem,7.5vw,6.5rem)] font-bold tracking-[-0.04em] text-pure leading-[0.93] uppercase">
+              Mayank<br> Katrodia
             </h1>
-
-            <p class="text-xl sm:text-3xl lg:text-4xl text-chalk font-light leading-snug pt-1">
-              <span class="font-serif italic text-pure text-2xl sm:text-4xl lg:text-[44px] pr-1">Game Developer</span>
-              <span class="text-muted mx-1">—</span>
-              <span class="font-sans font-medium text-pure">Unreal Engine 5</span>
-              <span class="font-serif italic text-silver">(Blueprints &amp; C++)</span>
-              <span class="text-muted mx-1.5">&bull;</span>
-              <span class="font-sans font-medium text-pure">Unity</span>
-            </p>
-
-            <p class="text-sm sm:text-base lg:text-lg text-silver max-w-2xl leading-relaxed pt-1">
-              7+ years in the games industry — 5+ years in Unity (C#) and 2 years in Unreal Engine 5 (Blueprints &amp; C++). Architected real-time multiplayer chat &amp; voice systems, AI-NPC mobile experiences, custom editor pipelines, and shipped 40+ mobile titles to Google Play and the App Store.
-            </p>
-            <p class="text-sm sm:text-base text-pure max-w-2xl leading-relaxed">
-              Now building two original games — <strong>The Seed: Planet Destroyer</strong> and <strong>Tidy Up: Knight Story</strong>.
-              <span class="text-accent">Open to publishing &amp; investment partners and studio roles.</span>
+            <p class="font-serif italic text-3xl sm:text-4xl text-chalk">Unreal Engine 5 <span class="text-accent">&amp;</span> Unity</p>
+            <p class="text-base sm:text-lg text-chalk max-w-lg leading-relaxed">
+              I develop games and tools in Unity and Unreal Engine 5. My current projects include a custom engine that simulates up to a million seeds and a narrative game about restoring a knight’s memories.
             </p>
 
             <!-- Primary & Secondary CTAs -->
             <div class="flex flex-wrap items-center gap-3 pt-4">
               <a
-                href="#games"
+                href="#sandbox" data-demo="labSeed"
                 class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-pure text-void font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest hover:bg-accent hover:text-pure transition-colors duration-200"
               >
-                <span>See My Games</span>
+                <span>Play a demo</span>
                 <span aria-hidden="true">↓</span>
               </a>
 
@@ -270,53 +228,22 @@
                 class="inline-flex items-center gap-2 px-5 py-3.5 border hairline-strong bg-surface/90 text-pure font-mono text-xs sm:text-sm uppercase tracking-widest hover:border-accent hover:text-accent transition-colors duration-200"
               >
                 <span class="w-1.5 h-1.5 bg-accent"></span>
-                <span>Studio Work</span>
+                <span>View Projects</span>
               </a>
-
-              <button
-                type="button"
-                onclick="openBusinessCardModal()"
-                class="inline-flex items-center gap-2 px-5 py-3.5 border hairline bg-surface/90 text-chalk font-mono text-xs sm:text-sm uppercase tracking-widest hover:border-pure hover:text-pure transition-colors duration-200"
-              >
-                <span>Business Card</span>
-              </button>
-
-              <div class="flex items-center gap-2">
-                <a
-                  href="https://github.com/mayankkatrodia"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  class="px-4 py-3.5 border hairline bg-surface/90 font-mono text-xs uppercase tracking-widest text-silver hover:border-pure hover:text-pure transition-colors"
-                >
-                  GH ↗
-                </a>
-                <a
-                  href="https://linkedin.com/in/mayank-katrodia-193161a7"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  class="px-4 py-3.5 border hairline bg-surface/90 font-mono text-xs uppercase tracking-widest text-silver hover:border-pure hover:text-pure transition-colors"
-                >
-                  IN ↗
-                </a>
-              </div>
+              <a href="assets/Mayank-Katrodia-Resume.pdf" download class="py-3 font-mono text-xs uppercase tracking-widest text-chalk hover:text-accent">Résumé ↓</a>
             </div>
           </div>
 
-          <!-- Right Corner: 3D Axis Gizmo & Coordinates Widget -->
-          <div class="hidden lg:flex lg:col-span-3 flex-col items-end justify-end space-y-4">
-            <div class="border hairline bg-surface/85 backdrop-blur-sm p-4 w-52 crosshair-box">
-              <div class="flex items-center justify-between font-mono text-[11.5px] text-muted uppercase tracking-widest mb-2">
-                <span>AXIS GIZMO</span>
-                <span class="text-accent">LIVE</span>
-              </div>
-              <canvas id="gizmoCanvas" width="176" height="96" class="w-full h-24"></canvas>
-              <div class="pt-2 mt-2 border-t hairline flex items-center justify-between font-mono text-[11.5px] text-silver tabular-nums">
-                <span>22.3039° N</span>
-                <span>70.8022° E</span>
-              </div>
-            </div>
+          <div class="lg:col-span-5 space-y-3">
+            <p class="font-mono text-xs uppercase tracking-widest text-chalk">Watch gameplay</p>
+            <a class="game-preview" data-reel href="assets/indie/seed.mp4">
+              <img src="assets/indie/project-1-planetlevel.webp" alt="">
+              <span>The Seed: Planet Destroyer <small>▶ 0:17</small></span>
+            </a>
+            <a class="game-preview" data-reel href="assets/indie/tidy.mp4">
+              <img src="assets/indie/project-2-gameplay1.webp" alt="">
+              <span>Tidy Up: Knight Story <small>▶ 0:16</small></span>
+            </a>
           </div>
         </div>
       </div>
@@ -357,23 +284,19 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
           <div>
-            <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-2">[00] // ORIGINAL IP</p>
+            <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-2">[00] // INDEPENDENT DEVELOPMENT</p>
             <h2 class="text-3xl sm:text-5xl font-bold text-pure tracking-tight">
-              My <span class="font-serif italic font-normal text-chalk">Games</span>
+              Original <span class="font-serif italic font-normal text-chalk">Games</span>
             </h2>
             <p class="text-sm sm:text-base text-silver max-w-2xl leading-relaxed mt-3">
-              Two original games I design and build myself — one on a custom engine, one in Unity.
-              Each card shows the pitch, the core loop, the tech and where it stands today.
-            </p>
-            <p class="font-mono text-[12.5px] text-muted leading-relaxed mt-2 max-w-2xl">
-              Both games are unreleased and in private development. Names are working titles and may change; prices and platforms are current plans.
+              Both games are in development. Explore the footage or try a simplified version of each core mechanic in your browser. Titles, platforms and pricing are provisional.
             </p>
           </div>
           <div class="border border-accent bg-accent-soft p-4 max-w-sm">
-            <p class="font-mono text-[11.5px] text-accent uppercase tracking-widest">Looking for</p>
+            <p class="font-mono text-[11.5px] text-accent uppercase tracking-widest">Open to</p>
             <ul class="mt-2 space-y-1 text-sm text-pure">
-              <li>— Publishing &amp; investment partners</li>
-              <li>— Full-time or contract studio roles</li>
+              <li>Publishing and investment partnerships</li>
+              <li>Full-time and contract studio roles</li>
             </ul>
             <a href="#contact" class="inline-block mt-3 font-mono text-[12.5px] uppercase tracking-widest text-pure underline hover:text-accent">Get in touch →</a>
           </div>
@@ -389,25 +312,19 @@
         <!-- Section Header + Filter Tabs -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
           <div>
-            <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-2">[01] // ARCHITECTURE &amp; SHIPPED SYSTEMS</p>
+            <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-2">[01] // GAMES, TOOLS &amp; INTERACTIVE APPLICATIONS</p>
             <h2 class="text-3xl sm:text-5xl font-bold text-pure tracking-tight">
-              Selected <span class="font-serif italic font-normal text-chalk">Works</span>
+              Selected <span class="font-serif italic font-normal text-chalk">Projects</span>
             </h2>
           </div>
 
           <!-- Filter Tabs with Live Counts -->
           <div id="projectFilters" class="flex flex-wrap gap-2">
-            <button data-filter="ALL" class="filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[12.5px] font-semibold uppercase tracking-widest transition-colors">ALL (05)</button>
-            <button data-filter="UNREAL ENGINE 5" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[12.5px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">UE5 (02)</button>
-            <button data-filter="UNITY" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[12.5px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">UNITY (03)</button>
+            <button data-filter="ALL" class="filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[12.5px] font-semibold uppercase tracking-widest transition-colors">ALL (06)</button>
+            <button data-filter="UNREAL ENGINE 5" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[12.5px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">UE5 (01)</button>
+            <button data-filter="UNITY" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[12.5px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">UNITY (05)</button>
             <button data-filter="AI & WEB" class="filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[12.5px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">AI &amp; WEB (02)</button>
           </div>
-        </div>
-
-        <!-- Active Skill Filter Indicator (shown when a skill is clicked in Systems section) -->
-        <div id="activeSkillBanner" class="hidden mb-6 px-4 py-2.5 border border-accent bg-accent-soft flex items-center justify-between font-mono text-xs text-pure">
-          <span>HIGHLIGHTING PROJECTS USING: <strong id="activeSkillName" class="text-accent uppercase"></strong></span>
-          <button type="button" onclick="clearSkillHighlight()" class="underline hover:text-accent uppercase tracking-widest text-[12.5px]">CLEAR</button>
         </div>
 
         <!-- Architectural Hairline Grid of Project Cards -->
@@ -415,7 +332,7 @@
       </div>
     </section>
 
-    <!-- ==================== [02] INTERACTIVE PHYSICS & OBJECT POOLING LAB ==================== -->
+    <!-- ==================== [02] PLAYABLE GAME MECHANICS ==================== -->
     <section id="sandbox" class="py-20 sm:py-28 border-b hairline bg-surface">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
@@ -426,24 +343,28 @@
             </h2>
           </div>
           <p class="text-sm text-silver max-w-md leading-relaxed">
-            Small playable demos of systems I build in real projects — recreated in zero-dependency vanilla JS so you can try them right here in the browser.
+            Explore two gameplay mechanics from my current projects. I recreated each in JavaScript so you can try it directly in your browser.
           </p>
         </div>
 
         <!-- Lab demo tabs -->
         <div role="tablist" aria-label="Lab demos" class="flex flex-wrap gap-2 mb-4 reveal">
-          <button role="tab" aria-selected="true" data-lab-tab="labPhysics" class="lab-tab px-3.5 py-3 sm:py-2 border touch-manipulation font-mono text-[12.5px] uppercase tracking-widest transition-colors">01 · Physics &amp; Pooling</button>
-          <button role="tab" aria-selected="false" data-lab-tab="labSeed" class="lab-tab px-3.5 py-3 sm:py-2 border touch-manipulation font-mono text-[12.5px] uppercase tracking-widest transition-colors">02 · Seed Swarm</button>
-          <button role="tab" aria-selected="false" data-lab-tab="labTidy" class="lab-tab px-3.5 py-3 sm:py-2 border touch-manipulation font-mono text-[12.5px] uppercase tracking-widest transition-colors">03 · Tidy Placement</button>
+          <button role="tab" aria-selected="true" data-lab-tab="labSeed" class="lab-tab px-3.5 py-3 sm:py-2 border touch-manipulation font-mono text-[12.5px] uppercase tracking-widest transition-colors">01 · Seed Swarm</button>
+          <button role="tab" aria-selected="false" data-lab-tab="labTidy" class="lab-tab px-3.5 py-3 sm:py-2 border touch-manipulation font-mono text-[12.5px] uppercase tracking-widest transition-colors">02 · Tidy Placement</button>
         </div>
 
-        <!-- Demo 02: Seed swarm (from The Seed: Planet Destroyer) -->
-        <div id="labSeed" role="tabpanel" class="lab-panel hidden grid-cols-1 lg:grid-cols-12 border hairline bg-void crosshair-box">
+        <!-- Demo 01: Seed swarm (from The Seed: Planet Destroyer) -->
+        <div id="labSeed" role="tabpanel" class="lab-panel grid grid-cols-1 lg:grid-cols-12 border hairline bg-void crosshair-box">
           <div class="lg:col-span-8 relative border-b lg:border-b-0 lg:border-r hairline">
             <div class="absolute top-3 left-3 z-10 pointer-events-none font-mono text-[11.5px] uppercase tracking-widest">
-              <span class="px-2.5 py-1 bg-void/85 border hairline text-silver">CLICK THE PLANET TO PLANT A SEED</span>
+              <span class="px-2.5 py-1 bg-void/85 border hairline text-silver">TAP TO PLANT A SEED</span>
             </div>
-            <canvas id="seedCanvas" class="w-full h-[300px] sm:h-[420px] block cursor-crosshair"></canvas>
+            <canvas aria-label="Planet cross-section. Tap to plant or use the Plant 5 button." id="seedCanvas" class="w-full h-[300px] sm:h-[420px] block cursor-crosshair"></canvas>
+            <div class="replay-bar">
+              <button type="button" id="seedPlayback">Pause</button>
+              <input type="range" min="0" max="0" value="0" id="seedTime" aria-label="Inspect the last eight seconds of the swarm">
+              <output for="seedTime" id="seedClock">0.0 s</output>
+            </div>
           </div>
           <div class="lg:col-span-4 p-6 flex flex-col justify-between bg-surface/60 space-y-6">
             <div>
@@ -452,7 +373,7 @@
                 <span class="font-mono text-[11.5px] text-accent uppercase tracking-widest">FROM: THE SEED</span>
               </div>
               <p class="text-sm text-silver leading-relaxed mb-5">
-                Seeds dig through layered tiles toward the core. Each hit costs life; breaking a tile can breed a new seed, so the swarm grows as it digs. A simplified version of the simulation in <span class="text-pure">The Seed: Planet Destroyer</span>.
+                Guide the swarm to the core. Each hit costs a seed some of its life, and breaking a tile can produce another seed. Plant along an existing path to reach deeper layers.
               </p>
               <div class="grid grid-cols-2 gap-3">
                 <div class="p-3 border hairline bg-void/70"><p class="font-mono text-[11.5px] text-muted uppercase">Seeds Alive</p><p id="seedAlive" class="font-mono text-xl font-semibold text-accent tabular-nums mt-0.5">0</p></div>
@@ -461,6 +382,7 @@
                 <div class="p-3 border hairline bg-void/70"><p class="font-mono text-[11.5px] text-muted uppercase">Core</p><p id="seedCore" class="font-mono text-xl font-semibold text-pure mt-0.5">SEALED</p></div>
               </div>
             </div>
+            <p class="lab-note"><strong>Simulation design</strong>The game simulates up to a million seeds at 30 updates per second. This demo supports 260. Rewind up to eight seconds to inspect a collision or plant a seed and change the outcome.</p>
             <div class="grid grid-cols-2 gap-2.5 pt-4 border-t hairline">
               <button id="seedPlantBtn" type="button" class="py-2.5 px-3 bg-pure text-void font-mono text-[12.5px] font-semibold uppercase tracking-widest hover:bg-accent hover:text-pure transition-colors">+ PLANT 5</button>
               <button id="seedResetBtn" type="button" class="py-2.5 px-3 border hairline bg-void text-silver font-mono text-[12.5px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">NEW PLANET</button>
@@ -468,11 +390,11 @@
           </div>
         </div>
 
-        <!-- Demo 03: Tidy placement (from Tidy Up: Knight Story) -->
+        <!-- Demo 02: Tidy placement (from Tidy Up: Knight Story) -->
         <div id="labTidy" role="tabpanel" class="lab-panel hidden grid-cols-1 lg:grid-cols-12 border hairline bg-void crosshair-box">
           <div class="lg:col-span-8 relative border-b lg:border-b-0 lg:border-r hairline">
             <div class="absolute top-3 left-3 z-10 pointer-events-none font-mono text-[11.5px] uppercase tracking-widest">
-              <span class="px-2.5 py-1 bg-void/85 border hairline text-silver">DRAG EACH OBJECT TO ITS SPOT ON THE SHELF</span>
+              <span class="px-2.5 py-1 bg-void/85 border hairline text-silver">DRAG OBJECTS TO THE SHELF</span>
             </div>
             <canvas id="tidyCanvas" class="w-full h-[300px] sm:h-[420px] block cursor-grab touch-none"></canvas>
           </div>
@@ -483,7 +405,7 @@
                 <span class="font-mono text-[11.5px] text-accent uppercase tracking-widest">FROM: TIDY UP</span>
               </div>
               <p class="text-sm text-silver leading-relaxed mb-5">
-                Every object has a kind and a home spot. Carry it near the shelf and a ghost shows where it goes; drop it on the right spot and it glides in and locks. The wrong spot refuses it. Finishing the set restores the goddess's power — the core loop of <span class="text-pure">Tidy Up: Knight Story</span>.
+                Return each object to its place on the shelf. An outline appears as you approach the correct position. Release the object to place it and restore Goddess Power.
               </p>
               <div class="grid grid-cols-2 gap-3">
                 <div class="p-3 border hairline bg-void/70"><p class="font-mono text-[11.5px] text-muted uppercase">Set Progress</p><p id="tidySet" class="font-mono text-xl font-semibold text-pure tabular-nums mt-0.5">0 / 5</p></div>
@@ -495,217 +417,20 @@
               </div>
             </div>
             <div class="pt-4 border-t hairline">
+              <p class="lab-note"><strong>Placement design</strong>I built the placement rules independently of the room artwork. My Unity Editor tool uses a seed value to reproduce the same layout when I test different clues.</p>
               <button id="tidyResetBtn" type="button" class="w-full py-2.5 px-3 bg-pure text-void font-mono text-[12.5px] font-semibold uppercase tracking-widest hover:bg-accent hover:text-pure transition-colors">SCATTER AGAIN</button>
             </div>
           </div>
         </div>
 
-        <!-- Demo 01: Physics & object pooling -->
-        <div id="labPhysics" role="tabpanel" class="lab-panel grid grid-cols-1 lg:grid-cols-12 border hairline bg-void crosshair-box">
-          <!-- Interactive Canvas Viewport -->
-          <div class="lg:col-span-8 relative border-b lg:border-b-0 lg:border-r hairline">
-            <!-- Viewport Top Overlay -->
-            <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between pointer-events-none font-mono text-[11.5px] uppercase tracking-widest">
-              <span class="px-2.5 py-1 bg-void/85 border hairline text-silver">
-                CLICK / DRAG TO LAUNCH BODIES
-              </span>
-              <span id="simPoolBadge" class="px-2.5 py-1 bg-accent-soft border border-accent text-pure">
-                POOLING: ENABLED
-              </span>
-            </div>
-
-            <canvas id="physicsCanvas" class="w-full h-[280px] sm:h-[420px] block cursor-crosshair touch-none"></canvas>
-          </div>
-
-          <!-- Live Profiler & Controls Panel -->
-          <div class="lg:col-span-4 p-6 flex flex-col justify-between bg-surface/60 space-y-6">
-            <div>
-              <div class="flex items-center justify-between pb-3 border-b hairline mb-5">
-                <span class="font-mono text-xs uppercase tracking-widest text-pure font-semibold">LIVE PROFILER</span>
-                <span class="font-mono text-[11.5px] text-accent uppercase tracking-widest">60HZ FIXED STEP</span>
-              </div>
-
-              <!-- Telemetry Readouts -->
-              <div class="grid grid-cols-2 gap-3 mb-6">
-                <div class="p-3 border hairline bg-void/70">
-                  <p class="font-mono text-[11.5px] text-muted uppercase">Active Bodies</p>
-                  <p id="simActive" class="font-mono text-xl font-semibold text-pure tabular-nums mt-0.5">0</p>
-                </div>
-                <div class="p-3 border hairline bg-void/70">
-                  <p class="font-mono text-[11.5px] text-muted uppercase">Pool Reused</p>
-                  <p id="simReused" class="font-mono text-xl font-semibold text-accent tabular-nums mt-0.5">0</p>
-                </div>
-                <div class="p-3 border hairline bg-void/70">
-                  <p class="font-mono text-[11.5px] text-muted uppercase">Heap Allocs</p>
-                  <p id="simAllocs" class="font-mono text-xl font-semibold text-pure tabular-nums mt-0.5">0</p>
-                </div>
-                <div class="p-3 border hairline bg-void/70">
-                  <p class="font-mono text-[11.5px] text-muted uppercase">Collisions</p>
-                  <p id="simCollisions" class="font-mono text-xl font-semibold text-pure tabular-nums mt-0.5">0</p>
-                </div>
-              </div>
-
-              <!-- Sliders -->
-              <div class="space-y-4">
-                <div>
-                  <div class="flex justify-between font-mono text-[12.5px] uppercase tracking-wider mb-2">
-                    <span class="text-silver">Gravity</span>
-                    <span id="gravityVal" class="text-pure tabular-nums">0.45 G</span>
-                  </div>
-                  <input id="gravitySlider" type="range" min="0" max="120" value="45" class="w-full engine-slider" />
-                </div>
-
-                <div>
-                  <div class="flex justify-between font-mono text-[12.5px] uppercase tracking-wider mb-2">
-                    <span class="text-silver">Restitution (Bounce)</span>
-                    <span id="bounceVal" class="text-pure tabular-nums">0.78</span>
-                  </div>
-                  <input id="bounceSlider" type="range" min="20" max="98" value="78" class="w-full engine-slider" />
-                </div>
-              </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="space-y-2.5 pt-4 border-t hairline">
-              <div class="grid grid-cols-2 gap-2.5">
-                <button
-                  id="simBurstBtn"
-                  type="button"
-                  class="py-2.5 px-3 bg-pure text-void font-mono text-[12.5px] font-semibold uppercase tracking-widest hover:bg-accent hover:text-pure transition-colors"
-                >
-                  + BURST (12)
-                </button>
-                <button
-                  id="simPoolToggleBtn"
-                  type="button"
-                  class="py-2.5 px-3 border border-accent bg-accent-soft text-pure font-mono text-[12.5px] uppercase tracking-widest hover:bg-accent transition-colors"
-                >
-                  POOL: ON
-                </button>
-              </div>
-              <button
-                id="simClearBtn"
-                type="button"
-                class="w-full py-2 border hairline bg-void text-silver font-mono text-[12.5px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors"
-              >
-                RESET SIMULATION
-              </button>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- ==================== [03] TECHNICAL SYSTEMS & SKILLS MATRIX ==================== -->
-    <section id="systems" class="py-20 sm:py-28 border-b hairline">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-12 reveal">
-          <div>
-            <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-2">[03] // SPECIFICATION SHEET</p>
-            <h2 class="text-3xl sm:text-5xl font-bold text-pure tracking-tight">
-              Technical <span class="font-serif italic font-normal text-chalk">Systems</span>
-            </h2>
-          </div>
-          <p class="font-mono text-xs text-muted uppercase tracking-widest">
-            CLICK ANY TECHNOLOGY TO HIGHLIGHT RELATED PROJECTS ↑
-          </p>
-        </div>
-
-        <!-- 5-Category Architectural Spec-Sheet Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 border-t border-l hairline crosshair-box reveal">
-          <!-- 01. Unreal Engine 5 -->
-          <div class="lg:col-span-2 p-6 sm:p-7 border-r border-b hairline bg-surface/70 spotlight-card">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-sans text-base font-semibold text-pure uppercase tracking-wider">Unreal Engine 5</h3>
-              <span class="font-mono text-[12.5px] text-accent">SYS.01</span>
-            </div>
-            <p class="font-mono text-[12.5px] text-muted mb-5">02 YRS PRODUCTION // REAL-TIME &amp; MOBILE</p>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" data-skill="Blueprints" class="skill-pill px-2.5 py-1 border hairline-medium bg-surfaceElevated font-mono text-xs text-pure">Blueprints</button>
-              <button type="button" data-skill="C++" class="skill-pill px-2.5 py-1 border hairline-medium bg-surfaceElevated font-mono text-xs text-pure">C++</button>
-              <button type="button" data-skill="Unreal Engine 5" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Gameplay Systems</button>
-              <button type="button" data-skill="Voice & Audio" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Real-Time Chat &amp; Voice</button>
-              <button type="button" data-skill="Convai AI Plugin" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Convai AI Plugin</button>
-              <button type="button" data-skill="Mobile Builds" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Mobile Builds</button>
-            </div>
-          </div>
-
-          <!-- 02. Unity & Other Engines -->
-          <div class="lg:col-span-2 p-6 sm:p-7 border-r border-b hairline bg-surface/70 spotlight-card">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-sans text-base font-semibold text-pure uppercase tracking-wider">Unity &amp; Engines</h3>
-              <span class="font-mono text-[12.5px] text-accent">SYS.02</span>
-            </div>
-            <p class="font-mono text-[12.5px] text-muted mb-5">05+ YRS PRODUCTION // 40+ SHIPPED TITLES</p>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" data-skill="Unity" class="skill-pill px-2.5 py-1 border hairline-medium bg-surfaceElevated font-mono text-xs text-pure">Unity (Unity 6 / 2022 LTS)</button>
-              <button type="button" data-skill="C#" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">C#</button>
-              <button type="button" data-skill="Custom Editor Tooling" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Custom Editor Tooling</button>
-              <button type="button" data-skill="Godot" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Godot</button>
-            </div>
-          </div>
-
-          <!-- 03. Languages -->
-          <div class="lg:col-span-2 p-6 sm:p-7 border-r border-b hairline bg-surface/70 spotlight-card">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-sans text-base font-semibold text-pure uppercase tracking-wider">Languages</h3>
-              <span class="font-mono text-[12.5px] text-accent">SYS.03</span>
-            </div>
-            <p class="font-mono text-[12.5px] text-muted mb-5">NATIVE, MANAGED &amp; SCRIPTING</p>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" data-skill="C++" class="skill-pill px-2.5 py-1 border hairline-medium bg-surfaceElevated font-mono text-xs text-pure">C++</button>
-              <button type="button" data-skill="C#" class="skill-pill px-2.5 py-1 border hairline-medium bg-surfaceElevated font-mono text-xs text-pure">C#</button>
-              <button type="button" data-skill="Blueprints" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Blueprints</button>
-              <button type="button" data-skill="Python" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Python</button>
-              <button type="button" data-skill="JavaScript" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">JavaScript</button>
-            </div>
-          </div>
-
-          <!-- 04. Core Engineering -->
-          <div class="md:col-span-2 lg:col-span-4 p-6 sm:p-7 border-r border-b hairline bg-surface/70 spotlight-card">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-sans text-base font-semibold text-pure uppercase tracking-wider">Core Engineering &amp; Architecture</h3>
-              <span class="font-mono text-[12.5px] text-accent">SYS.04</span>
-            </div>
-            <p class="font-mono text-[12.5px] text-muted mb-5">SYSTEMS DESIGN, PHYSICS &amp; PERFORMANCE PROFILING</p>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" data-skill="Unity" class="skill-pill px-2.5 py-1 border hairline-medium bg-surfaceElevated font-mono text-xs text-pure">Gameplay Programming</button>
-              <button type="button" data-skill="Physics" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Physics</button>
-              <button type="button" data-skill="Multiplayer Networking" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Multiplayer Networking</button>
-              <button type="button" data-skill="Mobile Optimization" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Profiling &amp; Optimization</button>
-              <button type="button" data-skill="Mobile Optimization" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Mobile Optimization</button>
-              <span class="px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">OOP</span>
-              <span class="px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">MVC</span>
-              <span class="px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Observer</span>
-              <a href="#sandbox" class="skill-pill px-2.5 py-1 border border-accent/50 bg-accent-soft font-mono text-xs text-pure">Object Pooling ↗</a>
-            </div>
-          </div>
-
-          <!-- 05. Tools & AI Workflows -->
-          <div class="md:col-span-2 lg:col-span-2 p-6 sm:p-7 border-r border-b hairline bg-surface/70 spotlight-card">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-sans text-base font-semibold text-pure uppercase tracking-wider">Tools &amp; AI Workflows</h3>
-              <span class="font-mono text-[12.5px] text-accent">SYS.05</span>
-            </div>
-            <p class="font-mono text-[12.5px] text-muted mb-5">PIPELINE, 3D ASSETS &amp; AI ACCELERATION</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Git / GitHub</span>
-              <span class="px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">VS Code</span>
-              <button type="button" data-skill="Blender" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Blender</button>
-              <button type="button" data-skill="Affinity Designer" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">Affinity Designer</button>
-              <button type="button" data-skill="REST APIs" class="skill-pill px-2.5 py-1 border hairline bg-void font-mono text-xs text-chalk">REST APIs</button>
-              <button type="button" data-skill="AI-Assisted Workflows" class="skill-pill px-2.5 py-1 border hairline-medium bg-surfaceElevated font-mono text-xs text-pure">AI-Assisted Workflows</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== [04] EXPERIENCE TIMELINE ==================== -->
+    <!-- ==================== [03] EXPERIENCE TIMELINE ==================== -->
     <section id="experience" class="py-20 sm:py-28 border-b hairline bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-14 reveal">
-          <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-2">[04] // CHRONOLOGY</p>
+          <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-2">[03] // CHRONOLOGY</p>
           <h2 class="text-3xl sm:text-5xl font-bold text-pure tracking-tight">
             Experience <span class="font-serif italic font-normal text-chalk">Timeline</span>
           </h2>
@@ -723,25 +448,25 @@
                 </div>
                 <span class="font-mono text-xs px-2.5 py-1 border border-accent bg-accent-soft text-pure self-start">Jul 2026 – Present</span>
               </div>
+              <div class="lab-note mt-5">
+                <strong>AI-Assisted Game &amp; App Development</strong>
+                I turn client briefs and original concepts into technical specifications. I use AI to help implement features and automate testing, code review and documentation updates. I compare builds against the design goals and commit features to Git once they move beyond the prototype stage.
+              </div>
               <ul class="mt-5 space-y-3 text-sm text-chalk leading-relaxed">
                 <li class="flex items-start gap-3">
                   <span class="font-mono text-accent mt-0.5">—</span>
-                  <span>Designing and developing original game projects end to end, from concept and gameplay programming to release.</span>
+                  <span><a href="#indie-01" class="text-pure underline hover:text-accent">The Seed: Planet Destroyer</a> — I built the simulation engine in Odin using SDL3 and wgpu. The first 100 planets are complete, and I plan to release the game on Steam.</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <span class="font-mono text-accent mt-0.5">—</span>
-                  <span><a href="#games" class="text-pure underline hover:text-accent">The Seed: Planet Destroyer</a> — incremental living-simulation game on my own Odin / SDL3 / wgpu engine, planets 1–100 built, targeting Steam.</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="font-mono text-accent mt-0.5">—</span>
-                  <span><a href="#games" class="text-pure underline hover:text-accent">Tidy Up: Knight Story</a> — first-person medieval tidying adventure in Unity 6 (C#, URP), at vertical-slice stage.</span>
+                  <span><a href="#indie-02" class="text-pure underline hover:text-accent">Tidy Up: Knight Story</a> — I developed a playable vertical slice in Unity 6 using C# and the Universal Render Pipeline. The first level introduces the placement mechanics and narrative.</span>
                 </li>
               </ul>
               <div class="mt-5 pt-4 border-t hairline flex flex-wrap gap-1.5">
-                <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">UE5</span>
+                <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">Odin</span>
                 <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">Unity</span>
-                <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">C++ / C#</span>
-                <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">AI Workflows</span>
+                <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">C#</span>
+                <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">SDL3 / wgpu</span>
               </div>
             </div>
           </article>
@@ -753,7 +478,8 @@
               <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b hairline">
                 <div>
                   <h3 class="text-xl sm:text-2xl font-bold text-pure">Senior Game Developer</h3>
-                  <p class="font-mono text-xs text-silver uppercase tracking-wider mt-1">JHK Infotech Pvt. Ltd. &amp; Metaverse Development &bull; Rajkot</p>
+                  <p class="font-mono text-xs text-silver uppercase tracking-wider mt-1">JHK Infotech Pvt. Ltd. &bull; Rajkot</p>
+                  <p class="text-sm text-silver mt-1">Collaborated with Metaverse Development on interactive 3D applications.</p>
                   <div class="flex items-center gap-5 mt-3 opacity-80">
                     <img src="assets/companies/jhk-infotech.png" alt="JHK Infotech Pvt. Ltd. logo" class="h-10 w-auto" loading="lazy" />
                     <img src="assets/companies/metaverse-development.png" alt="Metaverse Development logo" class="h-10 w-auto" loading="lazy" />
@@ -762,29 +488,25 @@
                 <span class="font-mono text-xs px-2.5 py-1 border hairline text-silver self-start">Jan 2023 – Jul 2026</span>
               </div>
               <ul class="mt-5 space-y-3 text-sm text-chalk leading-relaxed">
-                <li class="flex items-start gap-3">
+                  <li class="flex items-start gap-3">
                   <span class="font-mono text-muted mt-0.5">—</span>
-                  <span>Built real-time chat and audio systems in Unreal Engine 5 (Blueprints + C++): messaging, emoji, voice and text tags between live players.</span>
+                  <span>Developed a mobile vehicle showroom in Unreal Engine 5 with real-time 3D inspection, appointment scheduling, live staff chat and AI characters powered by Convai.</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <span class="font-mono text-muted mt-0.5">—</span>
-                  <span>Developed a UE5 Car Showroom mobile app with car showcases, appointment booking, live staff chat and AI NPC conversations via the Convai AI plugin.</span>
+                  <span>Created a Unity Editor tool for Chillin Cheetah that generates branded versions of the 3D viewer from a single project. Each client can specify colors, fonts and images.</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <span class="font-mono text-muted mt-0.5">—</span>
-                  <span>Engineered a Unity Editor tool that produces separate, fully configured builds per client from a single project, removing duplicate codebases.</span>
+                  <span>Integrated HeyGen and D-ID into a web application for live conversations with AI avatars. Developed a separate Unity web application for 3D product browsing and billing.</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <span class="font-mono text-muted mt-0.5">—</span>
-                  <span>Built an AI chatbot web app (Heygen, D-ID APIs) and a Unity 3D product showcase web app with optimized asset loading and billing flow.</span>
+                  <span>Led a team of three 3D artists and UI/UX designers. Reviewed code for consistent use of MVC, the Observer pattern and object pooling.</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <span class="font-mono text-muted mt-0.5">—</span>
-                  <span>Led a 3-person team of 3D artists and UI/UX designers; ran code reviews enforcing MVC, Observer and Object Pooling patterns.</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="font-mono text-muted mt-0.5">—</span>
-                  <span>Worked directly with clients to turn feature requests into builds; resolved API/plugin blockers within 2–4 hours.</span>
+                  <span>Worked directly with clients to define features and deliver builds. Resolved third-party API and plugin integration issues within two to four hours.</span>
                 </li>
               </ul>
               <div class="mt-5 pt-4 border-t hairline flex flex-wrap gap-1.5">
@@ -792,7 +514,7 @@
                 <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">Blueprints &amp; C++</span>
                 <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">Convai AI</span>
                 <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">Unity Editor Tooling</span>
-                <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">Heygen &amp; D-ID</span>
+                <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">HeyGen &amp; D-ID</span>
               </div>
             </div>
           </article>
@@ -821,18 +543,22 @@
                 </li>
                 <li class="flex items-start gap-3">
                   <span class="font-mono text-muted mt-0.5">—</span>
-                  <span>Programmed gameplay across racing, puzzle, action, mesh deformation and physics destruction genres; grew title performance metrics by 30% through rapid prototyping.</span>
+                  <span>Refined gameplay logic across racing, puzzle and action games using newer Unity features. Implemented real-time mesh deformation and physics-based destruction on mobile.</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <span class="font-mono text-muted mt-0.5">—</span>
-                  <span>Led a team of 3D artists and animators to deliver optimized models and animation. <button type="button" onclick="openProjectModal(5)" class="text-accent hover:underline">Watch gameplay footage →</button></span>
+                  <span>Reduced Android build sizes and integrated Google Play Asset Delivery, making the release process faster and more reliable across titles.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-muted mt-0.5">—</span>
+                  <span>Directed the animation workflow for a choice-driven life simulation game, working closely with the animator to make character movements feel more natural. <button type="button" onclick="openProjectModal(5)" class="text-accent hover:underline">View case study →</button></span>
                 </li>
               </ul>
               <div class="mt-5 pt-4 border-t hairline flex flex-wrap gap-1.5">
                 <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">Unity &amp; C#</span>
                 <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">Physics Destruction</span>
                 <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">Mesh Deformation</span>
-                <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">40+ Shipped Mobile Titles</span>
+                <span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-silver uppercase">Play Asset Delivery</span>
               </div>
             </div>
           </article>
@@ -851,7 +577,7 @@
               <ul class="mt-5 space-y-3 text-sm text-chalk leading-relaxed">
                 <li class="flex items-start gap-3">
                   <span class="font-mono text-muted mt-0.5">—</span>
-                  <span>Shipped puzzle and action hyper-casual games in Unity with custom gameplay programming.</span>
+                  <span>Developed gameplay systems for hyper-casual puzzle and action games in Unity for mobile devices.</span>
                 </li>
               </ul>
               <div class="mt-5 pt-4 border-t hairline flex flex-wrap gap-1.5">
@@ -863,17 +589,17 @@
           </article>
         </div>
         <p class="mt-8 ml-2 sm:ml-3 text-sm text-silver">
-          Experience letters from every employer are available on request &mdash;
-          <a href="#contact" class="text-pure underline decoration-accent underline-offset-4 hover:text-accent">ask me</a>.
+          Experience letters from all employers are
+          <a href="#contact" class="text-pure underline decoration-accent underline-offset-4 hover:text-accent">available on request</a>.
         </p>
       </div>
     </section>
 
-    <!-- ==================== [05] EDUCATION & CERTIFICATION ==================== -->
+    <!-- ==================== [04] EDUCATION & CERTIFICATION ==================== -->
     <section id="credentials" class="py-20 sm:py-28 border-b hairline">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-12 reveal">
-          <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-2">[05] // ACADEMIC &amp; TRAINING</p>
+          <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-2">[04] // EDUCATION &amp; TRAINING</p>
           <h2 class="text-3xl sm:text-5xl font-bold text-pure tracking-tight">
             Education &amp; <span class="font-serif italic font-normal text-chalk">Certification</span>
           </h2>
@@ -911,7 +637,7 @@
             <div>
               <span class="font-mono text-[12.5px] text-accent tracking-widest uppercase">CERTIFICATION // 03</span>
               <h3 class="text-2xl font-bold text-pure mt-3">Unity3D Certificate Course</h3>
-              <p class="text-sm text-chalk mt-1">Game Engine &amp; C# Fundamentals</p>
+              <p class="text-sm text-chalk mt-1">Unity and C# Fundamentals</p>
             </div>
             <div class="mt-8 pt-4 border-t hairline flex items-center justify-between font-mono text-xs">
               <span class="text-silver">Marwadi University</span>
@@ -922,12 +648,12 @@
       </div>
     </section>
 
-    <!-- ==================== [06] CONTACT ==================== -->
+    <!-- ==================== [05] CONTACT ==================== -->
     <section id="contact" class="py-20 sm:py-28 bg-surface">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
           <div>
-            <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-2">[06] // CONTACT</p>
+            <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-2">[05] // CONTACT</p>
             <h2 class="text-3xl sm:text-5xl font-bold text-pure tracking-tight">
               Get in <span class="font-serif italic font-normal text-chalk">Touch</span>
             </h2>
@@ -991,7 +717,7 @@
 
             <div class="p-6 sm:p-7 flex items-center justify-between gap-4">
               <div>
-                <p class="font-mono text-[11.5px] text-muted uppercase tracking-widest">Location &amp; Timezone</p>
+                <p class="font-mono text-[11.5px] text-muted uppercase tracking-widest">Location &amp; Time Zone</p>
                 <p class="text-sm sm:text-base font-medium text-pure mt-1">Rajkot, Gujarat, India (IST / UTC+5:30)</p>
               </div>
               <span id="localTimeDisplay" class="font-mono text-xs text-accent tabular-nums shrink-0">--:-- IST</span>
@@ -1027,7 +753,7 @@
                     id="senderName"
                     type="text"
                     required
-                    placeholder="Your Name"
+                    placeholder="Your name"
                     class="w-full px-4 py-3 bg-void border hairline text-pure placeholder-muted font-sans text-sm focus:outline-none focus:border-accent transition-colors"
                   />
                 </div>
@@ -1037,7 +763,7 @@
                     id="senderSubject"
                     type="text"
                     required
-                    placeholder="UE5 / Unity / Studio Role / Collaboration"
+                    placeholder="Project inquiry, studio role or partnership"
                     class="w-full px-4 py-3 bg-void border hairline text-pure placeholder-muted font-sans text-sm focus:outline-none focus:border-accent transition-colors"
                   />
                 </div>
@@ -1049,7 +775,7 @@
                   id="senderMessage"
                   rows="4"
                   required
-                  placeholder="Describe your project, studio role, or technical requirements..."
+                  placeholder="Tell me about the project or role, your goals and your timeline."
                   class="w-full px-4 py-3 bg-void border hairline text-pure placeholder-muted font-sans text-sm focus:outline-none focus:border-accent transition-colors resize-none"
                 ></textarea>
               </div>
@@ -1059,9 +785,9 @@
                   type="submit"
                   class="w-full sm:w-auto px-7 py-3.5 bg-pure text-void font-mono text-xs font-semibold uppercase tracking-widest hover:bg-accent hover:text-pure transition-colors"
                 >
-                  Send Email →
+                  Open Email Draft →
                 </button>
-                <span class="font-mono text-[11.5px] text-muted uppercase tracking-widest">PRESS ⌘K ANYWHERE FOR QUICK ACTIONS</span>
+                <span class="font-mono text-[11.5px] text-muted uppercase tracking-widest">REVIEW AND SEND IN YOUR EMAIL APP</span>
               </div>
             </form>
           </div>
@@ -1069,6 +795,14 @@
       </div>
     </section>
   </main>
+
+  <dialog id="reel" class="m-auto bg-surface text-pure w-full max-w-5xl" aria-labelledby="reelTitle">
+    <div class="flex items-center justify-between gap-3 px-4 py-2">
+      <h2 id="reelTitle" class="font-bold"></h2>
+      <form method="dialog"><button class="p-2 hover:text-accent">Close ✕</button></form>
+    </div>
+    <video controls playsinline preload="none" class="w-full aspect-video max-h-[78vh] bg-black"></video>
+  </dialog>
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="border-t hairline bg-void py-8">
@@ -1087,7 +821,7 @@
 
   <!-- ==================== TECHNICAL CASE STUDY MODAL ==================== -->
   <div id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-void/90 backdrop-blur-md">
-    <div class="modal-animate relative w-full max-w-3xl border hairline-strong bg-surface max-h-[90vh] overflow-y-auto crosshair-box">
+    <div class="modal-animate relative w-full max-w-3xl border hairline-strong bg-surface max-h-[90vh] overflow-y-auto">
       <!-- Top Bar -->
       <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-surface/95 backdrop-blur-sm border-b hairline">
         <div class="flex items-center gap-3 font-mono text-[12.5px] text-muted uppercase tracking-widest">
@@ -1116,14 +850,14 @@
         </div>
 
         <!-- Key Metrics Row -->
-        <div id="modalMetrics" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        <div id="modalMetrics" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
 
         <!-- Summary -->
         <p id="modalSummary" class="text-sm sm:text-base text-chalk leading-relaxed pb-5 border-b hairline"></p>
 
-        <!-- Gameplay Footage (projects with a media list) -->
+        <!-- Project Media (projects with a media list) -->
         <div id="modalMediaWrap" class="hidden pb-5 border-b hairline">
-          <h4 class="font-mono text-[12.5px] uppercase tracking-[0.2em] text-accent mb-4">Gameplay Footage</h4>
+          <h4 class="font-mono text-[12.5px] uppercase tracking-[0.2em] text-accent mb-4">Project Media</h4>
           <div id="modalMedia" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
         </div>
 
@@ -1191,7 +925,7 @@
             <div class="bcard-face bcard-back"></div>
           </div>
           <p class="text-center font-mono text-[11.5px] text-muted uppercase tracking-widest mt-3">
-            CLICK CARD TO FLIP FRONT / BACK
+            SELECT THE CARD TO VIEW THE OTHER SIDE
           </p>
         </div>
 
@@ -1234,8 +968,8 @@
             DOWNLOAD SVG (FRONT + BACK) ↓
           </button>
           <p class="font-mono text-[11.5px] text-muted leading-relaxed">
-            Opens a 2-page print: page 1 front, page 2 back, at standard 3.5 × 2 in with 3 mm bleed.
-            Choose "Save as PDF" to send it to a print shop, and keep "Background graphics" on.
+            The front and back print on separate pages at 3.5 × 2 inches with a 3 mm bleed.
+            To create a print-ready PDF, select “Save as PDF” and enable background graphics.
           </p>
 
           <!-- Download PNG Card + Download vCard (.vcf) + Native Share -->
@@ -1434,7 +1168,7 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
-  <script src="assets/brand/mk-logo.js?v=2026-12-08b" defer></script>
-  <script src="main.js?v=2026-12-08b" defer></script>
+  <script src="assets/brand/mk-logo.js?v=2026-12-16e" defer></script>
+  <script src="main.js?v=2026-12-16i" defer></script>
 </body>
 </html>
