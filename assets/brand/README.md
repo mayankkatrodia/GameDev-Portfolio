@@ -1,6 +1,6 @@
 # MK logo
 
-Five rounded shapes: the **M**'s right stem doubles as the **K**'s stem, and the M's middle bowl carries the orange accent. Each shape has three round corners and one tight one; the site's cards and buttons reuse that "signature corner".
+An **M** and a **K** drawn as thick lines with round ends and corners, with an orange accent stripe across the K's arm. The lines are stored expanded into filled shapes, so the mark looks the same in every file, at every size.
 
 ## Which file to use
 
@@ -23,20 +23,22 @@ PNGs are 2048 px wide with transparent backgrounds. Prefer the SVGs wherever the
 
 ## Colour rules
 
-- Brand version (files, print, profiles): white or near-black mark, orange bowl **#FF4D00**.
+- Brand version (files, print, profiles): white or near-black mark, orange accent **#FF4D00**.
 - On the website the orange piece follows the accent switch in the footer: orange (default) or white.
-- Leave clear space around the logo of at least one stem width of the M.
-- Don't stretch it, round the tight corners, or move the orange to another shape.
+- Leave clear space around the logo of at least one line width of the M.
+- Don't stretch it, change the line weight, or move the orange to another part.
 
 ## Changing the logo
 
-All versions come from one file, `mk-logo.js`, which `tools/import-logo.js` generates from `source/mk-logo-source.svg`. After changing it, regenerate:
+All versions come from one file, `mk-logo.js`, which `tools/import-logo.js` generates from `source/mk-logo-source.svg` (an Affinity SVG export: stroked paths with round caps and joins, plus filled shapes; the one shape that isn't white or black becomes the accent). After changing the source, regenerate:
 
 ```
+npm i --no-save clipper-lib@6.4.2
+node tools/import-logo.js
 node tools/export-logo.js
 ```
 
-That rewrites the SVGs and EPS files. To redo the PNGs, render each SVG at the size in the table above (any browser or vector tool works).
+That rewrites `mk-logo.js`, the SVGs and EPS files. To redo the PNGs, render each SVG at the size in the table above (any browser or vector tool works), and `og-image.png` with the command at the top of `tools/og-image.html`.
 
 ## Changing the business card
 

@@ -1695,20 +1695,21 @@
     const hero = document.getElementById('heroSection');
     if (!mark || !hero) return;
     const parts = [...mark.querySelectorAll('path')];
-    // Start offsets (in % of each piece), in logo order: M stem, shared stem, M bowl, K arms
-    const FROM = [[-160, -40, -18], [40, 160, 14], [0, -220, 0], [220, -120, 24], [200, 140, -20]];
+    const ACCENT = window.MKLogo ? window.MKLogo.GEOM.ACCENT_PART : 0; // the orange piece
+    // Start offsets (in % of each piece), in logo order: orange accent, M, K
+    const FROM = [[60, -260, 30], [-160, -40, -18], [200, 120, 18]];
     parts.forEach((p, i) => {
       const [fx, fy, fr] = FROM[i] || [0, 0, 0];
       p.style.setProperty('--i', i);
       p.style.setProperty('--fx', `${fx}%`);
       p.style.setProperty('--fy', `${fy}%`);
       p.style.setProperty('--fr', `${fr}deg`);
-      if (i === 2) p.classList.add('mk-bowl');
+      if (i === ACCENT) p.classList.add('mk-bowl');
     });
 
-    // The bowl's glow is a blurred copy drawn first, behind every piece, so it can't tint the white stems.
+    // The accent's glow is a blurred copy drawn first, behind every piece, so it can't tint the white lines.
     const svg = mark.querySelector('svg');
-    const bowl = parts[2];
+    const bowl = parts[ACCENT];
     if (svg && bowl) {
       const glow = bowl.cloneNode();
       glow.setAttribute('class', 'mk-bowl-glow');
@@ -1801,8 +1802,8 @@
         }
       });
       // the accent piece last, so the orange stays readable where it flows over the white
-      layers.forEach((g, i) => { if (i !== 2) svg.appendChild(g); });
-      if (layers[2]) svg.appendChild(layers[2]);
+      layers.forEach((g, i) => { if (i !== ACCENT) svg.appendChild(g); });
+      if (layers[ACCENT]) svg.appendChild(layers[ACCENT]);
     }
 
     function toLogo(e) {

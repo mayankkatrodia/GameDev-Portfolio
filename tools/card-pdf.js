@@ -149,8 +149,9 @@
       else if (it.type === 'logo') {
         const G = root.MKLogo.GEOM, k = it.h / (G.H + 2 * G.PAD);
         const tx = (x, y) => [it.x + (x + G.PAD) * k, it.y + (y + G.PAD) * k];
-        // the outline cut is ring shapes, still filled even-odd
-        (it.style === 'outline' ? G.OUTLINE : G.FILLED).forEach((d, i) => { s += fillOp(cmykOf(layout, i === G.ACCENT_PART ? it.accent : it.fg)) + svgPath(d, tx) + 'f*\n'; });
+        // filled shapes with holes, so even-odd; the outline version has its own shape list and accent index
+        const outline = it.style === 'outline', accent = outline ? G.OUTLINE_ACCENT : G.ACCENT_PART;
+        (outline ? G.OUTLINE : G.FILLED).forEach((d, i) => { s += fillOp(cmykOf(layout, i === accent ? it.accent : it.fg)) + svgPath(d, tx) + 'f*\n'; });
       } else if (it.type === 'qr') {
         s += `${fillOp(cmykOf(layout, it.bg))}${num(it.x)} ${num(it.y)} ${num(it.size)} ${num(it.size)} re f\n`;
         const qr = root.qrcode(0, 'M');

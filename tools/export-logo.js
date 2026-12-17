@@ -38,7 +38,7 @@ console.log('viewBox', VIEWBOX, 'aspect', ASPECT.toFixed(4));
 // The paths use only absolute M, L, C and Z, which map one-to-one onto PostScript.
 const { GEOM } = require('../assets/brand/mk-logo.js');
 function eps({ style, fg, accent }) {
-  const { W, H, PAD, FILLED, OUTLINE, ACCENT_PART } = GEOM;
+  const { W, H, PAD, FILLED, OUTLINE, ACCENT_PART, OUTLINE_ACCENT } = GEOM;
   const f = (n) => n.toFixed(3);
   const rgb = (hex) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(4)).join(' ') + ' setrgbcolor';
   const ps = (d) => d.match(/[MLCZ][^MLCZ]*/g).map((seg) => {
@@ -55,7 +55,8 @@ function eps({ style, fg, accent }) {
     'gsave',
     `${PAD} ${H + PAD} translate 1 -1 scale`, // logo units, y down like the SVG
   ];
-  (style === 'outline' ? OUTLINE : FILLED).forEach((d, i) => out.push(`${rgb(i === ACCENT_PART ? accent : fg)} newpath ${ps(d)} eofill`));
+  const part = style === 'outline' ? OUTLINE_ACCENT : ACCENT_PART;
+  (style === 'outline' ? OUTLINE : FILLED).forEach((d, i) => out.push(`${rgb(i === part ? accent : fg)} newpath ${ps(d)} eofill`));
   out.push('grestore', 'showpage', '%%EOF');
   return out.join('\n') + '\n';
 }
