@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Link-preview image (assets/brand/og-image.png, 1200x630). Re-render after editing:
+     msedge --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=5000 --screenshot=assets/brand/og-image.png tools/og-image.html -->
+<html>
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono&family=Space+Grotesk:wght@700&display=block" rel="stylesheet" />
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0A0A0B; }
+  .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 24px; background: #FF4D00; }
+  .wrap { position: absolute; left: 110px; top: 90px; right: 80px; }
+  #logo { height: 108px; }
+  #logo svg { height: 100%; width: auto; display: block; }
+  h1 { font: 700 82px/1 'Space Grotesk', sans-serif; color: #FAFAFA; margin: 58px 0 0; letter-spacing: -0.01em; }
+  .role { font: italic 46px/1 'Instrument Serif', serif; color: #FAFAFA; margin-top: 22px; }
+  .role b { color: #FF4D00; font-weight: 400; }
+  .meta { font: 25px/1.45 'JetBrains Mono', monospace; color: #A1A1AA; margin-top: 52px; }
+  .meta i { color: #FF4D00; font-style: normal; }
+</style>
+</head>
+<body>
+  <div class="stripe"></div>
+  <div class="wrap">
+    <div id="logo"></div>
+    <h1>MAYANK KATRODIA</h1>
+    <div class="role">Game <b>&amp;</b> AI Developer</div>
+    <div class="meta">Unity · Unreal Engine 5 · 7+ yrs in games <i>·</i><br />Games, AI characters &amp; 3D experiences</div>
+  </div>
+  <script src="../assets/brand/mk-logo.js"></script>
+  <script>document.getElementById('logo').innerHTML = MKLogo.buildLogo({ style: 'outline', title: false });</script>
+</body>
+</html>
