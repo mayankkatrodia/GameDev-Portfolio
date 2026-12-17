@@ -9,7 +9,7 @@ const themed = (v) => ({ opacityValue }) =>
 module.exports = {
   // Off so plain classes compile to a simple var(); we use /NN modifiers, never bg-opacity-* classes.
   corePlugins: { backgroundOpacity: false, textOpacity: false, borderOpacity: false, divideOpacity: false, placeholderOpacity: false, ringOpacity: false },
-  content: ['./index.html', './main.js', './assets/brand/mk-logo.js'],
+  content: ['./index.html', './solutions/index.html', './main.js', './assets/brand/mk-logo.js'],
   theme: {
     extend: {
       colors: {
@@ -23,9 +23,10 @@ module.exports = {
         accent: { DEFAULT: themed('--accent'), soft: themed('--accent-soft') },
       },
       fontFamily: {
+        display: ['Bricolage Grotesque', 'Geist', 'system-ui', 'sans-serif'],
         serif: ['Instrument Serif', 'Georgia', 'serif'],
-        sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['Geist', 'system-ui', 'sans-serif'],
+        mono: ['Geist Mono', 'ui-monospace', 'monospace'],
       },
     },
   },

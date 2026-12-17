@@ -4,29 +4,35 @@
 <html>
 <head>
 <meta charset="utf-8" />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono&family=Space+Grotesk:wght@700&display=block" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Geist:wght@400;500&family=Geist+Mono:wght@500&display=block" rel="stylesheet" />
 <style>
-  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0A0A0B; }
-  .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 24px; background: #FF4D00; }
-  .wrap { position: absolute; left: 110px; top: 90px; right: 80px; }
-  #logo { height: 108px; }
-  #logo svg { height: 100%; width: auto; display: block; }
-  h1 { font: 700 82px/1 'Space Grotesk', sans-serif; color: #FAFAFA; margin: 58px 0 0; letter-spacing: -0.01em; }
-  .role { font: italic 46px/1 'Instrument Serif', serif; color: #FAFAFA; margin-top: 22px; }
-  .role b { color: #FF4D00; font-weight: 400; }
-  .meta { font: 25px/1.45 'JetBrains Mono', monospace; color: #A1A1AA; margin-top: 52px; }
-  .meta i { color: #FF4D00; font-style: normal; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #09090B; }
+  body::before { content: ''; position: absolute; inset: 0;
+    background: radial-gradient(520px 420px at 900px 300px, rgba(255,77,0,.22), transparent 70%),
+                radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 22px 22px; }
+  .wrap { position: absolute; left: 88px; top: 86px; width: 640px; }
+  .pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04);
+    font: 500 21px/1 'Geist', sans-serif; color: #B6B6C0; }
+  .pill i { width: 10px; height: 10px; border-radius: 50%; background: #22C55E; }
+  h1 { font: 700 96px/.95 'Bricolage Grotesque', sans-serif; color: #FAFAFA; margin: 40px 0 0; letter-spacing: -0.035em; }
+  h1 b { color: #FF4D00; }
+  .role { font: 500 32px/1.2 'Geist', sans-serif; color: #E4E4E9; margin-top: 30px; letter-spacing: -0.01em; }
+  .meta { font: 500 21px/1 'Geist Mono', monospace; color: #8F8F9A; margin-top: 40px; display: flex; gap: 14px; }
+  .meta span { padding: 10px 16px; border-radius: 12px 12px 3px 12px; border: 1px solid rgba(255,255,255,.12); }
+  #logo { position: absolute; right: 86px; top: 176px; height: 260px; }
+  #logo svg { height: 100%; width: auto; display: block; filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
 </style>
 </head>
 <body>
-  <div class="stripe"></div>
   <div class="wrap">
-    <div id="logo"></div>
-    <h1>MAYANK KATRODIA</h1>
-    <div class="role">Game <b>&amp;</b> AI Developer</div>
-    <div class="meta">Unity · Unreal Engine 5 · 7+ yrs in games <i>·</i><br />Games, AI characters &amp; 3D experiences</div>
+    <div class="pill"><i></i>Game &amp; AI Developer · India</div>
+    <h1>Mayank<br />Katrodia<b>.</b></h1>
+    <div class="role">Games, AI characters &amp; 3D showrooms</div>
+    <div class="meta"><span>Unity</span><span>Unreal Engine 5</span><span>7+ years</span></div>
   </div>
+  <div id="logo"></div>
   <script src="../assets/brand/mk-logo.js"></script>
-  <script>document.getElementById('logo').innerHTML = MKLogo.buildLogo({ style: 'outline', title: false });</script>
+  <script>document.getElementById('logo').innerHTML = MKLogo.buildLogo({ title: false });</script>
 </body>
 </html>

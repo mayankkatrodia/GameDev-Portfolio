@@ -67,15 +67,15 @@
   }
   window.copyText = copyText;
 
-  // Theme Cycling (Studio / Mono / Blueprint)
-  const THEMES = ['studio', 'mono', 'blueprint'];
-  const THEME_LABELS = { studio: 'STUDIO', mono: 'MONO', blueprint: 'BLUEPRINT' };
+  // Accent switch: orange (studio) or white (mono)
+  const THEMES = ['studio', 'mono'];
+  const THEME_LABELS = { studio: 'Orange', mono: 'White' };
   let currentThemeIdx = 0;
 
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     const label = document.getElementById('themeLabel');
-    if (label) label.textContent = THEME_LABELS[theme] || 'STUDIO';
+    if (label) label.textContent = THEME_LABELS[theme] || 'Orange';
     try { localStorage.setItem('mk_portfolio_theme', theme); } catch { }
   }
 
@@ -83,7 +83,7 @@
     currentThemeIdx = (currentThemeIdx + 1) % THEMES.length;
     const next = THEMES[currentThemeIdx];
     applyTheme(next);
-    showToast(`VIEWPORT THEME // ${THEME_LABELS[next]}`);
+    showToast(`Accent colour: ${THEME_LABELS[next]}`);
   }
   window.cycleTheme = cycleTheme;
 
@@ -98,15 +98,6 @@
   const themeToggleBtn = document.getElementById('themeToggleBtn');
   if (themeToggleBtn) themeToggleBtn.addEventListener('click', cycleTheme);
 
-  // Blueprint Grid Overlay Toggle
-  function toggleBlueprintGrid() {
-    const root = document.documentElement;
-    const next = root.getAttribute('data-grid') === 'on' ? 'off' : 'on';
-    root.setAttribute('data-grid', next);
-    showToast(`GRID OVERLAY // ${next.toUpperCase()}`);
-  }
-  window.toggleBlueprintGrid = toggleBlueprintGrid;
-
   // Live IST Clock in Contact Section
   function updateLocalTime() {
     const el = document.getElementById('localTimeDisplay');
@@ -119,7 +110,7 @@
         minute: '2-digit',
         hour12: false,
       }).format(now);
-      el.textContent = `${ist} IST`;
+      el.textContent = ist;
     } catch {
       el.textContent = 'IST (UTC+5:30)';
     }
@@ -316,8 +307,8 @@
       workingTitle: true,
       index: 'GAME // 01',
       title: 'The Seed: Planet Destroyer',
-      engine: 'CUSTOM ENGINE — ODIN + SDL3 + WGPU',
-      status: 'ALPHA — PLANETS 1–100 BUILT',
+      engine: 'Custom engine: Odin, SDL3, wgpu',
+      status: 'Alpha, planets 1–100 built',
       year: '2026',
       pitch:
         'Choose a mix of seeds and plant them on a planet. As the swarm reproduces and evolves, it breaks through successive layers to reach the core. Each planet you conquer continues to generate income as you explore the next.',
@@ -354,8 +345,8 @@
       workingTitle: true,
       index: 'GAME // 02',
       title: 'Tidy Up: Knight Story',
-      engine: 'UNITY 6 (C# / URP)',
-      status: 'VERTICAL SLICE — HUT LEVEL',
+      engine: 'Unity 6 (C#, URP)',
+      status: 'Vertical slice, hut level',
       year: '2026',
       pitch:
         'A goddess brings a knight back from another timeline, but he no longer remembers her. As you restore the rooms they once knew, each completed set of objects returns some of her power and reveals a memory of their life together.',
@@ -394,7 +385,7 @@
         return { src, caption: `Screenshot ${String(i + 1).padStart(2, '0')}` };
       }
       const src = entry.src.includes('/') ? entry.src : `assets/indie/${entry.src}`;
-      return { src, caption: entry.caption || `Screenshot ${String(i + 1).padStart(2, '0')}` };
+      return { src, video: entry.video, caption: entry.caption || `Screenshot ${String(i + 1).padStart(2, '0')}` };
     });
   }
 
@@ -459,8 +450,8 @@
     dots.forEach((dot, i) => {
       dot.className =
         i === idx
-          ? 'indie-dot-btn w-5 h-1.5 bg-accent transition-all'
-          : 'indie-dot-btn w-2 h-1.5 bg-pure opacity-40 hover:opacity-80 transition-all';
+          ? 'indie-dot-btn dot-hit rounded-full w-5 h-1.5 bg-accent transition-all'
+          : 'indie-dot-btn dot-hit rounded-full w-2 h-1.5 bg-pure opacity-40 hover:opacity-80 transition-all';
     });
   }
 
@@ -508,231 +499,103 @@
         const mediaHtml = hasShots
           ? `
             <div class="space-y-3 indie-carousel" data-carousel-id="${item.id}">
-              <!-- 16:9 Interactive Slideshow Frame -->
-              <div class="group relative w-full aspect-video border hairline bg-void overflow-hidden">
-                <!-- Clickable Main Slide Image -->
-                <img
-                  src="${primaryShot.src}"
-                  alt="${item.title} — ${primaryShot.caption}"
-                  loading="lazy"
+              <div class="group media aspect-video">
+                <img src="${primaryShot.src}" alt="${item.title}: ${primaryShot.caption}" loading="lazy"
                   onclick="openCurrentIndieFullscreen('${item.id}')"
-                  class="indie-main-img indie-slide-img w-full h-full object-cover cursor-zoom-in group-hover:scale-[1.02]"
-                />
+                  class="indie-main-img indie-slide-img cursor-zoom-in group-hover:scale-[1.02]" />
 
-                <!-- Top HUD Controls: Slide Counter + Auto-Play + Explicit FULLSCREEN Button -->
-                <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2 font-mono text-[11.5px] uppercase tracking-widest">
+                <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
-                    <span class="indie-slide-counter px-2 py-1 bg-void/85 backdrop-blur-sm border hairline text-pure tabular-nums">
-                      01 / ${String(shots.length).padStart(2, '0')}
-                    </span>
-                    ${
-                      shots.length > 1
-                        ? `<button
-                            type="button"
-                            onclick="event.stopPropagation(); toggleIndieAutoplay('${item.id}')"
-                            title="Pause or resume slideshow"
-                            class="indie-play-btn px-2 py-1 bg-void/85 backdrop-blur-sm border hairline text-silver hover:border-accent hover:text-accent transition-colors"
-                          >❚❚ AUTO</button>`
-                        : ''
-                    }
+                    <span class="indie-slide-counter ui-float tabular-nums pointer-events-none">01 / ${String(shots.length).padStart(2, '0')}</span>
+                    ${shots.length > 1
+                      ? `<button type="button" onclick="event.stopPropagation(); toggleIndieAutoplay('${item.id}')" title="Pause or resume the slideshow" class="indie-play-btn ui-float">❚❚ AUTO</button>`
+                      : ''}
                   </div>
-
-                  <button
-                    type="button"
-                    onclick="event.stopPropagation(); openCurrentIndieFullscreen('${item.id}')"
-                    title="Open Fullscreen Lightbox"
-                    class="px-2.5 py-1 bg-void/90 backdrop-blur-sm border border-accent/70 text-pure hover:bg-accent hover:text-void transition-colors font-semibold flex items-center gap-1.5"
-                  >
-                    <span>⛶</span>
-                    <span>FULLSCREEN</span>
-                  </button>
+                  <button type="button" onclick="event.stopPropagation(); openCurrentIndieFullscreen('${item.id}')" title="Open full screen" class="ui-float">⛶ Full screen</button>
                 </div>
 
-                <!-- Left / Right Slideshow Arrows -->
-                ${
-                  shots.length > 1
-                    ? `
-                    <button
-                      type="button"
-                      onclick="event.stopPropagation(); stepIndieSlide('${item.id}', -1)"
-                      aria-label="Previous slide"
-                      class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 bg-void/80 backdrop-blur-sm border hairline-strong text-pure hover:bg-accent hover:border-accent transition-colors font-mono text-sm flex items-center justify-center"
-                    >←</button>
-                    <button
-                      type="button"
-                      onclick="event.stopPropagation(); stepIndieSlide('${item.id}', 1)"
-                      aria-label="Next slide"
-                      class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 bg-void/80 backdrop-blur-sm border hairline-strong text-pure hover:bg-accent hover:border-accent transition-colors font-mono text-sm flex items-center justify-center"
-                    >→</button>
-                  `
-                    : ''
-                }
+                ${shots.length > 1
+                  ? `<button type="button" onclick="event.stopPropagation(); stepIndieSlide('${item.id}', -1)" aria-label="Previous slide" class="slide-arrow ui-float round absolute left-3 top-1/2 -translate-y-1/2 z-10"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3M10 5l-7 7 7 7"/></svg></button>
+                     <button type="button" onclick="event.stopPropagation(); stepIndieSlide('${item.id}', 1)" aria-label="Next slide" class="slide-arrow ui-float round absolute right-3 top-1/2 -translate-y-1/2 z-10"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>`
+                  : ''}
 
-                <!-- Bottom Caption + Slide Dots -->
-                <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-void/95 via-void/60 to-transparent flex items-center justify-between gap-3">
-                  <span class="indie-caption-text font-mono text-[12.5px] text-pure truncate">${primaryShot.caption}</span>
-                  ${
-                    shots.length > 1
-                      ? `
-                      <div class="flex items-center gap-1.5 shrink-0">
-                        ${shots
-                          .map(
-                            (_, idx) => `
-                            <button
-                              type="button"
-                              onclick="event.stopPropagation(); goToIndieSlide('${item.id}', ${idx})"
-                              aria-label="Go to slide ${idx + 1}"
-                              class="indie-dot-btn ${idx === 0 ? 'w-5 h-1.5 bg-accent' : 'w-2 h-1.5 bg-pure opacity-40 hover:opacity-80'} transition-all"
-                            ></button>
-                          `
-                          )
-                          .join('')}
-                      </div>
-                    `
-                      : ''
-                  }
+                <div class="absolute inset-x-0 bottom-0 z-10 px-4 pb-3.5 pt-10 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-end justify-between gap-3">
+                  <span class="indie-caption-text text-[0.9rem] text-white truncate">${primaryShot.caption}</span>
+                  ${shots.length > 1
+                    ? `<div class="flex items-center shrink-0 -mr-2">
+                        ${shots.map((_, idx) => `<button type="button" onclick="event.stopPropagation(); goToIndieSlide('${item.id}', ${idx})" aria-label="Go to slide ${idx + 1}" class="indie-dot-btn dot-hit rounded-full ${idx === 0 ? 'w-5 h-1.5 bg-accent' : 'w-2 h-1.5 bg-pure opacity-40 hover:opacity-80'} transition-all"></button>`).join('')}
+                      </div>`
+                    : ''}
                 </div>
               </div>
 
-              <!-- Interactive Thumbnail Strip (Switches Slide In-Place) -->
-              ${
-                shots.length > 1
-                  ? `
-                  <div class="grid grid-cols-4 gap-2">
-                    ${shots
-                      .map(
-                        (shot, idx) => `
-                        <button
-                          type="button"
-                          onclick="goToIndieSlide('${item.id}', ${idx})"
-                          ondblclick="openLightbox('${item.id}', ${idx})"
-                          class="indie-thumb-btn aspect-video border hairline hover:border-accent bg-void overflow-hidden transition-all ${idx === 0 ? 'indie-thumb-active' : ''}"
-                          title="${shot.caption} (Click to switch, double-click for fullscreen)"
-                        >
-                          <img src="${shot.src}" alt="${shot.caption}" loading="lazy" class="w-full h-full object-cover ${idx === 0 ? 'opacity-100' : 'opacity-60'} hover:opacity-100 transition-opacity" />
-                        </button>
-                      `
-                      )
-                      .join('')}
-                  </div>
-                `
-                  : ''
-              }
+              ${shots.length > 1
+                ? `<div class="hidden sm:grid grid-cols-4 gap-2">
+                    ${shots.map((shot, idx) => `
+                      <button type="button" onclick="goToIndieSlide('${item.id}', ${idx})" ondblclick="openLightbox('${item.id}', ${idx})"
+                        class="indie-thumb-btn aspect-video overflow-hidden border hairline hover:border-accent bg-void transition-all ${idx === 0 ? 'indie-thumb-active' : ''}"
+                        style="border-radius:var(--sig-xs)" title="${shot.caption} (double-click for full screen)">
+                        <img src="${shot.src}" alt="${shot.caption}" loading="lazy" class="w-full h-full object-cover ${idx === 0 ? 'opacity-100' : 'opacity-55'} hover:opacity-100 transition-opacity" />
+                      </button>`).join('')}
+                  </div>`
+                : ''}
             </div>
           `
-          : `
-            <div class="relative w-full aspect-video border hairline bg-void/90 flex flex-col items-center justify-center p-6 text-center overflow-hidden">
-              <div class="absolute inset-0 pointer-events-none opacity-25" style="background-image: linear-gradient(to right, rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 32px 32px;"></div>
-              <div class="relative z-10 space-y-2.5 max-w-xs">
-                <span class="inline-block px-2.5 py-1 border border-accent/40 bg-accent-soft font-mono text-[11.5px] text-accent uppercase tracking-widest">
-                  16:9 SCREENSHOT SLOT READY
-                </span>
-                <p class="font-mono text-xs text-pure uppercase tracking-wider">DROP IMAGES IN assets/indie/</p>
-                <p class="font-mono text-[11.5px] text-muted leading-relaxed">
-                  Add paths to <span class="text-silver">indieProjects</span> in <span class="text-silver">main.js</span> to enable slideshows &amp; fullscreen viewer.
-                </p>
-              </div>
-            </div>
-          `;
+          : `<div class="media aspect-video grid place-items-center p-6 text-center text-muted">Screenshots coming soon</div>`;
 
         const linksHtml = [
-          item.playUrl
-            ? `<a href="${item.playUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-pure text-void font-mono text-[12.5px] font-semibold uppercase tracking-widest hover:bg-accent hover:text-pure transition-colors">PLAY BUILD ↗</a>`
-            : '',
-          item.videoUrl
-            ? `<a data-reel href="${item.videoUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border hairline-strong text-pure font-mono text-[12.5px] uppercase tracking-widest hover:border-accent hover:text-accent transition-colors">WATCH GAMEPLAY ▶</a>`
-            : '',
-          item.repoUrl
-            ? `<a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border hairline text-silver font-mono text-[12.5px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors">SOURCE ↗</a>`
-            : '',
-        ]
-          .filter(Boolean)
-          .join('');
+          item.playUrl ? `<a href="${item.playUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-sm">Play the build ↗</a>` : '',
+          item.videoUrl ? `<a data-reel href="${item.videoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">▶ Watch gameplay</a>` : '',
+          item.repoUrl ? `<a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Source ↗</a>` : '',
+        ].filter(Boolean).join('');
 
         return `
-          <article id="${item.id}" data-indie-id="${item.id}" class="spotlight-card border hairline bg-surface p-6 sm:p-8 crosshair-box">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-              <!-- Left: 16:9 Interactive Slideshow Gallery -->
-              <div class="lg:col-span-6">
-                ${mediaHtml}
-              </div>
+          <article id="${item.id}" data-indie-id="${item.id}" class="card spotlight-card !bg-void p-4 sm:p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+              <div class="lg:col-span-6">${mediaHtml}</div>
 
-              <!-- Right: Details & Engineering Notes -->
-              <div class="lg:col-span-6 flex flex-col justify-between space-y-5">
+              <div class="lg:col-span-6 flex flex-col gap-6 lg:py-2">
                 <div>
-                  <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[12.5px] uppercase tracking-widest mb-3">
-                    <span class="text-accent font-semibold">${item.index} // ${item.engine}</span>
-                    <span class="px-2 py-0.5 border border-accent/40 bg-accent-soft text-pure text-[11.5px]">${item.status} &bull; ${item.year}</span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="tag tag-accent">${item.status} · ${item.year}</span>
+                    <span class="tag">${item.engine}</span>
                   </div>
-
-                  <h3 class="text-2xl sm:text-3xl font-bold text-pure leading-tight">
-                    ${item.title}
-                    ${item.workingTitle ? '<span class="align-middle ml-2 px-1.5 py-0.5 border hairline font-mono text-[11.5px] font-normal text-muted uppercase tracking-widest">Working title</span>' : ''}
+                  <h3 class="text-[clamp(1.75rem,3vw,2.4rem)] font-bold text-pure leading-[1.08] tracking-tight mt-4">
+                    ${item.title}${item.workingTitle ? ' <span class="align-middle text-[0.8rem] font-sans font-normal text-muted tracking-normal whitespace-nowrap">(working title)</span>' : ''}
                   </h3>
-                  ${item.pitch ? `<p class="text-base sm:text-lg text-pure font-serif italic leading-relaxed mt-3">${item.pitch}</p>` : ''}
+                  ${item.pitch ? `<p class="text-[1.05rem] text-chalk leading-relaxed mt-4">${item.pitch}</p>` : ''}
+                </div>
 
-                  ${
-                    item.facts
-                      ? `<dl class="mt-5 grid grid-cols-2 sm:grid-cols-3 border-t border-l hairline">
-                          ${item.facts
-                            .map(
-                              (f) => `<div class="p-3 border-r border-b hairline">
-                                <dt class="font-mono text-[11.5px] text-muted uppercase tracking-widest">${f.label}</dt>
-                                <dd class="text-sm text-pure mt-1">${f.value}</dd>
-                              </div>`
-                            )
-                            .join('')}
-                        </dl>`
-                      : ''
-                  }
+                ${item.facts
+                  ? `<dl class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      ${item.facts.map((f, i) => `<div class="lab-stat${i > 2 ? ' max-sm:hidden' : ''}"><dt class="text-[0.8rem] text-muted">${f.label}</dt><dd class="text-[0.95rem] text-pure mt-0.5 leading-snug">${f.value}</dd></div>`).join('')}
+                    </dl>`
+                  : ''}
 
-                  <a href="#sandbox" data-demo="${item.demo}" class="inline-block mt-5 px-4 py-3 bg-pure text-void hover:bg-accent font-mono text-xs uppercase tracking-wider">${item.demoLabel} ↗</a>
-                  <details class="mt-5">
-                    <summary class="cursor-pointer text-chalk hover:text-accent font-mono text-sm">Gameplay &amp; engineering notes</summary>
-                  ${
-                    item.loop
-                      ? `<div class="mt-5">
-                          <p class="font-mono text-[11.5px] text-muted uppercase tracking-widest mb-2">Core loop</p>
-                          <ol class="flex flex-wrap items-center gap-1.5 text-xs text-chalk">
-                            ${item.loop
-                              .map((step, i) => `<li class="flex items-center gap-1.5">${i ? '<span class="text-accent" aria-hidden="true">→</span>' : ''}<span class="px-2 py-1 border hairline bg-void">${step}</span></li>`)
-                              .join('')}
-                          </ol>
-                        </div>`
-                      : ''
-                  }
+                <div class="flex flex-wrap gap-2.5">
+                  <a href="#sandbox" data-demo="${item.demo}" class="btn btn-primary btn-sm">${item.demoLabel} <span class="arrow" aria-hidden="true">→</span></a>
+                  ${linksHtml}
+                </div>
 
-                  <p class="text-sm sm:text-base text-silver leading-relaxed mt-5">
-                    ${item.description}
-                  </p>
-
-                  <ul class="mt-4 space-y-2 text-sm text-chalk">
-                    ${item.highlights
-                      .map(
-                        (h) => `
-                        <li class="flex items-start gap-2.5">
-                          <span class="font-mono text-accent mt-0.5">—</span>
-                          <span>${h}</span>
-                        </li>
-                      `
-                      )
-                      .join('')}
+                <details class="group/notes border-t hairline pt-5">
+                  <summary class="cursor-pointer list-none flex items-center justify-between font-medium text-pure hover:text-accent">
+                    Gameplay &amp; engineering notes
+                    <span class="text-accent transition-transform group-open/notes:rotate-45 text-xl leading-none" aria-hidden="true">+</span>
+                  </summary>
+                  ${item.loop
+                    ? `<div class="mt-5">
+                        <p class="text-[0.85rem] text-muted mb-2">Core loop</p>
+                        <ol class="flex flex-wrap items-center gap-1.5 text-[0.85rem] text-chalk">
+                          ${item.loop.map((step, i) => `<li class="flex items-center gap-1.5">${i ? '<span class="text-accent" aria-hidden="true">→</span>' : ''}<span class="tag !font-sans">${step}</span></li>`).join('')}
+                        </ol>
+                      </div>`
+                    : ''}
+                  <p class="text-silver leading-relaxed mt-5">${item.description}</p>
+                  <ul class="bullets mt-4 text-[0.95rem] text-chalk">
+                    ${item.highlights.map((h) => `<li><span>${h}</span></li>`).join('')}
                   </ul>
-                  </details>
-                </div>
-
-                <div class="pt-4 border-t hairline space-y-4">
-                  <div class="flex flex-wrap gap-1.5">
-                    ${item.tags
-                      .map(
-                        (t) =>
-                          `<span class="px-2.5 py-1 border hairline bg-void font-mono text-[11.5px] text-chalk uppercase">${t}</span>`
-                      )
-                      .join('')}
-                  </div>
-
-                  ${linksHtml ? `<div class="flex flex-wrap gap-2.5">${linksHtml}</div>` : ''}
-                </div>
+                  <div class="flex flex-wrap gap-1.5 mt-5">${item.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
+                </details>
               </div>
             </div>
           </article>
@@ -766,12 +629,7 @@
   }
 
   function setFilterTabUI(selected) {
-    filterButtons.forEach((b) => {
-      const isSelected = b.getAttribute('data-filter') === selected;
-      b.className = isSelected
-        ? 'filter-btn px-3.5 py-2 border border-pure bg-pure text-void font-mono text-[12.5px] font-semibold uppercase tracking-widest transition-colors'
-        : 'filter-btn px-3.5 py-2 border hairline bg-surface text-silver font-mono text-[12.5px] uppercase tracking-widest hover:border-pure hover:text-pure transition-colors';
-    });
+    filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === selected)));
   }
 
   function openIndieTab() {
@@ -779,69 +637,70 @@
   }
   window.openIndieTab = openIndieTab;
 
+  // Shown as large cards under "All"; the rest become compact rows.
+  const FEATURED = [2, 7, 5];
   function renderProjects(filter = 'ALL') {
 
     const list = filter === 'ALL' ? projects : projects.filter((p) => p.filters.includes(filter));
 
-    projectsGrid.innerHTML = list
-      .map((p) => {
-        return `
-          <article
-            role="button"
-            tabindex="0"
-            data-project-id="${p.id}"
+    const still = (m) => (m.preview && !prefersReducedMotion ? m.preview : m.src);
+    const open = (p) => `role="button" tabindex="0" data-project-id="${p.id}" aria-label="${p.title}: open the case study"
             onclick="openProjectModal(${p.id})"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal(${p.id});}"
-            class="spotlight-card group cursor-pointer border-r border-b hairline bg-surface hover:bg-surfaceElevated transition-colors duration-200 flex flex-col justify-between p-6 sm:p-7"
-          >
-            <div>
-              <div class="flex items-center justify-between font-mono text-[12.5px] tracking-widest uppercase mb-4">
-                <span class="text-accent font-semibold">${p.index}</span>
-                <span class="text-muted">${p.category}</span>
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal(${p.id});}"`;
+    const category = (p) => p.category.replace(/ \/\/ /g, ' · ');
+    const card = (p) => {
+        const media = p.landscape
+          ? `<div class="media aspect-[16/10]"><img loading="lazy" src="${still(p.media[0])}" alt="${p.media[0].caption}">${mediaBadge(p.media[0], 'top-2.5 left-2.5')}</div>`
+          : p.media
+          ? `<div class="media aspect-[16/10] grid grid-cols-4 gap-1 p-1">
+              ${p.media.slice(0, 4).map((m) => `<div class="relative overflow-hidden rounded-[6px]"><img src="${m.src}" alt="${m.caption}" loading="lazy" class="w-full h-full object-cover" />${mediaBadge(m, 'bottom-1.5 left-1.5')}</div>`).join('')}
+            </div>`
+          : `<div class="media aspect-[16/10] flex items-center justify-center p-3">${p.svg}</div>`;
+        const extra = p.stack.length > 3 ? `<span class="tag !border-transparent text-muted">+${p.stack.length - 3}</span>` : '';
+        return `
+          <article ${open(p)} data-tilt class="card card-hover spotlight-card group cursor-pointer p-4 flex flex-col">
+            ${media}
+            <div class="p-3 pt-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-3 text-[0.8rem]">
+                <span class="font-mono text-accent">${p.index}</span>
+                <span class="font-mono text-[0.75rem] tracking-wider text-muted truncate">${category(p)}</span>
               </div>
-
-              ${p.landscape
-            ? `<div class="relative h-28 mb-5 overflow-hidden border hairline"><img loading="lazy" src="${p.media[0].preview && !matchMedia('(prefers-reduced-motion: reduce)').matches ? p.media[0].preview : p.media[0].src}" alt="${p.media[0].caption}" class="w-full h-full object-cover">${mediaBadge(p.media[0])}</div>`
-            : p.media
-            ? `<div class="h-28 mb-5 border hairline bg-void/90 grid grid-cols-4 gap-1 overflow-hidden p-1">
-                ${p.media.slice(0, 4).map((m) => `<div class="relative"><img src="${m.src}" alt="${m.caption}" loading="lazy" class="w-full h-full object-cover" />${mediaBadge(m, 'bottom-1 left-1')}</div>`).join('')}
-              </div>`
-            : `<div class="h-28 mb-5 border hairline bg-void/90 flex items-center justify-center overflow-hidden p-2">
-                ${p.svg}
-              </div>`}
-
-              <h3 class="text-lg sm:text-xl font-bold text-pure leading-snug mb-2.5 group-hover:text-accent transition-colors">
-                ${p.title}
-              </h3>
-              <p class="text-sm text-silver leading-relaxed mb-5">
-                ${p.shortDesc}
-              </p>
-            </div>
-
-            <div>
-              <div class="flex flex-wrap gap-1.5 mb-5">
-                ${p.stack
-            .slice(0, 3)
-            .map(
-              (t) =>
-                `<span class="px-2 py-0.5 border hairline font-mono text-[11.5px] text-chalk uppercase">${t}</span>`
-            )
-            .join('')}
-                ${p.stack.length > 3
-            ? `<span class="px-2 py-0.5 font-mono text-[11.5px] text-muted uppercase">+${p.stack.length - 3}</span>`
-            : ''
-          }
+              <h3 class="text-xl font-bold text-pure leading-snug tracking-tight mt-2.5">${p.title}</h3>
+              <p class="text-[0.975rem] text-silver leading-relaxed mt-2 flex-1">${p.shortDesc}</p>
+              <div class="flex flex-wrap gap-1.5 mt-5">
+                ${p.stack.slice(0, 3).map((t) => `<span class="tag">${t}</span>`).join('')}${extra}
               </div>
-
-              <div class="pt-4 border-t hairline flex items-center justify-between font-mono text-[12.5px] tracking-widest uppercase text-pure">
-                <span>VIEW CASE STUDY</span>
-                <span class="text-accent transform group-hover:translate-x-1.5 transition-transform">→</span>
+              <div class="mt-5 pt-4 border-t hairline flex items-center justify-between font-medium text-pure">
+                <span>Read the case study</span>
+                <span class="arrow-box" aria-hidden="true">→</span>
               </div>
             </div>
           </article>
         `;
-      })
-      .join('');
+    };
+    // Compact row for the projects outside the featured three
+    const row = (p) => `
+          <article ${open(p)} class="card card-hover spotlight-card group cursor-pointer p-3 flex items-center gap-4">
+            <div class="media w-24 sm:w-28 aspect-[4/3] shrink-0 !rounded-[12px_12px_3px_12px]"><img loading="lazy" src="${(p.media && p.media[0].src) || ''}" alt=""></div>
+            <div class="min-w-0 flex-1">
+              <p class="font-mono text-[0.75rem] tracking-wider text-muted truncate">${category(p)}</p>
+              <h3 class="font-display text-[1.05rem] font-bold text-pure leading-snug tracking-tight mt-1">${p.title}</h3>
+            </div>
+            <span class="arrow-box shrink-0" aria-hidden="true">→</span>
+          </article>
+        `;
+
+    if (filter === 'ALL') {
+      const featured = FEATURED.map((id) => projects.find((p) => p.id === id));
+      const rest = projects.filter((p) => !FEATURED.includes(p.id));
+      projectsGrid.innerHTML = featured.map(card).join('') +
+        `<div class="more-work md:col-span-2 lg:col-span-3">
+           <p class="font-display text-lg font-semibold text-pure mt-6 mb-4">More work</p>
+           <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">${rest.map(row).join('')}</div>
+         </div>`;
+    } else {
+      projectsGrid.innerHTML = list.map(card).join('');
+    }
 
     bindSpotlightCards();
   }
@@ -849,7 +708,8 @@
   filterButtons.forEach((btn) => {
     const filter = btn.dataset.filter;
     const count = projects.filter((p) => filter === 'ALL' || p.filters.includes(filter)).length;
-    btn.textContent = btn.textContent.replace(/\(\d+\)/, '(' + String(count).padStart(2, '0') + ')');
+    const countEl = btn.querySelector('.count');
+    if (countEl) countEl.textContent = `(${String(count).padStart(2, '0')})`;
     btn.addEventListener('click', () => {
       const selected = btn.getAttribute('data-filter');
       setFilterTabUI(selected);
@@ -861,25 +721,38 @@
   renderIndieShowcase();
 
   // Only attach the recording after an explicit play request.
-  const reel = document.getElementById('reel');
-  const player = reel.querySelector('video');
+  const player = document.getElementById('lightboxVideo');
+  const reelPlay = document.getElementById('reelPlay');
+  const reelSound = document.getElementById('reelSound');
+  reelPlay.onclick = () => {
+    if (player.paused) player.play().catch(() => {});
+    else player.pause();
+  };
+  reelSound.onclick = () => { player.muted = !player.muted; };
+  function syncPlayback() {
+    reelPlay.textContent = player.paused ? 'Play' : 'Pause';
+    reelSound.textContent = player.muted ? 'Unmute' : 'Mute';
+  }
+  ['play', 'pause', 'volumechange', 'emptied'].forEach(type => player.addEventListener(type, syncPlayback));
   document.querySelectorAll('[data-reel]').forEach((link) => {
     link.addEventListener('click', (event) => {
-      if (!reel.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       const game = indieProjects.find((item) => item.videoUrl === link.getAttribute('href'));
-      if (!game) return;
+      if (!game && !link.dataset.title) return;
       event.preventDefault();
-      document.getElementById('reelTitle').textContent = game.title;
-      player.poster = game.screenshots[0].src;
-      player.src = link.href;
-      reel.showModal();
-      player.play().catch(() => {}); // Native controls remain available.
+      const title = game ? game.title : link.dataset.title;
+      const shots = game ? normalizeShots(game.screenshots) : [];
+      const poster = shots[0]?.src || link.dataset.poster || '';
+      shots.push({src:poster, video:link.href, caption:title});
+      showMedia({title}, shots, shots.length-1);
     });
   });
-  reel.addEventListener('close', () => {
+  function clearPlayer() {
+    if (!player.hasAttribute('src')) return;
+    player.pause();
     player.removeAttribute('src');
     player.load();
-  });
+  }
 
   // ==================== 4. TECHNICAL CASE STUDY MODAL ====================
   const modal = document.getElementById('projectModal');
@@ -895,21 +768,52 @@
       shot: '<rect x="1.5" y="2.5" width="13" height="11" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="5.5" cy="6" r="1.3" fill="currentColor"/><path d="M2 13l4-4.5 3 3 2-2 3.5 3.5z" fill="currentColor"/>',
     };
     const [icon, label, look] = m.video
-      ? [MEDIA_ICONS.video, 'Video', 'bg-accent text-void']
-      : [MEDIA_ICONS.shot, 'Screenshot', 'bg-void text-pure border hairline'];
-    return `<span class="group/badge absolute ${pos} z-10 inline-flex items-center p-1 ${look} font-mono text-[11px] font-bold uppercase tracking-wider">
+      ? [MEDIA_ICONS.video, 'Video', 'bg-accent text-[color:var(--accent-ink)]']
+      : [MEDIA_ICONS.shot, 'Screenshot', 'bg-void/80 text-pure border hairline backdrop-blur-sm'];
+    return `<span class="group/badge absolute ${pos} z-10 inline-flex items-center p-1.5 rounded-[6px] ${look} font-mono text-[11px] font-semibold">
       <svg viewBox="0 0 16 16" class="w-3 h-3 shrink-0" aria-hidden="true">${icon}</svg>
       <span class="max-w-0 overflow-hidden whitespace-nowrap transition-all duration-200 group-hover/badge:max-w-[7rem] group-hover/badge:ml-1">${label}</span>
     </span>`;
   }
 
+  // The case study grows out of the card it came from, and shrinks back into it on close.
+  // Uses the View Transitions API where available; elsewhere the modal fades in as before.
+  const modalPanel = modal?.querySelector('.modal-panel');
+  function onScreen(el) {
+    const r = el?.getBoundingClientRect();
+    return r && r.bottom > 0 && r.top < innerHeight && r.width > 0;
+  }
+  function morph(update, from, to) {
+    if (!document.startViewTransition || prefersReducedMotion || !onScreen(from === modalPanel ? to : from)) return update();
+    from.style.viewTransitionName = 'case-study';
+    modalPanel.style.animation = 'none';
+    const vt = document.startViewTransition(() => {
+      from.style.viewTransitionName = '';
+      update();
+      to.style.viewTransitionName = 'case-study';
+    });
+    vt.finished.finally(() => {
+      to.style.viewTransitionName = '';
+      modalPanel.style.animation = '';
+    });
+  }
+  const cardFor = (id) => document.querySelector(`#projectsGrid [data-project-id="${id}"]`);
+
   function openProjectModal(id) {
     const p = projects.find((item) => item.id === id);
     if (!p || !modal) return;
+    if (modal.classList.contains('hidden') && cardFor(id)) {
+      return morph(() => fillProjectModal(p), cardFor(id), modalPanel);
+    }
+    fillProjectModal(p);
+  }
+
+  function fillProjectModal(p) {
+    const id = p.id;
     currentModalProjectId = id;
 
-    document.getElementById('modalIndex').textContent = `ARCHIVE // ${p.index}`;
-    document.getElementById('modalCategory').textContent = p.category;
+    document.getElementById('modalIndex').textContent = p.index;
+    document.getElementById('modalCategory').textContent = p.category.replace(/ \/\/ /g, ' · ');
     const diagram = document.getElementById('modalSvgContainer');
     diagram.style.display = p.svg ? '' : 'none';
     diagram.innerHTML = p.svg || '';
@@ -920,9 +824,9 @@
     document.getElementById('modalMetrics').innerHTML = p.metrics
       .map(
         (m) => `
-        <div class="p-3 border hairline bg-void/70">
-          <p class="font-mono text-[11.5px] text-muted uppercase tracking-widest">${m.label}</p>
-          <p class="font-mono text-sm font-semibold text-pure mt-1">${m.value}</p>
+        <div class="lab-stat">
+          <p>${m.label}</p>
+          <p class="!font-sans !text-base">${m.value}</p>
         </div>
       `
       )
@@ -931,11 +835,7 @@
     document.getElementById('modalHighlights').innerHTML = p.highlights
       .map(
         (h) => `
-        <li class="flex items-start gap-3">
-          <span class="font-mono text-accent mt-0.5">—</span>
-          <span>${h}</span>
-        </li>
-      `
+        <li><span>${h}</span></li>`
       )
       .join('');
 
@@ -943,22 +843,20 @@
     mediaWrap.classList.toggle('hidden', !p.media);
     const gallery = document.getElementById('modalMedia');
     gallery.classList.toggle('landscape', !!p.landscape);
-    const autoplay = matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay';
     gallery.innerHTML = (p.media || [])
-      .map(
-        (m) => `
-        <figure class="relative border hairline bg-void">
-          ${mediaBadge(m)}
-          ${m.video
-            ? `<video src="${m.video}" poster="${m.src}" ${autoplay} controls muted loop playsinline preload="metadata" aria-label="${m.caption}" class="w-full aspect-[3/4] object-cover"></video>`
-            : `<a href="${m.src}" target="_blank" rel="noopener"><img src="${m.src}" alt="${m.caption}" loading="lazy" class="w-full aspect-[3/4] object-cover" /></a>`}
-          <figcaption class="px-2 py-1.5 font-mono text-[11.5px] text-silver leading-snug">${m.caption}</figcaption>
+      .map((m, index) => `
+        <figure class="relative overflow-hidden border hairline bg-void" style="border-radius:var(--sig-xs)">
+          <button type="button" onclick="openLightbox(${p.id}, ${index})" aria-label="${m.video ? 'Play' : 'View'}: ${m.caption}" class="relative block w-full cursor-zoom-in">
+            ${mediaBadge(m)}
+            <img src="${m.src}" alt="${m.caption}" loading="lazy" class="w-full aspect-[3/4] object-cover" />
+          </button>
+          <figcaption class="px-2.5 py-2 text-[0.8rem] text-silver leading-snug">${m.caption}</figcaption>
         </figure>`
       )
       .join('');
 
     document.getElementById('modalStack').innerHTML = p.stack
-      .map((t) => `<span class="px-2.5 py-1 border hairline bg-void font-mono text-xs text-pure">${t}</span>`)
+      .map((t) => `<span class="tag">${t}</span>`)
       .join('');
 
     modal.classList.remove('hidden');
@@ -969,6 +867,11 @@
 
   function closeProjectModal() {
     if (!modal) return;
+    const card = cardFor(currentModalProjectId);
+    if (card && !modal.classList.contains('hidden')) return morph(hideProjectModal, modalPanel, card);
+    hideProjectModal();
+  }
+  function hideProjectModal() {
     modal.classList.add('hidden');
     modal.classList.remove('flex');
     document.body.style.overflow = '';
@@ -999,30 +902,30 @@
   let filteredCommands = [];
 
   const commands = [
-    { group: 'NAVIGATE', label: '02. Game & AI Solutions (Hire for a project)', hint: '#solutions', action: () => scrollToSection('#solutions') },
-    { group: 'NAVIGATE', label: '03. Selected Projects', hint: '#work', action: () => scrollToSection('#work') },
-    { group: 'NAVIGATE', label: '01. ★ My Games (Original IP)', hint: 'GAMES', action: () => openIndieTab() },
-    { group: 'NAVIGATE', label: '04. Engine Lab (Seed Swarm, Tidy Placement)', hint: '#sandbox', action: () => scrollToSection('#sandbox') },
-    { group: 'NAVIGATE', label: '05. Experience Timeline', hint: '#experience', action: () => scrollToSection('#experience') },
-    { group: 'NAVIGATE', label: '06. Education & Certification', hint: '#credentials', action: () => scrollToSection('#credentials') },
-    { group: 'NAVIGATE', label: '07. Contact & Résumé', hint: '#contact', action: () => scrollToSection('#contact') },
+    { group: 'Go to', label: 'Selected work', hint: '#work', action: () => scrollToSection('#work') },
+    { group: 'Go to', label: 'Original games', hint: '#games', action: () => openIndieTab() },
+    { group: 'Go to', label: 'Engine Lab: play the mechanics', hint: '#sandbox', action: () => scrollToSection('#sandbox') },
+    { group: 'Go to', label: 'Services for studios and brands', hint: '#solutions', action: () => scrollToSection('#solutions') },
+    { group: 'Go to', label: 'Experience', hint: '#experience', action: () => scrollToSection('#experience') },
+    { group: 'Go to', label: 'Education & certification', hint: '#credentials', action: () => scrollToSection('#credentials') },
+    { group: 'Go to', label: 'Contact', hint: '#contact', action: () => scrollToSection('#contact') },
     ...projects.map((p) => ({
-      group: 'CASE STUDY',
+      group: 'Project',
       label: `${p.index}. ${p.title}`,
-      hint: p.category,
+      hint: p.category.split(' // ')[0].toLowerCase(),
       action: () => openProjectModal(p.id),
     })),
-    { group: 'ACTION', label: 'Open Digital Business Card', hint: 'CARD', action: () => openBusinessCardModal() },
-    { group: 'ACTION', label: 'Share Business Card on WhatsApp', hint: 'WHATSAPP ↗', action: () => shareWhatsAppCard() },
-    { group: 'ACTION', label: 'Download Business Card PNG', hint: 'PNG ↓', action: () => downloadBusinessCardPng() },
-    { group: 'ACTION', label: 'Save Contact (.vcf vCard)', hint: 'VCF ↓', action: () => downloadVCard() },
-    { group: 'ACTION', label: 'Copy Email (mayankkatrodia@gmail.com)', hint: 'CLIPBOARD', action: () => copyText('mayankkatrodia@gmail.com', 'EMAIL COPIED // mayankkatrodia@gmail.com') },
-    { group: 'ACTION', label: 'Copy Phone (+91 99094 00874)', hint: 'CLIPBOARD', action: () => copyText('+91 99094 00874', 'PHONE COPIED // +91 99094 00874') },
-    { group: 'ACTION', label: 'Cycle Viewport Theme (Studio / Mono / Blueprint)', hint: 'THEME', action: () => cycleTheme() },
-    { group: 'ACTION', label: 'Toggle Blueprint Grid Overlay', hint: 'GRID', action: () => toggleBlueprintGrid() },
-    { group: 'ACTION', label: 'Download PDF Resume', hint: 'PDF', action: () => window.open('assets/Mayank-Katrodia-Resume.pdf', '_blank', 'noopener') },
-    { group: 'EXTERNAL', label: 'Open GitHub Profile', hint: 'github.com ↗', action: () => window.open('https://github.com/mayankkatrodia', '_blank', 'noopener') },
-    { group: 'EXTERNAL', label: 'Open LinkedIn Profile', hint: 'linkedin.com ↗', action: () => window.open('https://linkedin.com/in/mayank-katrodia-193161a7', '_blank', 'noopener') },
+    { group: 'Action', label: 'Open digital business card', hint: 'card', action: () => openBusinessCardModal() },
+    { group: 'Action', label: 'Share business card on WhatsApp', hint: 'whatsapp', action: () => shareWhatsAppCard() },
+    { group: 'Action', label: 'Download business card (PNG)', hint: 'png', action: () => downloadBusinessCardPng() },
+    { group: 'Action', label: 'Save contact (vCard)', hint: 'vcf', action: () => downloadVCard() },
+    { group: 'Action', label: 'Copy email address', hint: 'copy', action: () => copyText('mayankkatrodia@gmail.com', 'Email copied') },
+    { group: 'Action', label: 'Copy phone number', hint: 'copy', action: () => copyText('+91 99094 00874', 'Phone number copied') },
+    { group: 'Action', label: 'Switch accent colour (orange / white)', hint: 'theme', action: () => cycleTheme() },
+    { group: 'Action', label: 'Watch the 30-second showreel', hint: 'video', action: () => document.querySelector('[data-title="30-second showreel"]')?.click() },
+    { group: 'Action', label: 'Download résumé (PDF)', hint: 'pdf', action: () => window.open('assets/Mayank-Katrodia-Resume.pdf', '_blank', 'noopener') },
+    { group: 'Link', label: 'GitHub profile', hint: 'github.com ↗', action: () => window.open('https://github.com/mayankkatrodia', '_blank', 'noopener') },
+    { group: 'Link', label: 'LinkedIn profile', hint: 'linkedin.com ↗', action: () => window.open('https://linkedin.com/in/mayank-katrodia-193161a7', '_blank', 'noopener') },
   ];
 
   function scrollToSection(hash) {
@@ -1038,26 +941,21 @@
     cmdActiveIndex = 0;
 
     if (!filteredCommands.length) {
-      cmdResults.innerHTML = `<div class="px-4 py-6 text-center font-mono text-xs text-muted uppercase">No matching commands</div>`;
+      cmdResults.innerHTML = `<div class="px-4 py-8 text-center text-muted">Nothing matches “${query.replace(/[<&]/g, '')}”</div>`;
       return;
     }
 
     cmdResults.innerHTML = filteredCommands
       .map(
         (c, i) => `
-        <button
-          type="button"
-          data-cmd-idx="${i}"
-          class="cmd-item w-full px-4 py-3 flex items-center justify-between gap-4 text-left transition-colors ${i === cmdActiveIndex ? 'bg-surfaceElevated text-pure' : 'text-chalk hover:bg-surfaceElevated'
-          }"
-        >
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="font-mono text-[11.5px] px-1.5 py-0.5 border hairline text-accent shrink-0">${c.group}</span>
-            <span class="text-sm truncate">${c.label}</span>
-          </div>
-          <span class="font-mono text-[11.5px] text-muted uppercase shrink-0">${c.hint}</span>
-        </button>
-      `
+        <button type="button" data-cmd-idx="${i}"
+          class="cmd-item w-full px-3.5 py-3 rounded-[var(--r-xs)] flex items-center justify-between gap-4 text-left transition-colors ${i === cmdActiveIndex ? 'bg-surfaceElevated text-pure' : 'text-chalk hover:bg-surfaceElevated'}">
+          <span class="flex items-center gap-3 min-w-0">
+            <span class="w-16 shrink-0 text-[0.8rem] text-accent">${c.group}</span>
+            <span class="truncate">${c.label}</span>
+          </span>
+          <span class="font-mono text-xs text-muted shrink-0">${c.hint}</span>
+        </button>`
       )
       .join('');
 
@@ -1139,6 +1037,19 @@
       return;
     }
 
+    // The viewer can sit on top of a case study, so it takes the keys first.
+    if (lightboxModal && !lightboxModal.classList.contains('hidden')) {
+      if (e.target === player && e.key !== 'Escape') return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowRight') stepLightbox(1);
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key.toLowerCase() === 'f') toggleLightboxFullscreen();
+      else if (e.key === '+' || e.key === '=') adjustLightboxZoom(0.35);
+      else if (e.key === '-' || e.key === '_') adjustLightboxZoom(-0.35);
+      else if (e.key === '0') resetLightboxZoom();
+      return;
+    }
+
     if (modal && !modal.classList.contains('hidden')) {
       if (e.key === 'Escape') closeProjectModal();
       else if (e.key === 'ArrowRight') stepModalProject(1);
@@ -1147,16 +1058,6 @@
 
     if (bcardModal && !bcardModal.classList.contains('hidden')) {
       if (e.key === 'Escape') closeBusinessCardModal();
-    }
-
-    if (lightboxModal && !lightboxModal.classList.contains('hidden')) {
-      if (e.key === 'Escape') closeLightbox();
-      else if (e.key === 'ArrowRight') stepLightbox(1);
-      else if (e.key === 'ArrowLeft') stepLightbox(-1);
-      else if (e.key.toLowerCase() === 'f') toggleLightboxFullscreen();
-      else if (e.key === '+' || e.key === '=') adjustLightboxZoom(0.35);
-      else if (e.key === '-' || e.key === '_') adjustLightboxZoom(-0.35);
-      else if (e.key === '0') resetLightboxZoom();
     }
   });
 
@@ -1208,6 +1109,7 @@
   }
 
   function adjustLightboxZoom(delta) {
+    if (!player.hidden) return;
     lbZoom = Math.max(1, Math.min(4, Number((lbZoom + delta).toFixed(2))));
     applyLightboxTransform();
   }
@@ -1236,12 +1138,14 @@
       return;
     }
     if (activeLightboxShots.length <= 1) return;
-    lightboxAutoTimer = setInterval(() => stepLightbox(1), 3500);
+    lightboxAutoTimer = setInterval(() => { if (player.hidden) stepLightbox(1); }, 3500);
     if (lightboxAutoBtn) {
       lightboxAutoBtn.textContent = '❚❚ PAUSE';
       lightboxAutoBtn.classList.add('border-accent', 'text-accent');
     }
   }
+
+  player.addEventListener('ended', () => { if (lightboxAutoTimer) stepLightbox(1); });
 
   function toggleLightboxFullscreen() {
     if (!lightboxModal) return;
@@ -1262,13 +1166,21 @@
     resetLightboxZoom();
     const total = activeLightboxShots.length;
     const shot = activeLightboxShots[activeLightboxIdx];
-    if (lightboxImg) {
-      lightboxImg.classList.add('is-fading');
-      setTimeout(() => {
-        lightboxImg.src = shot.src;
-        lightboxImg.alt = `${activeLightboxItem.title} — ${shot.caption}`;
-        lightboxImg.classList.remove('is-fading');
-      }, 110);
+    clearPlayer();
+    const video = Boolean(shot.video);
+    player.hidden = !video;
+    lightboxImg.hidden = video;
+    document.getElementById('imageTools').hidden = video;
+    document.getElementById('videoTools').hidden = !video;
+    lightboxModal.classList.toggle('single-item', total === 1);
+    if (video) {
+      player.poster = shot.src;
+      player.src = shot.video;
+      player.setAttribute('aria-label',shot.caption);
+      player.play().catch(() => {});
+    } else {
+      lightboxImg.src = shot.src;
+      lightboxImg.alt = shot.caption;
     }
     if (lightboxTitle) lightboxTitle.textContent = activeLightboxItem.title;
     if (lightboxCaption) lightboxCaption.textContent = shot.caption;
@@ -1277,11 +1189,25 @@
     }
   }
 
+  // Keep the viewer in the same order as the project thumbnails.
+  function caseStudyGallery(id) {
+    const p = projects.find((x) => x.id === id);
+    return p && { title: p.title, screenshots: p.media || [] };
+  }
+
+  // projectId: an original game's id ('indie-01') or a client project's number (from the case study).
   function openLightbox(projectId, startIndex = 0) {
-    const item = indieProjects.find((p) => p.id === projectId);
+    const item = indieProjects.find((p) => p.id === projectId) || caseStudyGallery(projectId);
     if (!item || !lightboxModal) return;
     const shots = normalizeShots(item.screenshots);
+    if (item.videoUrl) shots.push({src:shots[0]?.src,video:item.videoUrl,caption:'Gameplay'});
+    showMedia(item, shots, startIndex);
+  }
+
+  let returnFocus;
+  function showMedia(item, shots, startIndex) {
     if (!shots.length) return;
+    returnFocus = document.activeElement;
     activeLightboxItem = item;
     activeLightboxShots = shots;
     activeLightboxIdx = startIndex;
@@ -1289,6 +1215,7 @@
     renderLightboxSlide();
     lightboxModal.classList.remove('hidden');
     lightboxModal.classList.add('flex');
+    closeLightboxBtn.focus({preventScroll:true});
     document.body.style.overflow = 'hidden';
   }
   window.openLightbox = openLightbox;
@@ -1300,9 +1227,12 @@
     if (document.fullscreenElement) {
       document.exitFullscreen?.().catch(() => {});
     }
+    clearPlayer();
     lightboxModal.classList.add('hidden');
+    returnFocus?.focus({preventScroll:true});
     lightboxModal.classList.remove('flex');
-    document.body.style.overflow = '';
+    // Opened from a case study? Keep the page behind it locked.
+    if (!modal || modal.classList.contains('hidden')) document.body.style.overflow = '';
     activeLightboxItem = null;
     activeLightboxShots = [];
   }
@@ -1392,6 +1322,7 @@
     if (!bcardModal) return;
     if (modal && !modal.classList.contains('hidden')) closeProjectModal();
     if (cmdPalette && !cmdPalette.classList.contains('hidden')) closeCommandPalette();
+    loadCardFonts();
     bcardModal.classList.remove('hidden');
     bcardModal.classList.add('flex');
     document.body.style.overflow = 'hidden';
@@ -1450,7 +1381,7 @@
   function shareWhatsAppCard() {
     const text = encodeURIComponent(getWhatsAppCardText());
     window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
-    showToast('OPENING WHATSAPP SHARE...');
+    showToast('Opening WhatsApp…');
   }
   window.shareWhatsAppCard = shareWhatsAppCard;
 
@@ -1458,7 +1389,7 @@
   function chatOnWhatsApp() {
     const msg = encodeURIComponent('Hi Mayank, I saw your Game Developer portfolio and would love to connect!');
     window.open(`https://wa.me/919909400874?text=${msg}`, '_blank', 'noopener,noreferrer');
-    showToast('OPENING WHATSAPP CHAT...');
+    showToast('Opening WhatsApp chat…');
   }
   window.chatOnWhatsApp = chatOnWhatsApp;
 
@@ -1474,7 +1405,7 @@
   async function downloadBusinessCardPng() {
     const blob = await renderBusinessCardPng();
     saveBlob(blob, 'Mayank-Katrodia-Business-Card.png');
-    showToast('BUSINESS CARD PNG DOWNLOADED');
+    showToast('Business card PNG downloaded');
   }
   window.downloadBusinessCardPng = downloadBusinessCardPng;
 
@@ -1493,7 +1424,7 @@
           text: getWhatsAppCardText(),
           files: [file],
         });
-        showToast('BUSINESS CARD SHARED');
+        showToast('Business card shared');
       } catch {
         // User cancelled or share failed; do not force fallback if cancelled
       }
@@ -1501,7 +1432,7 @@
     }
     // Desktop fallback: download PNG + open WhatsApp share
     saveBlob(blob, 'Mayank-Katrodia-Business-Card.png');
-    showToast('PNG SAVED — ATTACH IN WHATSAPP OR USE SHARE BUTTON');
+    showToast('PNG saved. Attach it in WhatsApp.');
   }
   window.shareBusinessCardImage = shareBusinessCardImage;
 
@@ -1530,7 +1461,7 @@
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    showToast('CONTACT CARD (.VCF) DOWNLOADED');
+    showToast('Contact card downloaded');
   }
   window.downloadVCard = downloadVCard;
 
@@ -1544,7 +1475,7 @@
       qr.make();
       qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
     }
-    if (document.fonts?.ready) await document.fonts.ready; // printed text must use the site fonts, not fallbacks
+    await loadCardFonts(); // printed text must use the card fonts, not fallbacks
     document.body.classList.add('print-card');
     window.addEventListener('afterprint', () => document.body.classList.remove('print-card'), { once: true });
     window.print();
@@ -1613,6 +1544,17 @@ ${body}
   window.businessCardSvg = businessCardSvg;
   const CARD_FONT_CSS = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono&family=Space+Grotesk:wght@700&display=swap';
 
+  // The card keeps its own print fonts; the site doesn't use them, so they load only when the card is shown or printed.
+  let cardFontsPromise = null;
+  function loadCardFonts() {
+    cardFontsPromise ||= new Promise((resolve) => {
+      const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: CARD_FONT_CSS });
+      link.onload = link.onerror = resolve;
+      document.head.appendChild(link);
+    }).then(() => Promise.all(["700 12px 'Space Grotesk'", "italic 12px 'Instrument Serif'", "12px 'JetBrains Mono'"].map((f) => document.fonts.load(f).catch(() => {}))));
+    return cardFontsPromise;
+  }
+
   // The on-screen flip card shows exactly the printed design.
   document.querySelectorAll('#bcardInner .bcard-face').forEach((face) => {
     face.innerHTML = businessCardSvg(face.classList.contains('bcard-back') ? 'back' : 'front', { trim: true });
@@ -1671,7 +1613,7 @@ ${body}
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }, i * 400); // some browsers drop a second download fired in the same tick
     });
-    showToast('BUSINESS CARD SVG DOWNLOADED');
+    showToast('Business card SVG downloaded');
   }
   window.downloadBusinessCardSvg = downloadBusinessCardSvg;
 
@@ -1681,18 +1623,34 @@ ${body}
   const menuIconOpen = document.getElementById('menuIconOpen');
   const menuIconClose = document.getElementById('menuIconClose');
 
+  let menuAnim = null;
   function toggleMobileMenu() {
-    const isHidden = mobileMenu.classList.contains('hidden');
-    mobileMenu.classList.toggle('hidden');
-    menuIconOpen.classList.toggle('hidden', isHidden);
-    menuIconClose.classList.toggle('hidden', !isHidden);
-    mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    const opening = mobileMenuBtn.getAttribute('aria-expanded') !== 'true';
+    menuIconOpen.classList.toggle('hidden', opening);
+    menuIconClose.classList.toggle('hidden', !opening);
+    mobileMenuBtn.setAttribute('aria-expanded', String(opening));
+    menuAnim?.cancel();
+    mobileMenu.classList.remove('hidden');
+    if (prefersReducedMotion || !mobileMenu.animate) {
+      mobileMenu.classList.toggle('hidden', !opening);
+      return;
+    }
+    // The menu pours out of the button as a growing circle, and drains back into it on close.
+    const b = mobileMenuBtn.getBoundingClientRect();
+    const m = mobileMenu.getBoundingClientRect();
+    const at = `at ${b.left + b.width / 2 - m.left}px ${b.top + b.height / 2 - m.top}px`;
+    const frames = [{ clipPath: `circle(0px ${at})` }, { clipPath: `circle(${Math.ceil(Math.hypot(m.width, m.height + b.height))}px ${at})` }];
+    menuAnim = mobileMenu.animate(opening ? frames : frames.reverse(), {
+      duration: opening ? 560 : 380,
+      easing: opening ? 'cubic-bezier(.16,1,.3,1)' : 'cubic-bezier(.5,0,.75,0)',
+    });
+    if (!opening) menuAnim.onfinish = () => mobileMenu.classList.add('hidden');
   }
 
   mobileMenuBtn?.addEventListener('click', toggleMobileMenu);
   document.querySelectorAll('.mobile-nav-link').forEach((link) => {
     link.addEventListener('click', () => {
-      if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      if (mobileMenuBtn.getAttribute('aria-expanded') === 'true') toggleMobileMenu();
     });
   });
 
@@ -1710,7 +1668,7 @@ ${body}
     const message = document.getElementById('senderMessage').value.trim();
     const body = `Hi Mayank,%0D%0A%0D%0A${encodeURIComponent(message)}%0D%0A%0D%0ABest regards,%0D%0A${encodeURIComponent(name)}`;
     window.location.href = `mailto:mayankkatrodia@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-    showToast('OPENING EMAIL CLIENT...');
+    showToast('Opening your email app…');
   });
 
   // Spotlight Hover Binding
@@ -1730,9 +1688,9 @@ ${body}
   // Scroll Progress + Active Nav Highlight
   const scrollProgressEl = document.getElementById('scrollProgress');
   const navLinks = document.querySelectorAll('.nav-link');
-  const sections = ['games', 'solutions', 'work', 'sandbox', 'experience', 'credentials', 'contact']
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
+  const sections = [...navLinks].map((l) => document.getElementById(l.dataset.section)).filter(Boolean);
+  const siteHeader = document.querySelector('.site-header');
+  let currentSection = null;
 
   function onScroll() {
     const scrollTop = window.scrollY;
@@ -1740,20 +1698,25 @@ ${body}
     if (scrollProgressEl && docHeight > 0) {
       scrollProgressEl.style.width = `${Math.min((scrollTop / docHeight) * 100, 100)}%`;
     }
+    siteHeader?.classList.toggle('is-scrolled', scrollTop > 24);
 
     let current = '';
     const offset = scrollTop + window.innerHeight * 0.35;
     for (const sec of sections) {
       if (sec.offsetTop <= offset) current = sec.id;
     }
+    if (current === currentSection) return;
+    currentSection = current;
     navLinks.forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('data-section') === current);
+      const on = link.getAttribute('data-section') === current;
+      link.classList.toggle('active', on);
+      if (on) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Scroll Reveal Observer
+  // Scroll reveal: .reveal fades up as one block; children of .stagger follow one after another.
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -1763,9 +1726,13 @@ ${body}
         }
       });
     },
-    { threshold: 0.08 }
+    { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
   );
-  document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+  function observeReveals(root = document) {
+    root.querySelectorAll('.stagger').forEach((el) => [...el.children].forEach((c, i) => c.style.setProperty('--i', i)));
+    root.querySelectorAll('.reveal:not(.visible), .stagger:not(.visible)').forEach((el) => revealObserver.observe(el));
+  }
+  observeReveals();
 
   // Animated Stat Counters
   if (!prefersReducedMotion) {
@@ -1786,288 +1753,362 @@ ${body}
     });
   }
 
-  // ==================== 7. REAL-TIME 3D ENGINE VIEWPORT (HERO) ====================
-  (function initHeroViewport() {
-    const canvas = document.getElementById('heroCanvas');
-    const heroSection = document.getElementById('heroSection');
-    if (!canvas || !heroSection) return;
+  // ==================== 7. HERO MARK + POINTER INTERACTIONS ====================
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    const ctx = canvas.getContext('2d');
-    const hudFps = document.getElementById('hudFps');
-    const hudMs = document.getElementById('hudMs');
-    const hudCam = document.getElementById('hudCam');
-    const modeBtn = document.getElementById('viewportModeBtn');
-
-    const MODES = ['WIREFRAME', 'HYBRID', 'POINTS'];
-    let modeIdx = 0;
-
-    modeBtn?.addEventListener('click', () => {
-      modeIdx = (modeIdx + 1) % MODES.length;
-      modeBtn.textContent = `[${MODES[modeIdx]}]`;
-      showToast(`3D VIEWPORT // ${MODES[modeIdx]} MODE`);
+  // Assemble the five pieces before handing the mark over to the particle simulation.
+  (function initHeroMark() {
+    const mark = document.getElementById('heroMark');
+    const hero = document.getElementById('heroSection');
+    if (!mark || !hero) return;
+    const parts = [...mark.querySelectorAll('path')];
+    // Start offsets (in % of each piece), in logo order: M stem, shared stem, M bowl, K arms
+    const FROM = [[-160, -40, -18], [40, 160, 14], [0, -220, 0], [220, -120, 24], [200, 140, -20]];
+    parts.forEach((p, i) => {
+      const [fx, fy, fr] = FROM[i] || [0, 0, 0];
+      p.style.setProperty('--i', i);
+      p.style.setProperty('--fx', `${fx}%`);
+      p.style.setProperty('--fy', `${fy}%`);
+      p.style.setProperty('--fr', `${fr}deg`);
+      if (i === 2) p.classList.add('mk-bowl');
     });
 
-    let width = 0;
-    let height = 0;
-    let isVisible = true;
-    let time = 0;
-    let lastFrameTime = performance.now();
-    let fpsAccum = 0;
-    let fpsFrames = 0;
-    let lastHudUpdate = performance.now();
-
-    // Camera orbital state
-    const targetCam = { yaw: 0.25, pitch: 0.34 };
-    const cam = { yaw: 0.25, pitch: 0.34 };
-
-    // Build Icosahedron Geometry (Focal 3D Engine Mesh)
-    const phi = (1 + Math.sqrt(5)) / 2;
-    const rawVerts = [
-      [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
-      [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
-      [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1],
-    ].map(([x, y, z]) => {
-      const len = Math.hypot(x, y, z);
-      return { x: x / len, y: y / len, z: z / len };
-    });
-
-    const icoEdges = [];
-    for (let i = 0; i < rawVerts.length; i++) {
-      for (let j = i + 1; j < rawVerts.length; j++) {
-        const d = Math.hypot(
-          rawVerts[i].x - rawVerts[j].x,
-          rawVerts[i].y - rawVerts[j].y,
-          rawVerts[i].z - rawVerts[j].z
-        );
-        if (d < 1.15) icoEdges.push([i, j]);
-      }
+    // The bowl's glow is a blurred copy drawn first, behind every piece, so it can't tint the white stems.
+    const svg = mark.querySelector('svg');
+    const bowl = parts[2];
+    if (svg && bowl) {
+      const glow = bowl.cloneNode();
+      glow.setAttribute('class', 'mk-bowl-glow');
+      svg.insertBefore(glow, parts[0]);
     }
 
-    function resize() {
-      const rect = heroSection.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // While the pieces fly in they are blurred and re-thresholded (#mk-goo), so they melt together like
+    // liquid; the blur eases to zero and the filter is removed, leaving crisp edges.
+    const gooBlur = document.querySelector('#mk-goo feGaussianBlur');
+    let gooFrame = 0;
+    function assemble() {
+      resetLiquid();
+      mark.classList.remove('is-assembling', 'is-ready');
+      void mark.offsetWidth; // restart the animation
+      mark.classList.add('is-assembling');
+      if (prefersReducedMotion || !svg || !gooBlur) { mark.classList.add('is-ready'); return; }
+      cancelAnimationFrame(gooFrame);
+      const start = performance.now();
+      svg.style.filter = 'url(#mk-goo)';
+      const step = (now) => {
+        const t = Math.min((now - start) / 2000, 1);
+        gooBlur.setAttribute('stdDeviation', (16 * (1 - t) ** 1.3).toFixed(2));
+        if (t < 1) gooFrame = requestAnimationFrame(step);
+        else { svg.style.filter = ''; mark.classList.replace('is-assembling', 'is-ready'); if (cursor.in && liquidOn) startLiquid(); }
+      };
+      gooFrame = requestAnimationFrame(step);
     }
 
-    window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', (e) => {
-      const nx = (e.clientX / window.innerWidth) * 2 - 1;
-      const ny = (e.clientY / window.innerHeight) * 2 - 1;
-      targetCam.yaw = 0.25 + nx * 0.42;
-      targetCam.pitch = 0.34 + ny * 0.22;
-    });
+    // Liquid simulator: on hover the mark turns into fluid particles (one every few logo units), drawn as
+    // circles and fused by the #mk-liquid goo filter. They part around the cursor, get swept by its
+    // movement, push each other apart (so the liquid keeps its volume) and are held loosely by springs to
+    // their place in the logo. On leave the springs tighten, the liquid pours back, and once it has settled
+    // the crisp SVG pieces return, so the brand shape is always exact at rest.
+    const SPACING = 3.2; // logo units between particles (the mark is 100 units tall)
+    const RADIUS = 2; // particle radius: outline particles sit this far inside the edge, so the liquid's edge is the logo's
+    const PRESS = 1.8; // particles closer than this push apart; above every rest distance, so the logo holds still
+    const NS = 'http://www.w3.org/2000/svg';
+    let drops = null; // [{x, y, vx, vy, hx, hy, el, ph}]
+    let liquidOn = false, liquidFrame = 0;
+    const cursor = { x: 0, y: 0, vx: 0, vy: 0, in: false };
 
-    // Pause when Hero is scrolled out of view
-    const heroObserver = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0].isIntersecting;
-      },
-      { threshold: 0.01 }
-    );
-    heroObserver.observe(heroSection);
-
-    function rotate3D(x, y, z, yaw, pitch) {
-      // Rotate Y (yaw)
-      const cosY = Math.cos(yaw);
-      const sinY = Math.sin(yaw);
-      const x1 = x * cosY - z * sinY;
-      const z1 = x * sinY + z * cosY;
-      // Rotate X (pitch)
-      const cosP = Math.cos(pitch);
-      const sinP = Math.sin(pitch);
-      const y2 = y * cosP - z1 * sinP;
-      const z2 = y * sinP + z1 * cosP;
-      return { x: x1, y: y2, z: z2 };
-    }
-
-    function getAccentColor() {
-      return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#FF4D00';
-    }
-
-    function render(now) {
-      requestAnimationFrame(render);
-      if (!isVisible) {
-        lastFrameTime = now;
-        return;
-      }
-
-      const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
-      lastFrameTime = now;
-
-      if (!prefersReducedMotion) {
-        time += dt;
-      }
-
-      // Smooth camera interpolation
-      cam.yaw += (targetCam.yaw - cam.yaw) * 0.06;
-      cam.pitch += (targetCam.pitch - cam.pitch) * 0.06;
-
-      // Update HUD telemetry every 250ms
-      fpsFrames++;
-      fpsAccum += dt;
-      if (now - lastHudUpdate > 250) {
-        const avgDt = fpsAccum / Math.max(fpsFrames, 1);
-        const fps = Math.min(Math.round(1 / Math.max(avgDt, 0.001)), 144);
-        if (hudFps) hudFps.textContent = String(fps);
-        if (hudMs) hudMs.textContent = (avgDt * 1000).toFixed(1);
-        if (hudCam) hudCam.textContent = `${cam.yaw.toFixed(2)}, ${cam.pitch.toFixed(2)}`;
-        fpsAccum = 0;
-        fpsFrames = 0;
-        lastHudUpdate = now;
-      }
-
-      ctx.clearRect(0, 0, width, height);
-      const accent = getAccentColor();
-      const mode = MODES[modeIdx];
-      const fov = Math.min(width, height) * 0.95;
-
-      // --- A. 3D Procedural Wireframe Terrain Floor ---
-      const cols = width < 768 ? 14 : 24;
-      const rows = width < 768 ? 10 : 14;
-      const spacing = 1.15;
-      const gridPoints = [];
-
-      for (let r = 0; r < rows; r++) {
-        const rowArr = [];
-        for (let c = 0; c < cols; c++) {
-          const gx = (c - (cols - 1) / 2) * spacing;
-          const gz = (r - rows * 0.35) * spacing + 4.5;
-          const wave =
-            Math.sin(gx * 0.55 + time * 0.85) * 0.42 +
-            Math.cos(gz * 0.48 - time * 0.65) * 0.35;
-          const gy = 2.6 + wave;
-
-          const rot = rotate3D(gx, gy, gz, cam.yaw * 0.35, cam.pitch * 0.45);
-          const depth = rot.z + 7.5;
-          if (depth > 0.6) {
-            const scale = fov / depth;
-            rowArr.push({
-              x: width * 0.56 + rot.x * scale,
-              y: height * 0.52 + rot.y * scale,
-              depth,
-              wave,
-            });
-          } else {
-            rowArr.push(null);
-          }
-        }
-        gridPoints.push(rowArr);
-      }
-
-      // Draw Terrain Edges or Points
-      if (mode === 'WIREFRAME' || mode === 'HYBRID') {
-        ctx.lineWidth = 0.75;
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const p = gridPoints[r][c];
-            if (!p) continue;
-            const alpha = Math.max(0.03, Math.min(0.24, (1 - p.depth / 22) * 0.28));
-            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
-
-            if (c + 1 < cols && gridPoints[r][c + 1]) {
-              const pRight = gridPoints[r][c + 1];
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(pRight.x, pRight.y);
-              ctx.stroke();
-            }
-            if (r + 1 < rows && gridPoints[r + 1][c]) {
-              const pDown = gridPoints[r + 1][c];
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(pDown.x, pDown.y);
-              ctx.stroke();
-            }
-          }
-        }
-      }
-
-      if (mode === 'POINTS' || mode === 'HYBRID') {
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const p = gridPoints[r][c];
-            if (!p) continue;
-            const alpha = Math.max(0.08, Math.min(0.65, (1 - p.depth / 20) * 0.75));
-            ctx.fillStyle = p.wave > 0.45 ? accent : `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
-            ctx.fillRect(p.x - 1.1, p.y - 1.1, 2.2, 2.2);
-          }
-        }
-      }
-
-      // --- B. Floating Geodesic Engine Core (Positioned Right of Headline) ---
-      const coreCenterX = width < 1024 ? width * 0.78 : width * 0.76;
-      const coreCenterY = height * 0.42;
-      const coreRadius = width < 768 ? 85 : 138;
-      const coreYaw = time * 0.32 + cam.yaw * 1.4;
-      const corePitch = time * 0.21 + cam.pitch * 1.2;
-
-      const projCore = rawVerts.map((v) => {
-        const rot = rotate3D(v.x, v.y, v.z, coreYaw, corePitch);
-        const perspective = 3.2 / (3.2 - rot.z);
-        return {
-          x: coreCenterX + rot.x * coreRadius * perspective,
-          y: coreCenterY + rot.y * coreRadius * perspective,
-          z: rot.z,
+    function buildDrops() {
+      drops = [];
+      const pt = svg.createSVGPoint();
+      const inside = (path, x, y) => { pt.x = x; pt.y = y; return path.isPointInFill(pt); };
+      const layers = [];
+      parts.forEach((path) => {
+        // one fused layer per piece: at rest the gaps between pieces stay open; in motion, same-coloured
+        // liquid flowing over itself still reads as one
+        const g = document.createElementNS(NS, 'g');
+        g.setAttribute('class', 'mk-liquid');
+        g.setAttribute('filter', 'url(#mk-liquid)');
+        g.setAttribute('fill', path.style.fill);
+        layers.push(g);
+        const mine = [];
+        const add = (x, y, radius = RADIUS) => {
+          // no two particles start closer than PRESS, or they'd push apart forever and the logo would never settle
+          if (mine.some((d) => (d.hx - x) ** 2 + (d.hy - y) ** 2 < PRESS * PRESS)) return;
+          const el = document.createElementNS(NS, 'circle');
+          el.setAttribute('r', radius);
+          el.setAttribute('cx', x.toFixed(2));
+          el.setAttribute('cy', y.toFixed(2));
+          g.appendChild(el);
+          const d = { accent: path === bowl, radius, x, y, vx: 0, vy: 0, hx: x, hy: y, el, ph: Math.random() * 6.3 };
+          drops.push(d);
+          mine.push(d);
         };
+        // a ring of particles one radius inside the outline gives a clean edge...
+        const len = path.getTotalLength(), ring = [];
+        for (let l = 0; l < len; l += RADIUS) {
+          const a = path.getPointAtLength(l), b = path.getPointAtLength(Math.min(l + 0.4, len));
+          const tl = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+          const nx = -(b.y - a.y) / tl, ny = (b.x - a.x) / tl;
+          const s = inside(path, a.x + nx * RADIUS, a.y + ny * RADIUS) ? 1 : -1;
+          const x = a.x + nx * RADIUS * s, y = a.y + ny * RADIUS * s;
+          if (inside(path, x, y)) { ring.push([x, y]); add(x, y); }
+        }
+        // ...and a hex grid fills the body (offset rows keep the density even)
+        const box = path.getBBox();
+        for (let y = box.y + SPACING / 2, row = 0; y < box.y + box.height; y += SPACING * 0.87, row++) {
+          for (let x = box.x + (row % 2 ? SPACING : SPACING / 2); x < box.x + box.width; x += SPACING) {
+            if (!inside(path, x, y) || ring.some(([rx, ry]) => (rx - x) ** 2 + (ry - y) ** 2 < SPACING * SPACING * 0.6)) continue;
+            add(x, y, RADIUS * 1.31);
+          }
+        }
+        // Short elastic links keep the interior from tearing during slow pulls.
+        // A fast swipe can still separate clusters beyond the link range.
+        for (const d of mine) {
+          d.neighbours = mine.filter(o => o !== d && (d.hx-o.hx)**2 + (d.hy-o.hy)**2 < 17);
+        }
       });
+      // the accent piece last, so the orange stays readable where it flows over the white
+      layers.forEach((g, i) => { if (i !== 2) svg.appendChild(g); });
+      if (layers[2]) svg.appendChild(layers[2]);
+    }
 
-      // Outer wireframe edges
-      if (mode !== 'POINTS') {
-        icoEdges.forEach(([i, j]) => {
-          const a = projCore[i];
-          const b = projCore[j];
-          const avgZ = (a.z + b.z) * 0.5;
-          const alpha = Math.max(0.08, Math.min(0.52, (avgZ + 1.3) * 0.24));
-          ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = avgZ > 0 ? 1.1 : 0.65;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
+    function toLogo(e) {
+      const r = mark.getBoundingClientRect();
+      const vb = svg.viewBox.baseVal;
+      return { x: vb.x + ((e.clientX - r.left) / r.width) * vb.width, y: vb.y + ((e.clientY - r.top) / r.height) * vb.height };
+    }
+
+    const cells = new Map(); // spatial hash: each particle only checks its neighbours
+    const cellKey = (x, y) => Math.floor(x / SPACING) * 4096 + Math.floor(y / SPACING);
+    // Advance in fixed steps so a fast display doesn't accelerate the springs.
+    let previous = 0, accumulated = 0;
+    function liquidStep(now) {
+      accumulated += Math.min(50, now - previous);
+      previous = now;
+      while (accumulated >= 1000 / 60) {
+        accumulated -= 1000 / 60;
+        if (!simulate(now - accumulated) && !liquidOn) return stopLiquid();
+      }
+      liquidFrame = requestAnimationFrame(liquidStep);
+    }
+
+    function simulate(now) {
+      const t = now / 1000;
+      const kHome = liquidOn ? 0.018 : 0.085;
+      cells.clear();
+      for (const d of drops) {
+        const key = cellKey(d.x, d.y);
+        if (!cells.has(key)) cells.set(key, []);
+        cells.get(key).push(d);
+      }
+      let moving = 0;
+      for (const d of drops) {
+        let ax = (d.hx - d.x) * kHome, ay = (d.hy - d.y) * kHome;
+        let spray = 0;
+        if (liquidOn) {
+          for (const o of d.neighbours) {
+            const u = (o.x-o.hx) - (d.x-d.hx), v = (o.y-o.hy) - (d.y-d.hy);
+            const tension = .069 * (1-(d.flight || 0)) * Math.max(0, 1 - (u*u+v*v)/64);
+            ax += u*tension; ay += v*tension;
+          }
+          ax += Math.sin(t * 2.1 + d.ph) * 0.008; // the surface never quite stops moving
+          ay += Math.cos(t * 1.7 + d.ph) * 0.008;
+          if (cursor.in) {
+            const dx = cursor.x - d.x, dy = cursor.y - d.y, dist = Math.hypot(dx, dy) || 1;
+            // A clear core pushes liquid out of the way. Fast strokes flick
+            // small groups sideways instead of collecting a blob on the tip.
+            if (dist < 32) {
+              const speed = Math.hypot(cursor.vx,cursor.vy);
+              const sweep = Math.min(1,speed/6);
+              const reach = 13 + sweep*7;
+              const push = Math.max(0,1-dist/reach);
+              const f = push*(1.8+sweep*1.6);
+              const drag = .075*(1-dist/32)/(1+speed/8);
+              ax += cursor.vx*drag - dx/dist*f;
+              ay += cursor.vy*drag - dy/dist*f;
+              spray = sweep*push;
+              // Give a few edge particles a one-off impulse across the stroke.
+              // Their home springs catch them again once the spray slows.
+              if (speed > 3 && dist < 15 && d.radius === RADIUS &&
+                  d.ph < 1.65 && now >= (d.readyAt || 0)) {
+                const side = (dx*cursor.vy-dy*cursor.vx > 0 ? 1 : -1);
+                const kick = side*(2.4+1.6*d.ph)/speed;
+                ax += cursor.vx/speed*2.5 - cursor.vy*kick;
+                ay += cursor.vy/speed*2.5 + cursor.vx*kick;
+                d.readyAt = now+360;
+                spray = 1;
+              }
+            }
+          }
+        }
+        // pressure: overlapping particles push apart, which keeps the liquid's volume
+        const cx = Math.floor(d.x / SPACING), cy = Math.floor(d.y / SPACING);
+        for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+          const cell = cells.get((cx + i) * 4096 + cy + j);
+          if (!cell) continue;
+          for (const o of cell) {
+            if (o === d) continue;
+            const dx = d.x - o.x, dy = d.y - o.y, dist2 = dx * dx + dy * dy;
+            if (dist2 >= SPACING * SPACING || dist2 === 0) continue;
+            if (liquidOn) {
+              // Exchange momentum only. Each layer keeps its original fill.
+              const weight = 1 - dist2 / (SPACING * SPACING);
+              ax += (o.vx - d.vx) * weight * .035;
+              ay += (o.vy - d.vy) * weight * .035;
+            }
+            const gap = liquidOn ? (d.accent !== o.accent ? 3.2 : 2.6) : PRESS;
+            if (dist2 >= gap * gap) continue;
+            const dist = Math.sqrt(dist2), p = ((gap - dist) / dist) * .19;
+            ax += dx * p; ay += dy * p;
+          }
+        }
+        // Thin out airborne droplets so the goo filter can separate them.
+        d.flight = Math.max(spray, (d.flight || 0)*.92);
+        const radius = d.radius*(1-.24*Math.min(1,d.flight*2));
+        if (Math.abs(radius-(d.lastRadius ?? d.radius))>.025) {
+          d.el.setAttribute('r', radius.toFixed(2));
+          d.lastRadius = radius;
+        }
+        d.nextVx = (d.vx + ax) * 0.86;
+        d.nextVy = (d.vy + ay) * 0.86;
+      }
+      for (const d of drops) {
+        d.vx = d.nextVx; d.vy = d.nextVy;
+        d.x += d.vx; d.y += d.vy;
+        if (Math.abs(d.x - d.hx) + Math.abs(d.y - d.hy) > 0.15 || Math.abs(d.vx) + Math.abs(d.vy) > 0.02) moving++;
+        d.el.setAttribute('cx', d.x.toFixed(2));
+        d.el.setAttribute('cy', d.y.toFixed(2));
+      }
+      cursor.vx *= 0.7; cursor.vy *= 0.7;
+      return moving;
+    }
+
+    function stopLiquid() {
+      cancelAnimationFrame(liquidFrame);
+      liquidOn = false;
+      if (drops) for (const d of drops) {
+        d.x = d.hx; d.y = d.hy; d.vx = d.vy = d.flight = 0;
+        d.lastRadius = d.radius;
+        d.el.setAttribute('r', d.radius);
+      }
+      mark.classList.remove('is-liquid'); // the crisp pieces fade back in over the settled liquid
+    }
+    const resetLiquid = stopLiquid; // assemble() starts from a clean mark
+
+    function startLiquid() {
+      if (prefersReducedMotion || !finePointer || !svg || !mark.classList.contains('is-ready')) return;
+      if (!drops) buildDrops();
+      if (mark.classList.contains('is-liquid')) return; // already running (maybe pouring back): just steer it
+      previous = performance.now();
+      accumulated = 1000 / 60;
+      mark.classList.add('is-liquid');
+      liquidFrame = requestAnimationFrame(liquidStep);
+    }
+    mark.addEventListener('pointerenter', (e) => {
+      Object.assign(cursor, toLogo(e), { vx: 0, vy: 0, in: true });
+      liquidOn = true;
+      startLiquid();
+    });
+    mark.addEventListener('pointermove', (e) => {
+      const p = toLogo(e);
+      cursor.vx = cursor.vx * 0.5 + (p.x - cursor.x) * 0.5;
+      cursor.vy = cursor.vy * 0.5 + (p.y - cursor.y) * 0.5;
+      cursor.x = p.x; cursor.y = p.y;
+    });
+    function releaseLiquid() { cursor.in = false; liquidOn = false; }
+    mark.addEventListener('pointerleave', releaseLiquid);
+    mark.addEventListener('pointercancel', releaseLiquid);
+    window.addEventListener('blur', releaseLiquid);
+    assemble();
+    mark.addEventListener('click', assemble);
+    mark.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); assemble(); }
+    });
+
+    if (prefersReducedMotion || !finePointer) return;
+    let frame = 0;
+    hero.addEventListener('pointermove', (e) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = hero.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        // the whole mark turns toward the cursor, at most about 7 degrees each way
+        mark.style.setProperty('--ry', `${(nx * 14).toFixed(2)}deg`);
+        mark.style.setProperty('--rx', `${(-ny * 12).toFixed(2)}deg`);
+        hero.style.setProperty('--gx', `${(50 + nx * 60).toFixed(1)}%`);
+        hero.style.setProperty('--gy', `${(45 + ny * 40).toFixed(1)}%`);
+      });
+    });
+    hero.addEventListener('pointerleave', () => {
+      mark.style.removeProperty('--rx');
+      mark.style.removeProperty('--ry');
+      hero.style.removeProperty('--gx');
+      hero.style.removeProperty('--gy');
+    });
+  })();
+
+  // Hero clips: only posters load with the page; a clip streams when hovered.
+  if (finePointer && !prefersReducedMotion) {
+    document.querySelectorAll('[data-clip]').forEach((clip) => {
+      const v = clip.querySelector('video');
+      // Blur a small copy of the video, then clip the finished pixels. Chrome
+      // can otherwise leave a rectangular backdrop on the moving video layer.
+      const label = clip.querySelector('.clip-label');
+      const lens = document.createElement('canvas');
+      lens.setAttribute('aria-hidden','true');
+      lens.width = 96;
+      lens.height = 28;
+      label.prepend(lens);
+      const ctx = lens.getContext('2d');
+      let callback;
+      function paintLens() {
+        if (!v.videoWidth || v.paused || !v.clientWidth) return;
+        const scale = Math.max(v.clientWidth/v.videoWidth,v.clientHeight/v.videoHeight);
+        const w = v.videoWidth*scale, h = v.videoHeight*scale;
+        ctx.setTransform(lens.width/(label.clientWidth+36),0,0,lens.height/(label.clientHeight+36),0,0);
+        ctx.filter = 'blur(4px) saturate(1.5)';
+        ctx.drawImage(v,(v.clientWidth-w)/2-label.offsetLeft+17,
+          (v.clientHeight-h)/2-label.offsetTop+17,w,h);
+        callback = v.requestVideoFrameCallback(paintLens);
+      }
+      if (v.requestVideoFrameCallback) {
+        v.addEventListener('playing', () => {
+          if (callback != null) v.cancelVideoFrameCallback(callback);
+          callback = v.requestVideoFrameCallback(paintLens);
+        });
+        v.addEventListener('pause', () => {
+          if (callback != null) v.cancelVideoFrameCallback(callback);
         });
       }
-
-      // Inner nested wireframe core with accent highlight
-      const innerScale = 0.52;
-      const projInner = rawVerts.map((v) => {
-        const rot = rotate3D(v.x, v.y, v.z, -coreYaw * 1.35, corePitch * 0.8);
-        const perspective = 3.2 / (3.2 - rot.z);
-        return {
-          x: coreCenterX + rot.x * coreRadius * innerScale * perspective,
-          y: coreCenterY + rot.y * coreRadius * innerScale * perspective,
-          z: rot.z,
-        };
+      clip.addEventListener('pointerenter', () => {
+        if (!v.getAttribute('src')) v.src = v.dataset.src;
+        v.play().catch(() => {});
       });
+      clip.addEventListener('pointerleave', () => v.pause());
+    });
+  }
 
-      ctx.strokeStyle = accent;
-      ctx.globalAlpha = 0.42;
-      ctx.lineWidth = 0.85;
-      icoEdges.forEach(([i, j]) => {
-        const a = projInner[i];
-        const b = projInner[j];
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.stroke();
-      });
-      ctx.globalAlpha = 1;
 
-      // Vertices markers
-      projCore.forEach((v, idx) => {
-        const size = v.z > 0 ? 2.4 : 1.5;
-        ctx.fillStyle = idx % 4 === 0 ? accent : 'rgba(255, 255, 255, 0.85)';
-        ctx.fillRect(v.x - size * 0.5, v.y - size * 0.5, size, size);
-      });
-
-    }
-
-    resize();
-    requestAnimationFrame(render);
-  })();
+  // Tilt: project cards lean toward the cursor. Delegated, so cards re-rendered by the filters work too.
+  if (finePointer && !prefersReducedMotion) {
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest?.('[data-tilt]');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty('--ry', `${(nx * 5).toFixed(2)}deg`);
+      card.style.setProperty('--rx', `${(-ny * 5).toFixed(2)}deg`);
+    }, { passive: true });
+    document.addEventListener('pointerout', (e) => {
+      const card = e.target.closest?.('[data-tilt]');
+      if (card && !card.contains(e.relatedTarget)) {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      }
+    });
+  }
 
   // ==================== 9. ENGINE LAB: TABS + SEED SWARM + TIDY PLACEMENT ====================
   (function initLabDemos() {
@@ -2076,8 +2117,8 @@ ${body}
 
     // --- Tabs ---
     const tabs = section.querySelectorAll('.lab-tab');
-    const ON = ['border-pure', 'bg-pure', 'text-void', 'font-semibold'];
-    const OFF = ['hairline', 'bg-surface', 'text-silver'];
+    const ON = [];
+    const OFF = [];
     function selectLabTab(id) {
       tabs.forEach((t) => {
         const on = t.dataset.labTab === id;
@@ -2430,12 +2471,12 @@ ${body}
           if (items.every((i) => i.locked)) {
             sets++;
             flash = 60;
-            showToast('SET COMPLETE // GODDESS POWER +1');
+            showToast('Set complete: Goddess Power +1');
           }
         } else {
           if (s) {
             wrong++;
-            showToast(`RESERVED FOR THE ${s.kind.toUpperCase()}`);
+            showToast(`That spot is for the ${s.kind}`);
           }
           it.ty = floorY();
           it.tx = Math.max(30, Math.min(size.w - 30, it.x));
