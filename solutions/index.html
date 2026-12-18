@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="../styles.css?v=glass20" />
   <link rel="stylesheet" href="../assets/utilities.css?v=2026-12-17p" />
   <script defer src="../assets/liquid-glass.js?v=glass18"></script>
+  <script defer src="client.js"></script>
 </head>
 <body class="bg-void text-chalk antialiased">
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -43,13 +44,13 @@
 
   <header class="site-header is-scrolled">
     <div class="nav-shell">
-      <a href="../" class="flex items-center gap-3 shrink-0" aria-label="Mayank Katrodia, full portfolio">
+      <a href="../index.html" class="flex items-center gap-3 shrink-0" aria-label="Mayank Katrodia, full portfolio">
         <span data-mk-logo class="block h-7 text-pure"></span>
         <span class="hidden sm:block font-display font-semibold text-pure text-[1.05rem] tracking-tight">Mayank Katrodia</span>
       </a>
       <div class="flex items-center gap-2">
-        <a href="../" class="btn btn-ghost btn-sm hidden sm:inline-flex">Portfolio</a>
-        <a href="#quote" class="btn btn-primary btn-sm">Get a quote</a>
+        <a href="../index.html" class="btn btn-ghost btn-sm hidden sm:inline-flex">Portfolio</a>
+        <a href="quote.html" class="btn btn-primary btn-sm">Get a quote</a>
       </div>
     </div>
   </header>
@@ -59,7 +60,7 @@
     <section class="hero !min-h-0 !pb-16 sm:!pb-24">
       <div class="wrap w-full grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-5">
-          <a href="#quote" class="avail"><span class="avail-ink" aria-hidden="true"></span><span class="avail-txt">Taking new projects<span class="avail-more">&nbsp;· India (IST) · Get a quote →</span></span></a>
+          <a href="quote.html" class="avail"><span class="avail-ink" aria-hidden="true"></span><span class="avail-txt">Taking new projects<span class="avail-more">&nbsp;· India (IST) · Get a quote →</span></span></a>
           <h1 class="hero-fade mt-6 text-[clamp(2.4rem,5vw,3.9rem)] font-extrabold text-pure leading-[1] tracking-[-0.045em]" style="--d:1">
             Games, AI characters &amp; 3D showrooms <span class="text-muted">for your business.</span>
           </h1>
@@ -67,7 +68,7 @@
             I’m Mayank Katrodia. For 7+ years I’ve built games and interactive 3D in Unity and Unreal Engine 5. You work directly with me, the developer, from the first call to launch.
           </p>
           <div class="hero-fade mt-9 flex flex-wrap items-center gap-x-5 gap-y-3" style="--d:3">
-            <a href="#quote" class="btn btn-primary" data-magnetic>Get a free quote <span class="arrow" aria-hidden="true">→</span></a>
+            <a href="quote.html" class="btn btn-primary" data-magnetic>Discuss your project <span class="arrow" aria-hidden="true">→</span></a>
             <a data-wa href="https://wa.me/919909400874" target="_blank" rel="noopener" class="link font-medium">or chat on WhatsApp</a>
           </div>
         </div>
@@ -90,11 +91,12 @@
         <h2 class="h-section mt-4">What I can build <em>for you.</em></h2>
         <div class="stagger mt-12 grid md:grid-cols-3 gap-5">
           <article class="card card-hover spotlight-card !bg-void p-4 flex flex-col">
-            <div class="media aspect-video"><img src="../assets/work/avatar.webp" alt="AI video avatar I built with HeyGen and D-ID" loading="lazy" /></div>
+            <div class="media aspect-video"><img src="../assets/work/fix-my-tattoo.webp" alt="Fix My Tattoo 3D, a mobile game I programmed" loading="lazy" /></div>
             <div class="p-3 pt-5 flex-1 flex flex-col">
-              <h3 class="text-xl font-bold text-pure tracking-tight">AI characters &amp; avatars</h3>
-              <p class="mt-2 text-silver leading-relaxed flex-1">Talking 3D characters and live AI video presenters that answer your customers by voice or text, on your website, in an app or inside a game.</p>
-              <div class="mt-5 flex flex-wrap gap-1.5"><span class="tag">Convai</span><span class="tag">HeyGen</span><span class="tag">D-ID</span></div>
+              <h3 class="text-xl font-bold text-pure tracking-tight">Games &amp; prototypes</h3>
+              <p class="mt-2 text-silver leading-relaxed flex-1">Mobile and PC games in Unity or Unreal Engine 5, from a playable prototype to a store release.</p>
+              <div class="mt-5 flex flex-wrap gap-1.5"><span class="tag">40+ mobile titles shipped</span></div>
+              <a class="link mt-6" href="games.html">Game development →</a>
             </div>
           </article>
           <article class="card card-hover spotlight-card !bg-void p-4 flex flex-col">
@@ -103,18 +105,20 @@
               <h3 class="text-xl font-bold text-pure tracking-tight">3D showrooms &amp; configurators</h3>
               <p class="mt-2 text-silver leading-relaxed flex-1">Interactive 3D viewers where customers inspect and compare your products, such as vehicles, before they buy. For mobile, web or desktop.</p>
               <div class="mt-5 flex flex-wrap gap-1.5"><span class="tag">Vehicle &amp; retail brands</span></div>
+              <a class="link mt-6" href="interactive-3d.html">3D and agency work →</a>
             </div>
           </article>
           <article class="card card-hover spotlight-card !bg-void p-4 flex flex-col">
-            <div class="media aspect-video"><img src="../assets/work/fix-my-tattoo.webp" alt="Fix My Tattoo 3D, a mobile game I programmed" loading="lazy" /></div>
+            <div class="media aspect-video"><img src="../assets/work/avatar.webp" alt="AI video avatar I built with HeyGen and D-ID" loading="lazy" /></div>
             <div class="p-3 pt-5 flex-1 flex flex-col">
-              <h3 class="text-xl font-bold text-pure tracking-tight">Games &amp; prototypes</h3>
-              <p class="mt-2 text-silver leading-relaxed flex-1">Mobile and PC games in Unity or Unreal Engine 5, from a playable prototype in 1–2 weeks to a store release.</p>
-              <div class="mt-5 flex flex-wrap gap-1.5"><span class="tag">40+ mobile titles shipped</span></div>
+              <h3 class="text-xl font-bold text-pure tracking-tight">AI characters &amp; avatars</h3>
+              <p class="mt-2 text-silver leading-relaxed flex-1">Talking 3D characters and live AI video presenters that answer your customers by voice or text, on your website, in an app or inside a game.</p>
+              <div class="mt-5 flex flex-wrap gap-1.5"><span class="tag">Convai</span><span class="tag">HeyGen</span><span class="tag">D-ID</span></div>
+              <a class="link mt-6" href="ai-characters.html">AI integration →</a>
             </div>
           </article>
         </div>
-        <a href="../#work" class="link inline-block mt-10 font-medium">See the full case studies in my portfolio →</a>
+        <a href="../index.html#work" class="link inline-block mt-10 font-medium">See the full case studies in my portfolio →</a>
       </div>
     </section>
 
@@ -134,13 +138,26 @@
     </section>
 
     <!-- Process -->
+    <section class="section">
+      <div class="wrap">
+        <p class="eyebrow">Engagements</p>
+        <h2 class="h-section mt-4">Ways to <em>work with me.</em></h2>
+        <p class="lede mt-6">Projects from $1,500, hourly support from $30 and 40 reserved hours from $1,200 per month. All prices in USD. For white-label delivery or a larger team, request a tailored quote.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a class="btn btn-primary" href="quote.html?plan=3">Request a custom quote</a>
+          <a class="btn btn-ghost" href="engagements.html">Compare options &amp; FAQ</a>
+          <a class="link" href="../assets/client/capabilities.pdf" download>Capabilities PDF</a><a class="link" href="../assets/client/MK-client-guide.pdf" download>Full client guide (PDF)</a>
+        </div>
+      </div>
+    </section>
+
     <section class="section bg-surface border-y hairline">
       <div class="wrap">
         <p class="eyebrow">Process</p>
         <h2 class="h-section mt-4">How a project <em>runs.</em></h2>
         <ol class="stagger mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <li class="card !bg-void p-6"><p class="font-mono text-sm text-accent">01</p><p class="font-display text-lg font-semibold text-pure mt-3">Free discovery call</p><p class="mt-1.5 text-[0.95rem] text-silver leading-relaxed">We agree on goals, platform, budget and timeline.</p></li>
-          <li class="card !bg-void p-6"><p class="font-mono text-sm text-accent">02</p><p class="font-display text-lg font-semibold text-pure mt-3">Prototype</p><p class="mt-1.5 text-[0.95rem] text-silver leading-relaxed">A working build in 1–2 weeks, so you can test the idea early.</p></li>
+          <li class="card !bg-void p-6"><p class="font-mono text-sm text-accent">02</p><p class="font-display text-lg font-semibold text-pure mt-3">Prototype</p><p class="mt-1.5 text-[0.95rem] text-silver leading-relaxed">Test the core idea first. A small prototype can take 1–2 weeks.</p></li>
           <li class="card !bg-void p-6"><p class="font-mono text-sm text-accent">03</p><p class="font-display text-lg font-semibold text-pure mt-3">Build</p><p class="mt-1.5 text-[0.95rem] text-silver leading-relaxed">Short milestones, each with a build for you to review.</p></li>
           <li class="card !bg-void p-6"><p class="font-mono text-sm text-accent">04</p><p class="font-display text-lg font-semibold text-pure mt-3">Launch &amp; support</p><p class="mt-1.5 text-[0.95rem] text-silver leading-relaxed">Store or web release, then fixes and updates.</p></li>
         </ol>
@@ -154,6 +171,7 @@
         <h2 class="cta-title mt-8">Tell me about<br><span class="text-accent">your project.</span></h2>
         <p class="lede mx-auto mt-6">Send a few lines about what you want to build. I’ll reply with questions and a rough estimate. The first call is free.</p>
         <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="quote.html?call=1" class="btn btn-ghost">Request a free call</a>
           <a data-mail href="mailto:mayankkatrodia@gmail.com?subject=Project%20inquiry" class="btn btn-primary w-full sm:w-auto" data-magnetic>Email me <span class="arrow" aria-hidden="true">→</span></a>
           <a data-wa href="https://wa.me/919909400874" target="_blank" rel="noopener" class="btn btn-ghost w-full sm:w-auto btn-whatsapp">WhatsApp ↗</a>
         </div>
@@ -165,7 +183,7 @@
   <footer class="border-t hairline">
     <div class="wrap py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[0.9rem] text-muted">
       <span>© 2026 Mayank Katrodia</span>
-      <a href="../" class="link">Full portfolio, games &amp; résumé →</a>
+      <a href="../index.html" class="link">Full portfolio, games &amp; résumé →</a>
     </div>
   </footer>
 

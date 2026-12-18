@@ -14,3 +14,6 @@ desktop.ini
 # Tooling
 node_modules/
 *.log
+
+# Private estimates and contract drafts
+/Business-Kit/

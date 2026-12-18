@@ -88,8 +88,8 @@
         <div class="nav-links">
           <span class="nav-pill" aria-hidden="true"></span>
           <a href="#work" data-section="work" class="nav-link">Work</a>
-          <a href="#games" data-section="games" class="nav-link">Games</a>
           <a href="#solutions" data-section="solutions" class="nav-link">Services</a>
+          <a href="#games" data-section="games" class="nav-link">Games</a>
           <a href="#experience" data-section="experience" class="nav-link">Experience</a>
           <a href="#contact" data-section="contact" class="nav-link">Contact</a>
         </div>
@@ -110,8 +110,8 @@
 
     <div id="mobileMenu" class="mobile-menu hidden lg:hidden">
       <a href="#work" class="mobile-nav-link">Work <span>01</span></a>
-      <a href="#games" class="mobile-nav-link">Games <span>02</span></a>
-      <a href="#solutions" class="mobile-nav-link">Services <span>03</span></a>
+      <a href="#solutions" class="mobile-nav-link">Services <span>02</span></a>
+      <a href="#games" class="mobile-nav-link">Games <span>03</span></a>
       <a href="#experience" class="mobile-nav-link">Experience <span>04</span></a>
       <a href="#contact" class="mobile-nav-link">Contact <span>05</span></a>
       <div class="grid grid-cols-2 gap-2 pt-3 mt-2 border-t hairline">
@@ -142,16 +142,16 @@
 
           <div class="hero-bottom">
             <p class="hero-fade lede lg:mt-5" style="--d:3">
-              7+ years in the games industry with Unity and Unreal Engine 5, for studios and brands. I’m also building two original games, one on a custom engine that simulates up to a million seeds.
+              I help studios test gameplay, agencies demonstrate products in 3D and startups bring AI characters to life. Work directly with me on Unity and Unreal Engine projects worldwide.
             </p>
 
             <div class="hero-fade flex flex-wrap items-center gap-3 mt-8" style="--d:4">
-              <a href="#work" class="btn btn-primary" data-magnetic>See my work <span class="arrow" aria-hidden="true">→</span></a>
+              <a href="solutions/quote.html" class="btn btn-primary" data-magnetic>Discuss your project <span class="arrow" aria-hidden="true">→</span></a>
               <a href="assets/showreel.mp4" data-reel data-title="30-second showreel" data-poster="assets/showreel.webp" class="btn btn-ghost" data-magnetic>
                 <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
                 Watch the 30s reel
               </a>
-              <a href="assets/Mayank-Katrodia-Resume.pdf" download class="link link-pad ml-1 text-[0.95rem] font-medium">Résumé (PDF)</a>
+              <a href="#work" class="link link-pad font-medium">Explore my work</a>
             </div>
 
             <ul class="hero-fade hero-stats mt-7" style="--d:5" aria-label="At a glance">
@@ -212,6 +212,94 @@
         </div>
 
         <div id="projectsGrid" class="stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES ==================== -->
+    <section id="solutions" class="section">
+      <div class="wrap">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 reveal">
+          <div>
+            <p class="eyebrow">Services</p>
+            <h2 class="h-section mt-4">What I can build <em>for your team.</em></h2>
+            <p class="lede mt-5">From a quick prototype to launch. Every service links to a project I’ve already delivered.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="solutions/index.html" class="btn btn-ghost">Services overview</a>
+            <a href="solutions/quote.html" class="btn btn-primary" data-magnetic>Discuss a project <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <ul class="stagger service-list">
+          <li class="service liquid-hover">
+            <span class="service-num" aria-hidden="true">01</span>
+            <div>
+              <h3 class="font-display text-xl font-bold text-pure tracking-tight">AI characters &amp; NPCs</h3>
+              <p class="text-[0.975rem] text-silver leading-relaxed mt-1.5">3D characters that talk with users by voice or text, for games, showrooms and training apps.</p>
+              <button type="button" onclick="openProjectModal(2)" class="service-proof">See it: 3D Vehicle Showroom <span aria-hidden="true">→</span></button>
+            </div>
+          </li>
+          <li class="service liquid-hover">
+            <span class="service-num" aria-hidden="true">02</span>
+            <div>
+              <h3 class="font-display text-xl font-bold text-pure tracking-tight">AI video avatars</h3>
+              <p class="text-[0.975rem] text-silver leading-relaxed mt-1.5">Live AI presenters and assistants for websites, connected to HeyGen and D-ID.</p>
+              <button type="button" onclick="openProjectModal(4)" class="service-proof">See it: Live AI Video Chat <span aria-hidden="true">→</span></button>
+            </div>
+          </li>
+          <li class="service liquid-hover">
+            <span class="service-num" aria-hidden="true">03</span>
+            <div>
+              <h3 class="font-display text-xl font-bold text-pure tracking-tight">3D configurators &amp; showrooms</h3>
+              <p class="text-[0.975rem] text-silver leading-relaxed mt-1.5">Interactive 3D viewers where customers inspect and compare products such as cars.</p>
+              <button type="button" onclick="openProjectModal(7)" class="service-proof">See it: Toyota Configurator <span aria-hidden="true">→</span></button>
+            </div>
+          </li>
+          <li class="service liquid-hover">
+            <span class="service-num" aria-hidden="true">04</span>
+            <div>
+              <h3 class="font-display text-xl font-bold text-pure tracking-tight">Games &amp; prototypes</h3>
+              <p class="text-[0.975rem] text-silver leading-relaxed mt-1.5">Mobile and PC games in Unity or Unreal Engine 5, from a playable prototype to a store release.</p>
+              <button type="button" onclick="openProjectModal(5)" class="service-proof">See it: 40+ mobile titles <span aria-hidden="true">→</span></button>
+            </div>
+          </li>
+          <li class="service liquid-hover">
+            <span class="service-num" aria-hidden="true">05</span>
+            <div>
+              <h3 class="font-display text-xl font-bold text-pure tracking-tight">Tools &amp; build automation</h3>
+              <p class="text-[0.975rem] text-silver leading-relaxed mt-1.5">Unity Editor tools and pipelines that remove repeated work, like one project building a branded app per client.</p>
+              <button type="button" onclick="openProjectModal(3)" class="service-proof">See it: Client Build Tool <span aria-hidden="true">→</span></button>
+            </div>
+          </li>
+          <li class="service liquid-hover">
+            <span class="service-num" aria-hidden="true">06</span>
+            <div>
+              <h3 class="font-display text-xl font-bold text-pure tracking-tight">AI-assisted development</h3>
+              <p class="text-[0.975rem] text-silver leading-relaxed mt-1.5">Faster delivery with AI in the workflow, kept reliable with design docs, tests and performance budgets.</p>
+              <a href="#indie-01" class="service-proof">See it: The Seed engine <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+        </ul>
+
+        <div class="mt-12 flex flex-wrap items-center gap-4">
+          <a href="solutions/engagements.html" class="btn btn-ghost">Ways to work with me &amp; pricing →</a>
+          <a href="assets/client/capabilities.pdf" download class="link">Download capabilities (PDF)</a>
+        </div>
+        <!-- How I work -->
+        <div class="mt-20 reveal">
+          <h3 class="font-display text-2xl font-bold text-pure tracking-tight">How a project runs</h3>
+          <ol class="stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+            <li class="card p-6"><p class="font-mono text-sm text-accent">01</p><p class="font-display text-lg font-semibold text-pure mt-3">Discovery call</p><p class="text-[0.95rem] text-silver mt-1.5 leading-relaxed">We agree on goals, platform, budget and timeline.</p></li>
+            <li class="card p-6"><p class="font-mono text-sm text-accent">02</p><p class="font-display text-lg font-semibold text-pure mt-3">Prototype</p><p class="text-[0.95rem] text-silver mt-1.5 leading-relaxed">Test the core idea first. A small prototype can take 1–2 weeks.</p></li>
+            <li class="card p-6"><p class="font-mono text-sm text-accent">03</p><p class="font-display text-lg font-semibold text-pure mt-3">Build</p><p class="text-[0.95rem] text-silver mt-1.5 leading-relaxed">Short milestones, each with a build for you to review.</p></li>
+            <li class="card p-6"><p class="font-mono text-sm text-accent">04</p><p class="font-display text-lg font-semibold text-pure mt-3">Launch &amp; support</p><p class="text-[0.95rem] text-silver mt-1.5 leading-relaxed">Store or web release, then fixes and updates.</p></li>
+          </ol>
+          <p class="text-silver mt-8">
+            Hiring for a full-time or contract role?
+            <a href="#experience" class="link">See my experience</a> or
+            <a href="assets/Mayank-Katrodia-Resume.pdf" download class="link">download my résumé</a>.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -310,90 +398,6 @@
               <button id="tidyResetBtn" type="button" class="btn btn-primary btn-sm w-full">Scatter again</button>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SERVICES ==================== -->
-    <section id="solutions" class="section">
-      <div class="wrap">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 reveal">
-          <div>
-            <p class="eyebrow">Services</p>
-            <h2 class="h-section mt-4">What I can build <em>for your team.</em></h2>
-            <p class="lede mt-5">From a quick prototype to launch. Every service links to a project I’ve already delivered.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-3 shrink-0">
-            <a href="solutions/" class="btn btn-ghost">Services overview</a>
-            <a href="#contact" data-subject="Project inquiry" class="btn btn-primary" data-magnetic>Discuss a project <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </div>
-
-        <ul class="stagger service-list">
-          <li class="service liquid-hover">
-            <span class="service-num" aria-hidden="true">01</span>
-            <div>
-              <h3 class="font-display text-xl font-bold text-pure tracking-tight">AI characters &amp; NPCs</h3>
-              <p class="text-[0.975rem] text-silver leading-relaxed mt-1.5">3D characters that talk with users by voice or text, for games, showrooms and training apps.</p>
-              <button type="button" onclick="openProjectModal(2)" class="service-proof">See it: 3D Vehicle Showroom <span aria-hidden="true">→</span></button>
-            </div>
-          </li>
-          <li class="service liquid-hover">
-            <span class="service-num" aria-hidden="true">02</span>
-            <div>
-              <h3 class="font-display text-xl font-bold text-pure tracking-tight">AI video avatars</h3>
-              <p class="text-[0.975rem] text-silver leading-relaxed mt-1.5">Live AI presenters and assistants for websites, connected to HeyGen and D-ID.</p>
-              <button type="button" onclick="openProjectModal(4)" class="service-proof">See it: Live AI Video Chat <span aria-hidden="true">→</span></button>
-            </div>
-          </li>
-          <li class="service liquid-hover">
-            <span class="service-num" aria-hidden="true">03</span>
-            <div>
-              <h3 class="font-display text-xl font-bold text-pure tracking-tight">3D configurators &amp; showrooms</h3>
-              <p class="text-[0.975rem] text-silver leading-relaxed mt-1.5">Interactive 3D viewers where customers inspect and compare products such as cars.</p>
-              <button type="button" onclick="openProjectModal(7)" class="service-proof">See it: Toyota Configurator <span aria-hidden="true">→</span></button>
-            </div>
-          </li>
-          <li class="service liquid-hover">
-            <span class="service-num" aria-hidden="true">04</span>
-            <div>
-              <h3 class="font-display text-xl font-bold text-pure tracking-tight">Games &amp; prototypes</h3>
-              <p class="text-[0.975rem] text-silver leading-relaxed mt-1.5">Mobile and PC games in Unity or Unreal Engine 5, from a playable prototype to a store release.</p>
-              <button type="button" onclick="openProjectModal(5)" class="service-proof">See it: 40+ mobile titles <span aria-hidden="true">→</span></button>
-            </div>
-          </li>
-          <li class="service liquid-hover">
-            <span class="service-num" aria-hidden="true">05</span>
-            <div>
-              <h3 class="font-display text-xl font-bold text-pure tracking-tight">Tools &amp; build automation</h3>
-              <p class="text-[0.975rem] text-silver leading-relaxed mt-1.5">Unity Editor tools and pipelines that remove repeated work, like one project building a branded app per client.</p>
-              <button type="button" onclick="openProjectModal(3)" class="service-proof">See it: Client Build Tool <span aria-hidden="true">→</span></button>
-            </div>
-          </li>
-          <li class="service liquid-hover">
-            <span class="service-num" aria-hidden="true">06</span>
-            <div>
-              <h3 class="font-display text-xl font-bold text-pure tracking-tight">AI-assisted development</h3>
-              <p class="text-[0.975rem] text-silver leading-relaxed mt-1.5">Faster delivery with AI in the workflow, kept reliable with design docs, tests and performance budgets.</p>
-              <a href="#indie-01" class="service-proof">See it: The Seed engine <span aria-hidden="true">→</span></a>
-            </div>
-          </li>
-        </ul>
-
-        <!-- How I work -->
-        <div class="mt-20 reveal">
-          <h3 class="font-display text-2xl font-bold text-pure tracking-tight">How a project runs</h3>
-          <ol class="stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-            <li class="card p-6"><p class="font-mono text-sm text-accent">01</p><p class="font-display text-lg font-semibold text-pure mt-3">Discovery call</p><p class="text-[0.95rem] text-silver mt-1.5 leading-relaxed">We agree on goals, platform, budget and timeline.</p></li>
-            <li class="card p-6"><p class="font-mono text-sm text-accent">02</p><p class="font-display text-lg font-semibold text-pure mt-3">Prototype</p><p class="text-[0.95rem] text-silver mt-1.5 leading-relaxed">A working build in 1–2 weeks, so you can test the idea early.</p></li>
-            <li class="card p-6"><p class="font-mono text-sm text-accent">03</p><p class="font-display text-lg font-semibold text-pure mt-3">Build</p><p class="text-[0.95rem] text-silver mt-1.5 leading-relaxed">Short milestones, each with a build for you to review.</p></li>
-            <li class="card p-6"><p class="font-mono text-sm text-accent">04</p><p class="font-display text-lg font-semibold text-pure mt-3">Launch &amp; support</p><p class="text-[0.95rem] text-silver mt-1.5 leading-relaxed">Store or web release, then fixes and updates.</p></li>
-          </ol>
-          <p class="text-silver mt-8">
-            Hiring for a full-time or contract role?
-            <a href="#experience" class="link">See my experience</a> or
-            <a href="assets/Mayank-Katrodia-Resume.pdf" download class="link">download my résumé</a>.
-          </p>
         </div>
       </div>
     </section>
@@ -531,7 +535,11 @@
         <div class="reveal">
           <p class="eyebrow">Contact</p>
           <h2 class="cta-title mt-6">Let’s make something<br class="hidden sm:block"> people <span class="text-accent">play.</span></h2>
-          <p class="lede mt-6">Client projects, studio roles or publishing partnerships: send a few lines and I’ll reply within a day.</p>
+          <p class="lede mt-6">For a studio role or publishing partnership, use the short message below. For a project estimate, send a brief.</p>
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <a class="btn btn-primary" href="solutions/quote.html">Request a custom quote</a>
+            <a class="link" href="solutions/quote.html?call=1">Request a free introductory call</a>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-14">
@@ -606,8 +614,8 @@
         </div>
         <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-2 text-silver">
           <a href="#work" class="hover:text-pure">Work</a>
-          <a href="#games" class="hover:text-pure">Games</a>
           <a href="#solutions" class="hover:text-pure">Services</a>
+          <a href="#games" class="hover:text-pure">Games</a>
           <a href="#experience" class="hover:text-pure">Experience</a>
           <a href="#contact" class="hover:text-pure">Contact</a>
         </nav>
@@ -780,6 +788,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
   <script src="assets/brand/mk-logo.js?v=logo4" defer></script>
   <script src="assets/brand/business-card.js?v=card8" defer></script>
+  <script defer src="solutions/client.js"></script>
   <script src="main.js?v=logo4" defer></script>
 </body>
 </html>
